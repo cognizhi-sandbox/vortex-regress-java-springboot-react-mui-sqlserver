@@ -35,7 +35,8 @@ function shell(path = "/") {
 describe("AppShell", () => {
   it("[CGNZ92-C-0003][CGNZ92-C-0001] shows a global navigation with a Home link to / and every area", () => {
     shell("/record");
-    const nav = screen.getAllByRole("navigation")[0];
+    const [nav] = screen.getAllByRole("navigation");
+    if (!nav) throw new Error("no navigation landmark");
     const home = within(nav).getByRole("link", { name: "Home" });
     expect(home.getAttribute("href")).toBe("/");
     expect(

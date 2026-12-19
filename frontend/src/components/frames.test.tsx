@@ -57,7 +57,7 @@ describe("shared frames", () => {
   });
 
   it("[CGNZ92-C-0006] the error frame calls onRetry when Try again is selected", () => {
-    const onRetry = vi.fn();
+    const onRetry = vi.fn<() => void>();
     render(<ErrorFrame onRetry={onRetry} />);
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);

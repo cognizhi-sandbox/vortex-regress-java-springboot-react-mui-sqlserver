@@ -1,0 +1,153 @@
+{
+  "key": "mockup-empty-state-mobile",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-empty-state-mobile.html",
+  "url": "http://127.0.0.1:5191/review",
+  "width": 390,
+  "at": "2026-12-19T11:07:53.177Z",
+  "pixelDifference": 0.0412,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "282x21",
+      "built": "102x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "h2 at 41,413"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · v1.0.0",
+      "mockup": "span at 16,790"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 91,790"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,811"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "15px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "119x28",
+      "built": "358x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-264,14",
+      "built": "16,814"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -268,95"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "div at -268,265"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at -222,791"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at -222,809"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -64,784"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing to show yet",
+      "built": "h2 at 41,417"
+    }
+  ]
+}

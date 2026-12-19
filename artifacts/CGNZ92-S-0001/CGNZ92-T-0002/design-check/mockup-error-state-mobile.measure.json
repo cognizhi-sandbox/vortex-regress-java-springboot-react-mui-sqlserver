@@ -1,0 +1,251 @@
+{
+  "key": "mockup-error-state-mobile",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-error-state-mobile.html",
+  "url": "http://127.0.0.1:5191/tmp-error",
+  "width": 390,
+  "at": "2026-12-19T11:08:09.710Z",
+  "pixelDifference": 0.1029,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "22px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "282x21",
+      "built": "358x26"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "56,17",
+      "built": "16,72"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "style",
+      "text": "Couldn't load",
+      "prop": "position",
+      "mockup": "146,349",
+      "built": "149,382"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "position",
+      "mockup": "41,383",
+      "built": "41,416"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "position",
+      "mockup": "41,413",
+      "built": "41,443"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "308x48",
+      "built": "150x48"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "41,475",
+      "built": "41,505"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "box",
+      "mockup": "308x48",
+      "built": "150x48"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "position",
+      "mockup": "41,531",
+      "built": "199,505"
+    },
+    {
+      "kind": "style",
+      "text": "Request ID req_7f3c9a12e4b8",
+      "prop": "position",
+      "mockup": "41,599",
+      "built": "41,573"
+    },
+    {
+      "kind": "style",
+      "text": "req_7f3c9a12e4b8",
+      "prop": "position",
+      "mockup": "171,596",
+      "built": "171,571"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · v1.0.0",
+      "mockup": "span at 16,790"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 91,790"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,811"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "15px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "119x28",
+      "built": "358x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-264,14",
+      "built": "16,814"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "box",
+      "mockup": "256x48",
+      "built": "41x24"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "-268,95",
+      "built": "64,16"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry",
+      "mockup": "a at -268,145"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "div at -268,265"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at -222,791"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at -222,809"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -64,784"
+    }
+  ]
+}

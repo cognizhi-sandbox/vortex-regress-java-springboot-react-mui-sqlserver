@@ -1,0 +1,104 @@
+{
+  "key": "mockup-error-state",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-error-state.html",
+  "url": "http://127.0.0.1:5191/tmp-error",
+  "width": 1440,
+  "at": "2026-12-19T11:08:08.223Z",
+  "pixelDifference": 0.026,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "color",
+      "mockup": "rgb(22, 63, 120)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "background",
+      "mockup": "rgb(232, 240, 251)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 187,852"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "position",
+      "mockup": "630,491",
+      "built": "631,482"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "730,553",
+      "built": "729,544"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "position",
+      "mockup": "847,553",
+      "built": "847,544"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,859"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    }
+  ]
+}
