@@ -1,0 +1,244 @@
+{
+  "key": "CGNZ92-MCK-13",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-account.html",
+  "url": "http://localhost:5181/account",
+  "width": 1440,
+  "at": "2026-12-19T12:13:38.767Z",
+  "pixelDifference": 0.0343,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "36x36",
+      "built": "90x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "187,852",
+      "built": "1326,9"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "box",
+      "mockup": "186x17",
+      "built": "534x20"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "343,202",
+      "built": "282,200"
+    },
+    {
+      "kind": "style",
+      "text": "Name",
+      "prop": "box",
+      "mockup": "140x40",
+      "built": "140x21"
+    },
+    {
+      "kind": "style",
+      "text": "Role",
+      "prop": "box",
+      "mockup": "140x43",
+      "built": "140x24"
+    },
+    {
+      "kind": "style",
+      "text": "Role",
+      "prop": "position",
+      "mockup": "281,284",
+      "built": "282,269"
+    },
+    {
+      "kind": "style",
+      "text": "Account ID",
+      "prop": "box",
+      "mockup": "140x49",
+      "built": "140x20"
+    },
+    {
+      "kind": "style",
+      "text": "Account ID",
+      "prop": "position",
+      "mockup": "281,327",
+      "built": "282,305"
+    },
+    {
+      "kind": "missing",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "mockup": "span at 421,343"
+    },
+    {
+      "kind": "missing",
+      "text": "Copy account ID",
+      "mockup": "button at 661,338"
+    },
+    {
+      "kind": "missing",
+      "text": "What the Reader role lets you do",
+      "mockup": "h2 at 892,175"
+    },
+    {
+      "kind": "style",
+      "text": "Roles come from your Microsoft account. Ask your administrator if yours is wrong.",
+      "prop": "box",
+      "mockup": "507x18",
+      "built": "534x20"
+    },
+    {
+      "kind": "style",
+      "text": "Roles come from your Microsoft account. Ask your administrator if yours is wrong.",
+      "prop": "position",
+      "mockup": "892,200",
+      "built": "866,197"
+    },
+    {
+      "kind": "style",
+      "text": "Record your own time entries",
+      "prop": "box",
+      "mockup": "475x18",
+      "built": "178x21"
+    },
+    {
+      "kind": "style",
+      "text": "Record your own time entries",
+      "prop": "position",
+      "mockup": "924,241",
+      "built": "888,235"
+    },
+    {
+      "kind": "style",
+      "text": "Review your own entries and daily hours",
+      "prop": "box",
+      "mockup": "475x18",
+      "built": "244x21"
+    },
+    {
+      "kind": "style",
+      "text": "Review your own entries and daily hours",
+      "prop": "position",
+      "mockup": "924,282",
+      "built": "888,268"
+    },
+    {
+      "kind": "style",
+      "text": "See everyone's entries",
+      "prop": "box",
+      "mockup": "408x18",
+      "built": "140x21"
+    },
+    {
+      "kind": "style",
+      "text": "See everyone's entries",
+      "prop": "position",
+      "mockup": "924,322",
+      "built": "888,301"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin only",
+      "mockup": "span at 1342,322"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "box",
+      "mockup": "408x18",
+      "built": "76x21"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "924,362",
+      "built": "888,334"
+    },
+    {
+      "kind": "missing",
+      "text": "Account ID copied",
+      "mockup": "div at 655,858"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "Alex Morgan",
+      "built": "span at 1185,18"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin",
+      "built": "span at 1263,18"
+    },
+    {
+      "kind": "extra",
+      "text": "u-Admin",
+      "built": "dd at 434,305"
+    },
+    {
+      "kind": "extra",
+      "text": "What the Admin role lets you do",
+      "built": "h2 at 866,173"
+    },
+    {
+      "kind": "extra",
+      "text": "✓",
+      "built": "span at 866,235"
+    }
+  ]
+}
