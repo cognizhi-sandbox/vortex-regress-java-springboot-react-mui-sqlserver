@@ -2,7 +2,7 @@ import type { User } from "oidc-client-ts";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
 
-import type { AuthConfig } from "../lib/api";
+import { setUnauthorizedHandler, type AuthConfig } from "../lib/api";
 
 /** What a page needs to know about sign-in, whether it is on or off. */
 export interface SignInState {
@@ -63,6 +63,10 @@ function FromProvider({ children }: { children: ReactNode }) {
   // backend's X-Frame-Options: DENY refuses.
   const { events } = auth;
   useEffect(() => events.addAccessTokenExpired(() => void auth.removeUser()), [events, auth]);
+  useEffect(() => {
+    setUnauthorizedHandler(() => void auth.removeUser());
+    return () => setUnauthorizedHandler(null);
+  }, [auth]);
   const state: SignInState = {
     enabled: true,
     isLoading: auth.isLoading,

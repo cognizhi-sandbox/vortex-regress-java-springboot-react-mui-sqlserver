@@ -68,6 +68,7 @@ function userFrom(state: unknown): OidcUser {
 }
 
 beforeEach(() => {
+  sessionStorage.clear();
   oidc.props = {};
   oidc.expired = [];
   oidc.auth.isLoading = false;
@@ -146,9 +147,27 @@ describe("the page guard", () => {
       state: `${pathname}${search}${hash}`,
     });
     expect(screen.getByRole("heading", { name: "Time entries" })).toBeDefined();
-    const opening = screen.getByRole("button", { name: "Opening Microsoft sign-in…" });
-    expect((opening as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole("button", { name: "Opening Microsoft sign-in…" })).toHaveProperty(
+      "disabled",
+      true,
+    );
     expect(screen.queryByText(/Sign-in failed/)).toBeNull();
+  });
+
+  it("stops on the failure screen when a redirect just happened and no session came back", () => {
+    sessionStorage.setItem(
+      "signin.lastRedirect",
+      `${String(Date.now())} ${window.location.pathname}${window.location.search}`,
+    );
+    page();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeDefined();
+    expect(oidc.auth.signinRedirect).not.toHaveBeenCalled();
+  });
+
+  it("redirects again for another page than the one just redirected from", () => {
+    sessionStorage.setItem("signin.lastRedirect", `${String(Date.now())} /elsewhere`);
+    page();
+    expect(oidc.auth.signinRedirect).toHaveBeenCalledTimes(1);
   });
 
   it("shows the page once there is a session", () => {

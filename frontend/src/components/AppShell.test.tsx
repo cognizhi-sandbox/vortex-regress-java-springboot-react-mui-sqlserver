@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -32,7 +33,16 @@ function shell(path = "/") {
     ],
     { initialEntries: [path] },
   );
-  return render(<RouterProvider router={router} />);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => Response.json({ subject: "u", name: "Ada Lovelace", roles: ["Reader"] })),
+  );
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
 }
 
 function firstNav(): HTMLElement {
@@ -236,5 +246,12 @@ describe("AppShell", () => {
     shell();
     expect(screen.getByRole("button", { name: "Sign out" })).toBeDefined();
     expect(screen.queryByRole("button", { name: "Sign in" })).toBeNull();
+  });
+
+  it("shows the signed-in user's name and role in the header", async () => {
+    signIn.state = { ...signIn.state, enabled: true, isSignedIn: true, isLoading: false };
+    shell("/");
+    expect(await screen.findByText("Ada Lovelace")).toBeDefined();
+    expect(screen.getByText("Reader")).toBeDefined();
   });
 });

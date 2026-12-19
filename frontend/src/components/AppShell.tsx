@@ -9,6 +9,7 @@ import { Link as RouterLink, NavLink, Outlet, useLocation } from "react-router";
 
 import { useSignIn } from "../auth/session";
 import { AREAS } from "./areas";
+import { Identity } from "./Identity";
 import {
   ChartIcon,
   CloseIcon,
@@ -221,6 +222,7 @@ export function AppShell() {
           </IconButton>
           <Crumbs pathname={pathname} />
           <Box sx={{ flex: 1 }} />
+          {signIn.enabled && signIn.isSignedIn && <Identity />}
           {signIn.enabled && signIn.isSignedIn && (
             <Button color="primary" startIcon={<SignOutIcon />} onClick={signIn.signOut}>
               Sign out

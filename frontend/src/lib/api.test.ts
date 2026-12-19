@@ -11,6 +11,7 @@ import {
   fetchUser,
   loadAuthConfig,
   retryUnlessRefused,
+  setUnauthorizedHandler,
 } from "./api";
 
 const ON = {
@@ -89,6 +90,22 @@ describe("accessToken and apiFetch", () => {
     expect(url).toBe("/api/me");
     expect(headers.get("Authorization")).toBe("Bearer token-1");
     expect(headers.get("Accept")).toBe("application/json");
+  });
+
+  it("end the session when the API refuses the token, and only then", async () => {
+    await signInOn();
+    const ended = vi.fn<() => void>();
+    setUnauthorizedHandler(ended);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(async () => new Response("", { status: 401 })),
+    );
+    await apiFetch("me");
+    expect(ended).not.toHaveBeenCalled();
+    storeUser("token-1", 600);
+    await apiFetch("me");
+    expect(ended).toHaveBeenCalledTimes(1);
+    setUnauthorizedHandler(null);
   });
 
   it("send no token when nobody is signed in", async () => {
