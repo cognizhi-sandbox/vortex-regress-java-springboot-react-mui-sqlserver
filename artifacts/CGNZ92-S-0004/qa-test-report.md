@@ -104,7 +104,7 @@ DESIGN-VERDICT: CGNZ92-MCK-31 differs — notice and empty state are built; the 
 DESIGN-VERDICT: CGNZ92-MCK-32 differs — as MCK-31 at 390
 - RESIDUAL: CGNZ92-MCK-32 empty chart and notice colour — mockup: message in the chart, brown notice text; built: empty axes, grey notice text
 
-Not fixed in place: the chart legend and shading and the empty-chart message need the chart rebuilt, and the lock marker, person names and "Open" chip need API changes; I kept to a small fix. They are recorded for the design owner. `a2a_propose_design_conformance` was not called (proposed outcomes: MCK-29 and MCK-30 `match`; the others `deviation` or `defect` at the design owner's choice).
+Not fixed in place: the chart legend and shading and the empty-chart message need the chart rebuilt, and the lock marker, person names and "Open" chip need API changes; I kept to a small fix. They are recorded for the design owner. `a2a_propose_design_conformance` answered `disabled: true` for this project, so no outcome was recorded.
 
 ## Regression guards
 
