@@ -24,3 +24,5 @@ downstream: [artifacts/CGNZ92-S-0001/CGNZ92-T-0005/tdd-test-result.md]
 - `pages/PlaceholderPages.test.tsx`: Record and Review copy and the Review action.
 
 **Not covered:** `App.tsx` and `theme.ts` stay at "no test reaches it": `theme.ts` imports `../../design/tokens.mui.json`, which is outside Stryker's sandbox of `frontend/`, so any test importing it fails the dry run. I wrote tests for them, saw the dry run fail, and removed them rather than touch the Stryker configuration.
+
+CODE-REVIEW: self-review — no sub-agent was run for this tests-only diff; I re-read the diff: no production code changed, no Stryker or acceptance-suite change, tests use public roles and labels; no findings to fix, none rejected.
