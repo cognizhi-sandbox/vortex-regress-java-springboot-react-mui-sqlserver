@@ -1,0 +1,188 @@
+{
+  "key": "CGNZ92-MCK-15",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-not-allowed.html",
+  "url": "http://localhost:5181/review/all",
+  "width": 1440,
+  "at": "2026-12-19T12:13:50.966Z",
+  "pixelDifference": 0.034,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "box",
+      "mockup": "119x17",
+      "built": "56x20"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1257,18"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "36x36",
+      "built": "90x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "187,852",
+      "built": "1326,9"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "position",
+      "mockup": "417,19",
+      "built": "317,18"
+    },
+    {
+      "kind": "style",
+      "text": "Admin only",
+      "prop": "position",
+      "mockup": "798,416",
+      "built": "802,429"
+    },
+    {
+      "kind": "style",
+      "text": "You don't have access to everyone's entries",
+      "prop": "box",
+      "mockup": "440x24",
+      "built": "420x22"
+    },
+    {
+      "kind": "style",
+      "text": "You don't have access to everyone's entries",
+      "prop": "position",
+      "mockup": "620,450",
+      "built": "631,462"
+    },
+    {
+      "kind": "missing",
+      "text": "You're signed in as Priya Menon with the Reader role, which can see your own entries only. If you need this, ask your administrator to give you the Admin role.",
+      "mockup": "p at 620,480"
+    },
+    {
+      "kind": "missing",
+      "text": "Back to Home",
+      "mockup": "button at 692,563"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "position",
+      "mockup": "840,563",
+      "built": "765,573"
+    },
+    {
+      "kind": "missing",
+      "text": "Reference req-4b81e0c2a7f3",
+      "mockup": "div at 620,619"
+    },
+    {
+      "kind": "missing",
+      "text": "req-4b81e0c2a7f3",
+      "mockup": "span at 820,619"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,859",
+      "built": "346,870"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "Alex Morgan",
+      "built": "span at 1180,18"
+    },
+    {
+      "kind": "extra",
+      "text": "You're signed in as Alex Morgan with the Reader role, which can see your own entries only. If you need this, ask your administrator to give you the Admin role.",
+      "built": "p at 631,490"
+    }
+  ]
+}
