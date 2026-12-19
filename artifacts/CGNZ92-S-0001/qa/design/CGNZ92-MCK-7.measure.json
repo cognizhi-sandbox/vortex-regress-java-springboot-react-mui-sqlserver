@@ -1,0 +1,99 @@
+{
+  "key": "CGNZ92-MCK-7",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-error-state.html",
+  "url": "http://localhost:5190/review",
+  "width": 1440,
+  "at": "2026-12-19T11:24:12.830Z",
+  "pixelDifference": 0.0272,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 187,852"
+    },
+    {
+      "kind": "missing",
+      "text": "Couldn't load",
+      "mockup": "span at 791,427"
+    },
+    {
+      "kind": "missing",
+      "text": "We couldn't load your entries",
+      "mockup": "h2 at 630,461"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "mockup": "p at 630,491"
+    },
+    {
+      "kind": "missing",
+      "text": "Try again",
+      "mockup": "button at 730,553"
+    },
+    {
+      "kind": "missing",
+      "text": "Go to Home",
+      "mockup": "button at 847,553"
+    },
+    {
+      "kind": "missing",
+      "text": "Request ID req_7f3c9a12e4b8",
+      "mockup": "div at 630,609"
+    },
+    {
+      "kind": "missing",
+      "text": "req_7f3c9a12e4b8",
+      "mockup": "span at 816,606"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,859"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing to show yet",
+      "built": "h2 at 631,455"
+    },
+    {
+      "kind": "extra",
+      "text": "Entries you record show up here, newest first. Record the hours you worked today to get started.",
+      "built": "p at 631,483"
+    }
+  ]
+}

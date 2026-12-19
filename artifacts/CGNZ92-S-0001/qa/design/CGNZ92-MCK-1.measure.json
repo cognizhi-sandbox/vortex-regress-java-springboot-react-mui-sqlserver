@@ -1,0 +1,64 @@
+{
+  "key": "CGNZ92-MCK-1",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-landing-page.html",
+  "url": "http://localhost:5190/",
+  "width": 1440,
+  "at": "2026-12-19T11:24:03.727Z",
+  "pixelDifference": 0.0361,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 187,852"
+    },
+    {
+      "kind": "missing",
+      "text": "Welcome back, Priya",
+      "mockup": "h1 at 264,80"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,859"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome back",
+      "built": "h1 at 265,80"
+    }
+  ]
+}

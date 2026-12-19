@@ -1,0 +1,71 @@
+{
+  "key": "CGNZ92-MCK-5",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-empty-state.html",
+  "url": "http://localhost:5190/review",
+  "width": 1440,
+  "at": "2026-12-19T11:24:09.762Z",
+  "pixelDifference": 0.0244,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 187,852"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "h2 at 630,462"
+    },
+    {
+      "kind": "style",
+      "text": "Entries you record show up here, newest first. Record the hours you worked today to get started.",
+      "prop": "position",
+      "mockup": "630,492",
+      "built": "631,483"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,859"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing to show yet",
+      "built": "h2 at 631,455"
+    }
+  ]
+}
