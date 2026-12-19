@@ -1,0 +1,134 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/37d634b8
+capabilities:
+  - slug: product-access
+    title: "Product access: sign-in, roles and health"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-product-access
+      specCapabilities:
+        - product-access
+    canvas:
+      problem: "Time entries holds hours that belong to individual people, so nobody uses it anonymously: every page and API call needs a signed-in user, the server must enforce the Admin and Reader roles, and the application must report its health."
+      solution: "Sign users in through Microsoft Entra ID (OpenID Connect), read the Admin and Reader roles from the roles claim, require sign-in everywhere except the health endpoint, and refuse Admin-only actions to a Reader with HTTP 403."
+      userStories:
+        - "As a user, I want to sign in with my organisation account, so that my entries are not open to anonymous visitors."
+        - "As a Reader, I want to work with my own entries only, so that other people's hours stay private."
+        - "As an Admin, I want to see everyone's entries and lock weeks, so that I can review and close periods."
+        - "As an operator, I want a health endpoint that needs no sign-in, so that the platform can tell if the application is alive and able to serve."
+      acceptanceCriteria:
+        - "Sign-in required — Anonymous API call: the server answers 401"
+        - "Sign-in required — Anonymous page visit: the visitor is sent to sign in before any content is shown"
+        - "Admin-only actions refused to a Reader — Reader asks for everyone's entries: the server answers 403"
+        - "Admin-only actions refused to a Reader — Reader locks a week: the server answers 403 and no week is locked"
+        - "Health endpoint — Health without sign-in: the status of the application and of the database is returned"
+        - "Sign-in through Microsoft Entra ID — Role taken from the claim: the user is treated as an Admin"
+        - "Sign-in through Microsoft Entra ID — Token from another tenant: the server answers 401"
+        - "Own entries for a Reader, everything for an Admin — Reader reviews entries: only the Reader's own entries are returned"
+        - "Own entries for a Reader, everything for an Admin — Admin views everyone's entries: the entries of all users are returned"
+        - "Own entries for a Reader, everything for an Admin — Admin locks a week: the lock is accepted"
+      outOfScope:
+        - "Recording time entries"
+        - "Reviewing entries in a table or chart"
+        - "Managing users or role assignment in the identity provider"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-0b5134e1-07cc2bb8-001, IV-0b5134e1-07cc2bb8-002, IV-0b5134e1-07cc2bb8-003, IV-0b5134e1-55d71e27-001, IV-0b5134e1-83229763-001]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 2
+    dependsOn: [product-access]
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date with a short note, with the rules checked in the browser and on the server, the note tidied by the database, each save reported to the Notification service, and the save fast, counted and logged."
+      solution: "A record form (Date, Hours, Note, Save) backed by a server endpoint that validates and stores the entry for the signed-in user, a database trigger that tidies the note, a call to Notification v1 after each save that never undoes the save, a saved-entries Prometheus metric and one log line per save."
+      userStories:
+        - "As a signed-in user, I want to record my hours for a date with a note, so that my work is on record."
+        - "As a user, I want invalid hours or a future date refused, so that wrong entries are not stored."
+        - "As an operator, I want saved entries counted and logged, so that I can watch the application."
+      acceptanceCriteria:
+        - "Entry data and ownership — Entry stored for the signed-in user: the stored entry holds user id, date, hours, tidied note and created time"
+        - "No edit or delete — Edit and delete refused: no such operation exists and the table offers no edit or delete control"
+        - "Record form fields — Form is displayed: fields labelled Date, Hours and Note and a Save button are shown"
+        - "Database tidies the note — Note is tidied on any save path: the stored note is \"worked on report\""
+        - "Notification failure does not undo the save — Notification service is down: the entry stays saved, the failure is logged and the user sees success"
+        - "Hours and date rules — Hours out of range: it is rejected and nothing is saved"
+        - "Hours and date rules — Future date: it is rejected and nothing is saved"
+        - "Hours and date rules — Hours at the limit: an entry of 24 hours dated today is saved"
+        - "Note length — Note of 501 characters: the server rejects it"
+        - "Note length — Note of 500 characters: the entry is saved"
+        - "Several entries per day — Two entries on one date: both entries are stored"
+        - "Save response time — Save answers in time: the server answers within one second"
+        - "Saved entries metric — Counter increases: the saved-entries count has increased by one"
+        - "Log line per save — One clean log line: exactly one log line is written, holding the user id and no note text or secret"
+        - "Notify after save — Entry is sent: the application sends it to POST /v1/notifications"
+      outOfScope:
+        - "Editing or deleting saved entries"
+        - "Reviewing entries, charts and week locks"
+        - "Sign-in and roles"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-0b5134e1-217500db-001, IV-0b5134e1-217500db-002, IV-0b5134e1-3f31c900-001, IV-0b5134e1-3f31c900-002, IV-0b5134e1-3f31c900-003, IV-0b5134e1-8f6923d4-001, IV-0b5134e1-8f6923d4-002, IV-0b5134e1-8f6923d4-003, IV-0b5134e1-a2cb83f5-001, IV-0b5134e1-a2cb83f5-002, IV-0b5134e1-a2cb83f5-003, IV-0b5134e1-ce4188ad-001]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 3
+    dependsOn: [record-time-entry]
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "Users who record time entries need to look back at them: their own entries newest first in a sortable table, a chart of total hours per day with public holidays marked, an Admin view of everyone's entries, and an Admin week lock after which no entry dated in that week can be added or changed."
+      solution: "A review page with a sortable table and a chart of daily totals read from a database view, an Admin-only Everyone's entries control, holiday marks from the Holidays service v3, and a stored procedure called by the application that locks a Monday-to-Sunday week."
+      userStories:
+        - "As a user, I want to see my own entries newest first in a sortable table, so that I can look back at my hours."
+        - "As a user, I want a chart of total hours per day with public holidays marked, so that I can see my workload against days off."
+        - "As an Admin, I want to switch the table to everyone's entries, so that I can review all hours."
+        - "As an Admin, I want to lock a week, so that no entry dated in it can be added or changed."
+      acceptanceCriteria:
+        - "Locked week blocks changes — Adding to a locked week: the server refuses it"
+        - "Locked week blocks changes — Changing in a locked week: the server refuses it"
+        - "Repeated lock has no effect — Lock twice: no error is raised and the locked weeks are unchanged"
+        - "Own entries table — Default order: the newest is first"
+        - "Own entries table — Sorting: rows are ordered by hours"
+        - "Daily totals chart — Two entries one day: that day shows 5 hours from the view"
+        - "Everyone's entries control — Admin switches: the table lists all users' entries"
+        - "Everyone's entries control — Reader not offered: there is no Everyone's entries control and the API refuses the request"
+        - "Holiday marks — Holiday in range: that date is marked"
+        - "User country — Claim present: the request uses NL"
+        - "User country — Claim missing: the product-setting default is used"
+        - "Holidays unavailable — Service down: hours are shown without marks and a short notice appears"
+        - "Admin week lock — Admin locks: the stored procedure records that week's Monday in the locked-weeks table"
+        - "Admin week lock — Reader cannot lock: the request is refused"
+        - "Own entries load time — Load within a second: the server answers within one second"
+      outOfScope:
+        - "Editing or deleting entries by users"
+        - "Unlocking a week"
+        - "Recording entries and sign-in"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-0b5134e1-8f6923d4-004, IV-0b5134e1-8f6923d4-005, IV-0b5134e1-93b0394f-001, IV-0b5134e1-93b0394f-002, IV-0b5134e1-93b0394f-003, IV-0b5134e1-93b0394f-004, IV-0b5134e1-93b0394f-005, IV-0b5134e1-93b0394f-006, IV-0b5134e1-93b0394f-007, IV-0b5134e1-a2cb83f5-004]
+      reviewedBy: null
+      reviewedAt: null
