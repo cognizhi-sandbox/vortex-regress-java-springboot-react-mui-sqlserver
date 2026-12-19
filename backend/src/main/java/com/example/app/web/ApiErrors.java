@@ -5,6 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import com.example.app.timeentry.LockedWeekException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -30,9 +32,23 @@ public class ApiErrors {
     return problem("The request body could not be read.", response);
   }
 
+  @ExceptionHandler(LockedWeekException.class)
+  ProblemDetail locked(LockedWeekException e, HttpServletResponse response) {
+    return problem(HttpStatus.CONFLICT, e.getMessage(), response);
+  }
+
+  @ExceptionHandler(PropertyReferenceException.class)
+  ProblemDetail unknownSort(PropertyReferenceException e, HttpServletResponse response) {
+    return problem("It cannot be sorted by that column.", response);
+  }
+
   private static ProblemDetail problem(String detail, HttpServletResponse response) {
-    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
-    problem.setTitle("Bad Request");
+    return problem(HttpStatus.BAD_REQUEST, detail, response);
+  }
+
+  private static ProblemDetail problem(HttpStatus status, String detail, HttpServletResponse response) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
+    problem.setTitle(status.getReasonPhrase());
     String id = response.getHeader("X-Trace-Id");
     problem.setProperty("requestId", id == null ? "" : id);
     return problem;
