@@ -115,7 +115,7 @@ describe("ReviewPage", () => {
     expect(screen.queryByText(/King's Day/)).toBeNull();
   });
 
-  it("[CGNZ92-C-0023] the table offers no edit or delete control", async () => {
+  it("the table offers no edit or delete control", async () => {
     renderPage();
     await screen.findByText("newest");
     expect(screen.queryByRole("button", { name: /edit|delete|remove/i })).toBeNull();
