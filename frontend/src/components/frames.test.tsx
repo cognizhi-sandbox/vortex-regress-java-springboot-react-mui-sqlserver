@@ -76,4 +76,58 @@ describe("shared frames", () => {
     expect(screen.getByText("Newest first")).toBeDefined();
     expect(screen.getByRole("link", { name: "Go" })).toBeDefined();
   });
+
+  it("the error frame has default copy, a chip, a Go to Home link and no request id", () => {
+    render(<ErrorFrame onRetry={() => undefined} />);
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toContain("We couldn't load this page");
+    expect(alert.textContent).toContain(
+      "Something went wrong on our side. Your saved entries are safe. Try again in a moment.",
+    );
+    expect(screen.getByText("Couldn't load")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Go to Home" }).getAttribute("href")).toBe(
+      import.meta.env.BASE_URL,
+    );
+    expect(screen.queryByText(/Request ID/)).toBeNull();
+  });
+
+  it("the error frame shows a given title, message and request id", () => {
+    render(
+      <ErrorFrame
+        onRetry={() => undefined}
+        title="No entries"
+        message="Try later."
+        requestId="req_123"
+      />,
+    );
+    expect(screen.getByRole("heading", { level: 2, name: "No entries" })).toBeDefined();
+    expect(screen.getByText("Try later.")).toBeDefined();
+    expect(screen.getByText(/Request ID/).textContent).toContain("req_123");
+    expect(screen.getByText("req_123")).toBeDefined();
+  });
+
+  it("the empty frame shows its title and message, with no alert", () => {
+    render(<EmptyFrame title="Empty!" message="Add something." />);
+    expect(screen.getByRole("status").textContent).toContain("Empty!");
+    expect(screen.getByRole("heading", { level: 2, name: "Empty!" })).toBeDefined();
+    expect(screen.getByText("Add something.")).toBeDefined();
+    expect(screen.getByRole("status").querySelector("svg")).not.toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("the loading frame shows a spinner and a table-shaped skeleton hidden from readers", () => {
+    const { container } = render(<LoadingFrame />);
+    expect(screen.getByRole("status").getAttribute("aria-live")).toBe("polite");
+    expect(screen.getByRole("status").textContent).toBe("Loading…");
+    expect(container.querySelector('[role="progressbar"]')).not.toBeNull();
+    const card = container.querySelector('[aria-hidden="true"]');
+    expect(card?.querySelectorAll(".MuiSkeleton-root")).toHaveLength(3 + 7 * 3);
+  });
+
+  it("the page header shows no description or action when none is given", () => {
+    const { container } = render(<PageHeader title="Only a title" />);
+    expect(screen.getByRole("heading", { level: 1, name: "Only a title" })).toBeDefined();
+    expect(container.querySelectorAll("p")).toHaveLength(0);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
 });
