@@ -18,3 +18,5 @@ This ticket adds tests only, so "red" is the mutation run the platform measured 
 - `cd frontend && npm test`: `Test Files  9 passed (9)`, `Tests  89 passed (89)`, run after the last edit.
 - `cd frontend && npx stryker run` (local measurement, whole frontend), exit 0: all files 81.28% covered score; `AppShell.tsx` 85.71%, `icons.tsx` 100%, `ErrorFrame.tsx` 85.71%, `HomePage.tsx` 79.49%, `PageHeader.tsx` 100%, `Frame.tsx` 25%, `App.tsx` and `theme.ts` 0% (no test reaches them, see fix-note).
 - `npm run typecheck` and `npm run lint` in `frontend/`: no output beyond the command lines, exit 0.
+
+TDD-RESULT: green frontend 89 passed, 0 failed (no linked test case; a2a_run_tests refused)
