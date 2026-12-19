@@ -86,14 +86,12 @@ describe("RecordPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("Entry saved")).toBeDefined();
     const [, init] = posts(mock)[0] ?? [];
-    expect(JSON.parse(String(init?.body))).toEqual({
+    expect(JSON.parse(typeof init?.body === "string" ? init.body : "")).toEqual({
       entryDate: today(),
       hours: 7.5,
       note: "  hello  ",
     });
-    await waitFor(() =>
-      expect((screen.getByLabelText("Hours") as HTMLInputElement).value).toBe(""),
-    );
+    await waitFor(() => expect(screen.getByLabelText("Hours")).toHaveProperty("value", ""));
   });
 
   it("keeps the details and offers Try again when the save fails", async () => {
@@ -105,7 +103,7 @@ describe("RecordPage", () => {
     fireEvent.change(screen.getByLabelText("Hours"), { target: { value: "3" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByText("Your entry wasn't saved")).toBeDefined();
-    expect((screen.getByLabelText("Hours") as HTMLInputElement).value).toBe("3");
+    expect(screen.getByLabelText("Hours")).toHaveProperty("value", "3");
     expect(screen.getByRole("button", { name: "Try again" })).toBeDefined();
   });
 });

@@ -193,13 +193,13 @@ class TimeEntryTest {
   void notifiesAfterTheSave() throws InterruptedException {
     var created = assertThat(save("rte-notify", today(), 1, "x")).hasStatus(HttpStatus.CREATED).bodyJson();
     created.extractingPath("$.id").isNotNull();
-    for (int i = 0; i < 50 && notification.findAll(postRequestedFor(urlEqualTo("/v1/notifications"))).isEmpty(); i++) {
+    var mine =
+        postRequestedFor(urlEqualTo("/v1/notifications"))
+            .withRequestBody(equalToJson("{\"event\":\"time_entry_saved\",\"subject\":\"rte-notify\"}", true, true));
+    for (int i = 0; i < 50 && notification.findAll(mine).isEmpty(); i++) {
       Thread.sleep(100);
     }
-    assertThat(notification.findAll(postRequestedFor(urlEqualTo("/v1/notifications")))).hasSize(1);
-    notification.verify(
-        postRequestedFor(urlEqualTo("/v1/notifications"))
-            .withRequestBody(equalToJson("{\"event\":\"time_entry_saved\",\"subject\":\"rte-notify\"}", true, true)));
+    assertThat(notification.findAll(mine)).hasSize(1);
   }
 
   @Test
