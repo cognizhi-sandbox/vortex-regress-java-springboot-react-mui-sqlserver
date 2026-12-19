@@ -1,0 +1,220 @@
+{
+  "key": "CGNZ92-MCK-2",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-landing-page-mobile.html",
+  "url": "http://localhost:5190/",
+  "width": 390,
+  "at": "2026-12-19T11:24:05.241Z",
+  "pixelDifference": 0.0526,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 1172
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "box",
+      "mockup": "282x21",
+      "built": "41x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Welcome back, Priya",
+      "mockup": "h1 at 16,72"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "position",
+      "mockup": "16,891",
+      "built": "16,907"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per entry",
+      "prop": "position",
+      "mockup": "56,891",
+      "built": "56,907"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. You can add several entries for the same day.",
+      "prop": "box",
+      "mockup": "284x36",
+      "built": "318x38"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. You can add several entries for the same day.",
+      "prop": "position",
+      "mockup": "56,911",
+      "built": "56,930"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "position",
+      "mockup": "16,961",
+      "built": "16,979"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "56,961",
+      "built": "56,979"
+    },
+    {
+      "kind": "style",
+      "text": "Dates in the future can't be recorded, and nor can dates in a locked week.",
+      "prop": "box",
+      "mockup": "285x36",
+      "built": "318x38"
+    },
+    {
+      "kind": "style",
+      "text": "Dates in the future can't be recorded, and nor can dates in a locked week.",
+      "prop": "position",
+      "mockup": "56,981",
+      "built": "56,1002"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "position",
+      "mockup": "16,1030",
+      "built": "16,1052"
+    },
+    {
+      "kind": "style",
+      "text": "Short notes",
+      "prop": "position",
+      "mockup": "56,1030",
+      "built": "56,1052"
+    },
+    {
+      "kind": "style",
+      "text": "Up to 500 characters. Saved entries can't be edited, so check before you save.",
+      "prop": "position",
+      "mockup": "56,1050",
+      "built": "56,1075"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · v1.0.0",
+      "mockup": "span at 16,1125"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 91,1125"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,1146"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "15px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "119x28",
+      "built": "358x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-264,14",
+      "built": "16,1142"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at -222,847"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at -222,865"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -64,840"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome back",
+      "built": "h1 at 16,72"
+    }
+  ]
+}
