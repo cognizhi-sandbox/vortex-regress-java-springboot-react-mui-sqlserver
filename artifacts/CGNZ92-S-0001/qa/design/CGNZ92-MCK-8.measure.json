@@ -1,0 +1,223 @@
+{
+  "key": "CGNZ92-MCK-8",
+  "mockup": "artifacts/CGNZ92-S-0001/design/mockup-error-state-mobile.html",
+  "url": "http://localhost:5190/review",
+  "width": 390,
+  "at": "2026-12-19T11:24:14.321Z",
+  "pixelDifference": 0.0936,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "282x21",
+      "built": "102x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Couldn't load",
+      "mockup": "span at 146,377"
+    },
+    {
+      "kind": "missing",
+      "text": "We couldn't load your entries",
+      "mockup": "h2 at 41,411"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "mockup": "p at 41,441"
+    },
+    {
+      "kind": "missing",
+      "text": "Try again",
+      "mockup": "button at 41,503"
+    },
+    {
+      "kind": "missing",
+      "text": "Go to Home",
+      "mockup": "button at 41,559"
+    },
+    {
+      "kind": "missing",
+      "text": "Request ID req_7f3c9a12e4b8",
+      "mockup": "div at 41,627"
+    },
+    {
+      "kind": "missing",
+      "text": "req_7f3c9a12e4b8",
+      "mockup": "span at 171,624"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · v1.0.0",
+      "mockup": "span at 16,846"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 91,846"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,867"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "15px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "119x28",
+      "built": "358x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-264,14",
+      "built": "16,870"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -268,95"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "256x48",
+      "built": "175x48"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "-268,145",
+      "built": "107,534"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "div at -268,265"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at -222,847"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at -222,865"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -64,840"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing to show yet",
+      "built": "h2 at 41,445"
+    },
+    {
+      "kind": "extra",
+      "text": "Entries you record show up here, newest first. Record the hours you worked today to get started.",
+      "built": "p at 41,472"
+    }
+  ]
+}
