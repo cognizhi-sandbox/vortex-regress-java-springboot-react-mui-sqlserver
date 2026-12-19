@@ -105,7 +105,7 @@ class TimeEntryTest {
     return LocalDate.now().toString();
   }
 
-  private double savedCounter() {
+  private double savedCounter() throws Exception {
     String text =
         mvc.get().uri("/actuator/prometheus").with(as("metrics")).exchange().getResponse().getContentAsString();
     Matcher m = Pattern.compile("(?m)^time_entries_saved_total(?:\\{[^}]*})? ([0-9.eE+]+)$").matcher(text);
@@ -163,7 +163,7 @@ class TimeEntryTest {
 
   @Test
   @DisplayName("[CGNZ92-C-0034] the saved-entries counter increases by one per save")
-  void countsEachSave() {
+  void countsEachSave() throws Exception {
     double before = savedCounter();
     assertThat(save("rte-count", today(), 1, "x")).hasStatus(HttpStatus.CREATED);
     assertThat(savedCounter()).isEqualTo(before + 1);
