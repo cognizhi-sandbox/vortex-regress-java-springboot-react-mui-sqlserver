@@ -37,5 +37,14 @@ Differences left (not reasons the skill accepts, named for the reviewer): the le
 Measured: 11.5% of pixels differ, 45 differences.
 Differences left: as MCK-13, plus the mobile drawer navigation is the existing site shell's, not this mockup's.
 
-## CGNZ92-MCK-15 / CGNZ92-MCK-16 · Not allowed (Reader opens an Admin-only area)
-Not built and not measured: the mockup draws the Admin-only page "Everyone's entries", which no route in this ticket serves (spec discrepancy S1: it belongs to CGNZ92-I-0004). The server-side 403 it reacts to is built and tested. No `.measure.json` exists for these two.
+## CGNZ92-MCK-15 · Not allowed, Reader opens Everyone's entries (/review/all, 1440)
+Measured: 3.5% of pixels differ, 25 differences.
+Differences left:
+- "Priya Menon", the account id and the request reference "req-4b81e0c2a7f3": sample data (the built page names the signed-in person; the reference is not shown, as the page does not make a refused call itself).
+- "Back to Home" missing: not in the acceptance criteria; the mockup's single action "Check your role" is built.
+- Header identity block, avatar and left-navigation identity block: as MCK-13 (not built; the header shows name and role chip).
+- "v1.0.0": sample data.
+
+## CGNZ92-MCK-16 · Not allowed (390)
+Measured: 13.4% of pixels differ, 31 differences.
+Differences left: as MCK-15; the mobile drawer is the shared shell's.

@@ -17,7 +17,7 @@ AC 1, 2, 5, 7 covered by C-0037, C-0038, C-0041, C-0043. AC 3, 4, 6, 8, 9, 10 (e
 ACC-001: only two public entry points, tested. ACC-002: `@PreAuthorize` on the server, tested per role. API-103: problem details with request id. AVL-004: liveness, readiness (with db) public. Other listed rules: not touched.
 
 ## Deviations and gaps
-- Mockups MCK-15/16 (not allowed) not built: no Admin-only page exists yet. MCK-13/14 differences (rail identity block, avatar, copy button) left; see `design-check.md`. Tokens unchanged.
+- Mockups MCK-15/16 (not allowed) built as `/review/all` (`EveryonesEntriesPage`: Reader sees the not-allowed frame, Admin an empty frame; the list comes with Review entries). MCK-13/14 differences (rail identity block, avatar, copy button) left; see `design-check.md`. Tokens unchanged.
 - No new dependency, entity or schema change. `HelloController` and `UserController` kept (now authenticated), not removed.
 
 ## Verification

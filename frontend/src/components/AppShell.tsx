@@ -131,6 +131,7 @@ function Navigation({ onGo }: { onGo?: () => void }) {
 function pageName(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   if (path === "/account") return "Account";
+  if (path === "/review/all") return "Everyone's entries";
   return AREAS.find((a) => a.to === path)?.label ?? "Home";
 }
 

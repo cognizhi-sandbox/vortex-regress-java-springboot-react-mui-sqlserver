@@ -8,6 +8,7 @@ import { SignInProvider } from "./auth/session";
 import { AppShell } from "./components/AppShell";
 import { retryUnlessRefused, type AuthConfig } from "./lib/api";
 import { AccountPage } from "./pages/AccountPage";
+import { EveryonesEntriesPage } from "./pages/EveryonesEntriesPage";
 import { HomePage } from "./pages/HomePage";
 import { RecordPage } from "./pages/RecordPage";
 import { ReviewPage } from "./pages/ReviewPage";
@@ -29,6 +30,7 @@ const router = createBrowserRouter(
         { path: "/", element: <HomePage /> },
         { path: "/record", element: <RecordPage /> },
         { path: "/review", element: <ReviewPage /> },
+        { path: "/review/all", element: <EveryonesEntriesPage /> },
         { path: "/account", element: <AccountPage /> },
       ],
     },
