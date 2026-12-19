@@ -1,0 +1,573 @@
+{
+  "key": "CGNZ92-MCK-27",
+  "mockup": "artifacts/CGNZ92-S-0004/design/mockup-review-entries-admin-everyone-s-entries.html",
+  "url": "http://localhost:5181/review",
+  "width": 1440,
+  "at": "2026-12-19T13:55:08.538Z",
+  "pixelDifference": 0.0871,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 1743
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "DO",
+      "mockup": "div at 16,855"
+    },
+    {
+      "kind": "missing",
+      "text": "Daniel Okafor",
+      "mockup": "b at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "box",
+      "mockup": "77x17",
+      "built": "51x20"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1263,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Home / Review entries Admin Sign out",
+      "mockup": "header at 240,0"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1339,10",
+      "built": "1326,9"
+    },
+    {
+      "kind": "missing",
+      "text": "🔒 Lock a week",
+      "mockup": "button at 1115,98"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "button at 1254,98"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours worked",
+      "mockup": "span at 1184,177"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holiday · NL",
+      "mockup": "span at 1288,177"
+    },
+    {
+      "kind": "style",
+      "text": "0 h",
+      "prop": "position",
+      "mockup": "293,345",
+      "built": "326,346"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "ui-monospace"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "size",
+      "mockup": "11px",
+      "built": "13px"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "box",
+      "mockup": "16x14",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "position",
+      "mockup": "293,300",
+      "built": "616,1363"
+    },
+    {
+      "kind": "missing",
+      "text": "8 h",
+      "mockup": "text at 293,256"
+    },
+    {
+      "kind": "missing",
+      "text": "12 h",
+      "mockup": "text at 287,211"
+    },
+    {
+      "kind": "style",
+      "text": "1 Dec",
+      "prop": "position",
+      "mockup": "318,359",
+      "built": "352,360"
+    },
+    {
+      "kind": "missing",
+      "text": "7 Dec",
+      "mockup": "text at 522,359"
+    },
+    {
+      "kind": "missing",
+      "text": "14 Dec",
+      "mockup": "text at 757,359"
+    },
+    {
+      "kind": "missing",
+      "text": "Today",
+      "mockup": "text at 930,359"
+    },
+    {
+      "kind": "missing",
+      "text": "21 Dec",
+      "mockup": "text at 995,359"
+    },
+    {
+      "kind": "missing",
+      "text": "28 Dec",
+      "mockup": "text at 1233,359"
+    },
+    {
+      "kind": "style",
+      "text": "● 25 Dec · Christmas Day",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "● 25 Dec · Christmas Day",
+      "prop": "position",
+      "mockup": "281,386",
+      "built": "286,409"
+    },
+    {
+      "kind": "missing",
+      "text": "● 26 Dec · St. Stephen's Day",
+      "mockup": "span at 445,386"
+    },
+    {
+      "kind": "style",
+      "text": "My entries",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "My entries",
+      "prop": "box",
+      "mockup": "88x30",
+      "built": "75x39"
+    },
+    {
+      "kind": "style",
+      "text": "My entries",
+      "prop": "position",
+      "mockup": "267,444",
+      "built": "265,476"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "color",
+      "mockup": "rgb(22, 63, 120)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "background",
+      "mockup": "rgb(232, 240, 251)",
+      "built": "rgba(28, 36, 48, 0.12)"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "radius",
+      "mockup": "6px",
+      "built": "0px 8px 8px 0px"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "box",
+      "mockup": "136x30",
+      "built": "120x39"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "position",
+      "mockup": "357,444",
+      "built": "339,476"
+    },
+    {
+      "kind": "missing",
+      "text": "All people · newest first",
+      "mockup": "span at 1283,450"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "281,501",
+      "built": "276,546"
+    },
+    {
+      "kind": "style",
+      "text": "Person",
+      "prop": "position",
+      "mockup": "508,501",
+      "built": "446,546"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "800,501",
+      "built": "685,546"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "557x40",
+      "built": "25x17"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "859,490",
+      "built": "736,546"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "box",
+      "mockup": "227x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "265,530",
+      "built": "266,1363"
+    },
+    {
+      "kind": "missing",
+      "text": "LVLena Vos",
+      "mockup": "td at 492,530"
+    },
+    {
+      "kind": "missing",
+      "text": "LV",
+      "mockup": "span at 508,538"
+    },
+    {
+      "kind": "missing",
+      "text": "6 h",
+      "mockup": "td at 735,530"
+    },
+    {
+      "kind": "missing",
+      "text": "Repo walkthrough and first ticket: date picker bug",
+      "mockup": "td at 859,530"
+    },
+    {
+      "kind": "missing",
+      "text": "PMPriya Menon",
+      "mockup": "td at 492,570"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "span at 508,579"
+    },
+    {
+      "kind": "missing",
+      "text": "3.5 h",
+      "mockup": "td at 735,570"
+    },
+    {
+      "kind": "missing",
+      "text": "Sprint review prep and slides for Friday demo",
+      "mockup": "td at 859,570"
+    },
+    {
+      "kind": "missing",
+      "text": "TRTomás Reyes",
+      "mockup": "td at 492,610"
+    },
+    {
+      "kind": "missing",
+      "text": "TR",
+      "mockup": "span at 508,619"
+    },
+    {
+      "kind": "missing",
+      "text": "Warehouse sync incident follow-up",
+      "mockup": "td at 859,610"
+    },
+    {
+      "kind": "missing",
+      "text": "Customer call: renewal terms and follow-up notes",
+      "mockup": "td at 859,650"
+    },
+    {
+      "kind": "missing",
+      "text": "DODaniel Okafor",
+      "mockup": "td at 492,690"
+    },
+    {
+      "kind": "missing",
+      "text": "7.5 h",
+      "mockup": "td at 735,690"
+    },
+    {
+      "kind": "missing",
+      "text": "Budget review with finance and Q1 hiring plan",
+      "mockup": "td at 859,690"
+    },
+    {
+      "kind": "missing",
+      "text": "Thu 17 Dec 2026",
+      "mockup": "td at 265,730"
+    },
+    {
+      "kind": "missing",
+      "text": "AKAisha Karim",
+      "mockup": "td at 492,730"
+    },
+    {
+      "kind": "missing",
+      "text": "AK",
+      "mockup": "span at 508,739"
+    },
+    {
+      "kind": "missing",
+      "text": "Mobile release candidate testing on Android",
+      "mockup": "td at 859,730"
+    },
+    {
+      "kind": "missing",
+      "text": "Wed 16 Dec 2026",
+      "mockup": "td at 265,770"
+    },
+    {
+      "kind": "missing",
+      "text": "One-to-ones and team planning",
+      "mockup": "td at 859,770"
+    },
+    {
+      "kind": "missing",
+      "text": "Page 1",
+      "mockup": "span at 281,828"
+    },
+    {
+      "kind": "missing",
+      "text": "1–7 of 214",
+      "mockup": "span at 1241,828"
+    },
+    {
+      "kind": "missing",
+      "text": "‹",
+      "mockup": "button at 1318,819"
+    },
+    {
+      "kind": "missing",
+      "text": "›",
+      "mockup": "button at 1365,819"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,901",
+      "built": "346,1713"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,901"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "qa-admin",
+      "built": "span at 1202,18"
+    },
+    {
+      "kind": "extra",
+      "text": "Lock a week",
+      "built": "button at 1125,96"
+    },
+    {
+      "kind": "extra",
+      "text": "8 Dec",
+      "built": "tspan at 583,360"
+    },
+    {
+      "kind": "extra",
+      "text": "15 Dec",
+      "built": "tspan at 811,360"
+    },
+    {
+      "kind": "extra",
+      "text": "22 Dec",
+      "built": "tspan at 1042,360"
+    },
+    {
+      "kind": "extra",
+      "text": "29 Dec",
+      "built": "tspan at 1273,360"
+    },
+    {
+      "kind": "extra",
+      "text": "5 h",
+      "built": "tspan at 326,293"
+    },
+    {
+      "kind": "extra",
+      "text": "10 h",
+      "built": "tspan at 319,241"
+    },
+    {
+      "kind": "extra",
+      "text": "All people · Newest first · select a column to sort",
+      "built": "p at 476,485"
+    },
+    {
+      "kind": "extra",
+      "text": "Remove sorting from Date",
+      "built": "button at 303,541"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026",
+      "built": "div at 266,583"
+    },
+    {
+      "kind": "extra",
+      "text": "qa-reader",
+      "built": "div at 436,583"
+    },
+    {
+      "kind": "extra",
+      "text": "3 h",
+      "built": "div at 616,583"
+    },
+    {
+      "kind": "extra",
+      "text": "Second entry same day",
+      "built": "div at 726,583"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin entry 0",
+      "built": "div at 726,635"
+    },
+    {
+      "kind": "extra",
+      "text": "2 h",
+      "built": "div at 616,687"
+    },
+    {
+      "kind": "extra",
+      "text": "Reader entry 0",
+      "built": "div at 726,687"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin entry 1",
+      "built": "div at 726,1363"
+    },
+    {
+      "kind": "extra",
+      "text": "Reader entry 1",
+      "built": "div at 726,1415"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1051,1640"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "div at 1154,1635"
+    },
+    {
+      "kind": "extra",
+      "text": "1–20 of 125",
+      "built": "p at 1235,1640"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1333,1630"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1373,1630"
+    }
+  ]
+}

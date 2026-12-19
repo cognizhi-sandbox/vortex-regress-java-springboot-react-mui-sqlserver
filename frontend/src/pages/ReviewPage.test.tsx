@@ -157,7 +157,9 @@ describe("ReviewPage", () => {
     const mock = renderPage({ roles: ["Admin"] });
     fireEvent.click(await screen.findByRole("button", { name: /lock a week/i }));
     const dialog = await screen.findByRole("dialog");
-    fireEvent.change(within(dialog).getByLabelText("Date"), { target: { value: "2026-04-22" } });
+    fireEvent.change(within(dialog).getByLabelText("A date in the week"), {
+      target: { value: "2026-04-22" },
+    });
     fireEvent.click(within(dialog).getByRole("button", { name: /^lock week$/i }));
     await waitFor(() => {
       const call = mock.mock.calls.find(
