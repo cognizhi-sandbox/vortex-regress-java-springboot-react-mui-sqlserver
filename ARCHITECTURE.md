@@ -60,3 +60,8 @@ served carries its `trace.id` (`TraceIdFilter`: the caller's `traceparent` trace
 one, answered in `X-Trace-Id`). The image serves the built frontend; a path under `assets/` or with
 a dot is a file, any other path not under `/api`, `/actuator` or `/v3` loads the page
 (`SpaController`).
+
+## Key Decisions
+
+- **Access is enforced on the server.** Every `/api/**` call needs a valid token; the only public API paths are `/api/auth-config` and `/actuator/health/**`, listed once in `config/SecurityConfig.java`. Admin-only handlers carry `@PreAuthorize("hasRole('Admin')")`; the page only hides. Rationale: ACC-001 and ACC-002. Authored in change cgnz92-i-0002-product-access-sign-in-rol (D1, D2).
+- **Entry data is scoped by the token subject.** Queries filter by `CurrentUser` unless an Admin asks for everyone's. Rationale: a feature that forgets the filter leaks another person's hours. Authored in change cgnz92-i-0002-product-access-sign-in-rol (D3).
