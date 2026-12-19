@@ -1,0 +1,419 @@
+{
+  "key": "CGNZ92-MCK-29",
+  "mockup": "artifacts/CGNZ92-S-0004/design/mockup-lock-a-week-admin-confirmation.html",
+  "url": "http://localhost:5181/review",
+  "width": 1440,
+  "at": "2026-12-19T13:15:31.700Z",
+  "pixelDifference": 0.9901,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "DO",
+      "mockup": "div at 16,855"
+    },
+    {
+      "kind": "missing",
+      "text": "Daniel Okafor",
+      "mockup": "b at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "box",
+      "mockup": "77x17",
+      "built": "51x20"
+    },
+    {
+      "kind": "style",
+      "text": "Admin",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1263,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Home / Review entries Admin",
+      "mockup": "header at 240,0"
+    },
+    {
+      "kind": "missing",
+      "text": "🔒 Lock a week",
+      "mockup": "button at 1115,98"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "button at 1254,98"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day",
+      "prop": "weight",
+      "mockup": "700",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "December 2026",
+      "prop": "position",
+      "mockup": "400,175",
+      "built": "429,177"
+    },
+    {
+      "kind": "missing",
+      "text": "Date · Person · Hours · Note",
+      "mockup": "div at 265,415"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 Lena Vos 6 h",
+      "mockup": "div at 265,455"
+    },
+    {
+      "kind": "missing",
+      "text": "Lena Vos",
+      "mockup": "span at 506,467"
+    },
+    {
+      "kind": "missing",
+      "text": "6 h",
+      "mockup": "span at 682,467"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 Priya Menon 3.5 h",
+      "mockup": "div at 265,495"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "span at 506,507"
+    },
+    {
+      "kind": "missing",
+      "text": "3.5 h",
+      "mockup": "span at 703,507"
+    },
+    {
+      "kind": "missing",
+      "text": "Fri 18 Dec 2026 Tomás Reyes 8 h",
+      "mockup": "div at 265,535"
+    },
+    {
+      "kind": "missing",
+      "text": "Tomás Reyes",
+      "mockup": "span at 506,547"
+    },
+    {
+      "kind": "missing",
+      "text": "8 h",
+      "mockup": "span at 704,547"
+    },
+    {
+      "kind": "missing",
+      "text": "🔒",
+      "mockup": "span at 624,281"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "size",
+      "mockup": "18px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "box",
+      "mockup": "270x24",
+      "built": "108x37"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "676,281",
+      "built": "1125,96"
+    },
+    {
+      "kind": "missing",
+      "text": "Pick any date and the whole week is locked.",
+      "mockup": "div at 676,309"
+    },
+    {
+      "kind": "missing",
+      "text": "✕",
+      "mockup": "button at 1020,281"
+    },
+    {
+      "kind": "missing",
+      "text": "A date in the week",
+      "mockup": "label at 624,343"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-16",
+      "mockup": "input at 624,366"
+    },
+    {
+      "kind": "missing",
+      "text": "Weeks run Monday to Sunday.",
+      "mockup": "div at 624,412"
+    },
+    {
+      "kind": "missing",
+      "text": "📅",
+      "mockup": "span at 637,467"
+    },
+    {
+      "kind": "missing",
+      "text": "Week to lock",
+      "mockup": "div at 666,458"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 14 Dec 2026 – Sun 20 Dec 2026",
+      "mockup": "b at 666,475"
+    },
+    {
+      "kind": "missing",
+      "text": "● Open",
+      "mockup": "span at 984,465"
+    },
+    {
+      "kind": "missing",
+      "text": "Nobody can add or change an entry dated in this week once it’s locked.",
+      "mockup": "li at 642,522"
+    },
+    {
+      "kind": "missing",
+      "text": "Locking a week that’s already locked changes nothing.",
+      "mockup": "li at 642,543"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "862,583",
+      "built": "766,529"
+    },
+    {
+      "kind": "missing",
+      "text": "🔒 Lock week",
+      "mockup": "button at 941,583"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "rev-admin",
+      "built": "span at 1199,18"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign out",
+      "built": "button at 1326,9"
+    },
+    {
+      "kind": "extra",
+      "text": "1 Dec",
+      "built": "tspan at 352,360"
+    },
+    {
+      "kind": "extra",
+      "text": "8 Dec",
+      "built": "tspan at 583,360"
+    },
+    {
+      "kind": "extra",
+      "text": "15 Dec",
+      "built": "tspan at 811,360"
+    },
+    {
+      "kind": "extra",
+      "text": "22 Dec",
+      "built": "tspan at 1042,360"
+    },
+    {
+      "kind": "extra",
+      "text": "29 Dec",
+      "built": "tspan at 1273,360"
+    },
+    {
+      "kind": "extra",
+      "text": "0 h",
+      "built": "tspan at 326,346"
+    },
+    {
+      "kind": "extra",
+      "text": "5 h",
+      "built": "tspan at 326,293"
+    },
+    {
+      "kind": "extra",
+      "text": "10 h",
+      "built": "tspan at 319,241"
+    },
+    {
+      "kind": "extra",
+      "text": "● 25 Dec · Christmas Day",
+      "built": "span at 286,409"
+    },
+    {
+      "kind": "extra",
+      "text": "● 26 Dec · St. Stephen's Day",
+      "built": "span at 462,409"
+    },
+    {
+      "kind": "extra",
+      "text": "My entries",
+      "built": "button at 265,476"
+    },
+    {
+      "kind": "extra",
+      "text": "Everyone's entries",
+      "built": "button at 339,476"
+    },
+    {
+      "kind": "extra",
+      "text": "Newest first · select a column to sort",
+      "built": "p at 476,485"
+    },
+    {
+      "kind": "extra",
+      "text": "Date",
+      "built": "div at 276,546"
+    },
+    {
+      "kind": "extra",
+      "text": "Remove sorting from Date",
+      "built": "button at 303,541"
+    },
+    {
+      "kind": "extra",
+      "text": "Hours",
+      "built": "div at 505,546"
+    },
+    {
+      "kind": "extra",
+      "text": "Note",
+      "built": "div at 556,546"
+    },
+    {
+      "kind": "extra",
+      "text": "Thu 17 Dec 2026",
+      "built": "div at 266,583"
+    },
+    {
+      "kind": "extra",
+      "text": "7.5 h",
+      "built": "div at 436,583"
+    },
+    {
+      "kind": "extra",
+      "text": "Budget review with finance and Q1 hiring plan",
+      "built": "div at 546,583"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1077,652"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "div at 1179,647"
+    },
+    {
+      "kind": "extra",
+      "text": "1–1 of 1",
+      "built": "p at 1260,652"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1333,642"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1373,642"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in with Microsoft Entra ID",
+      "built": "span at 346,870"
+    },
+    {
+      "kind": "extra",
+      "text": "Pick any date and the whole week is locked. Nobody can add entries dated in a locked week.",
+      "built": "p at 522,390"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-19",
+      "built": "input at 522,448"
+    },
+    {
+      "kind": "extra",
+      "text": "Lock week",
+      "built": "button at 838,529"
+    }
+  ]
+}

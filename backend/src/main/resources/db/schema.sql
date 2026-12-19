@@ -5,6 +5,11 @@
         primary key (id)
     );
 
+    create table locked_weeks (
+        monday date not null,
+        primary key (monday)
+    );
+
     create table time_entry (
         entry_date date not null,
         hours numeric(4,2) not null,

@@ -30,3 +30,26 @@ BEGIN
     FROM {schema}.time_entry t JOIN inserted i ON i.id = t.id;
 END
 GO
+CREATE VIEW {schema}.daily_totals AS
+  SELECT user_id, entry_date, SUM(hours) AS total_hours
+  FROM {schema}.time_entry
+  GROUP BY user_id, entry_date
+GO
+CREATE PROCEDURE {schema}.lock_week @monday date AS
+BEGIN
+  SET NOCOUNT ON;
+  -- Locking a locked week changes nothing.
+  IF NOT EXISTS (SELECT 1 FROM {schema}.locked_weeks WITH (UPDLOCK, HOLDLOCK) WHERE monday = @monday)
+    INSERT INTO {schema}.locked_weeks (monday) VALUES (@monday);
+END
+GO
+CREATE TRIGGER {schema}.time_entry_locked_week ON {schema}.time_entry AFTER INSERT, UPDATE AS
+BEGIN
+  SET NOCOUNT ON;
+  -- 1900-01-01 was a Monday, so the day count modulo 7 is the weekday offset from Monday.
+  IF EXISTS (
+    SELECT 1 FROM inserted i JOIN {schema}.locked_weeks l
+      ON l.monday = DATEADD(day, -(DATEDIFF(day, '19000101', i.entry_date) % 7), i.entry_date))
+    THROW 50002, N'The week is locked.', 1;
+END
+GO

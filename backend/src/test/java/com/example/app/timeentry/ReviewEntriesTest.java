@@ -143,8 +143,8 @@ class ReviewEntriesTest {
   @Test
   @DisplayName("[CGNZ92-C-0008] changing an entry in a locked week is refused")
   void refusesAChangeInALockedWeek() {
-    assertThat(add(reader("rv-c8"), "2026-02-04", 2, "first")).hasStatus(HttpStatus.CREATED);
-    assertThat(lock(admin("rv-admin"), "2026-02-04")).hasStatusOk();
+    assertThat(add(reader("rv-c8"), "2026-09-02", 2, "first")).hasStatus(HttpStatus.CREATED);
+    assertThat(lock(admin("rv-admin"), "2026-09-02")).hasStatusOk();
     assertThatThrownBy(
             () ->
                 jdbc.update(
@@ -161,9 +161,9 @@ class ReviewEntriesTest {
   @Test
   @DisplayName("[CGNZ92-C-0009] locking an already locked week has no effect")
   void lockingTwiceChangesNothing() {
-    assertThat(lock(admin("rv-admin"), "2026-01-14")).hasStatusOk();
-    assertThat(lock(admin("rv-admin"), "2026-01-16")).hasStatusOk();
-    assertThat(lockedWeeks("2026-01-12")).isEqualTo(1);
+    assertThat(lock(admin("rv-admin"), "2026-08-12")).hasStatusOk();
+    assertThat(lock(admin("rv-admin"), "2026-08-14")).hasStatusOk();
+    assertThat(lockedWeeks("2026-08-10")).isEqualTo(1);
   }
 
   @Test
@@ -297,9 +297,9 @@ class ReviewEntriesTest {
   @Test
   @DisplayName("[CGNZ92-C-0044] a Reader receives only their own entries, newest first")
   void readerSeesOwnEntries() {
-    add(reader("rv-u1"), "2026-04-01", 1, "u1-old");
-    add(reader("rv-u1"), "2026-04-03", 2, "u1-new");
-    add(reader("rv-u2"), "2026-04-02", 3, "u2");
+    assertThat(add(reader("rv-u1"), "2026-04-01", 1, "u1-old")).hasStatus(HttpStatus.CREATED);
+    assertThat(add(reader("rv-u1"), "2026-04-03", 2, "u1-new")).hasStatus(HttpStatus.CREATED);
+    assertThat(add(reader("rv-u2"), "2026-04-02", 3, "u2")).hasStatus(HttpStatus.CREATED);
     var list = assertThat(mvc.get().uri("/api/time-entries").with(reader("rv-u1"))).hasStatusOk().bodyJson();
     list.extractingPath("$.totalElements").isEqualTo(2);
     list.extractingPath("$.content[0].note").isEqualTo("u1-new");
@@ -309,8 +309,8 @@ class ReviewEntriesTest {
   @Test
   @DisplayName("[CGNZ92-C-0045] an Admin receives everyone's entries")
   void adminSeesEveryone() {
-    add(reader("rv-a1"), "2026-04-01", 1, "a1");
-    add(reader("rv-a2"), "2026-04-02", 1, "a2");
+    assertThat(add(reader("rv-a1"), "2026-04-01", 1, "a1")).hasStatus(HttpStatus.CREATED);
+    assertThat(add(reader("rv-a2"), "2026-04-02", 1, "a2")).hasStatus(HttpStatus.CREATED);
     var text =
         assertThat(mvc.get().uri("/api/time-entries/all?size=100").with(admin("rv-boss")))
             .hasStatusOk()

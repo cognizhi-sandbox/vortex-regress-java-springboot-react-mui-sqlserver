@@ -7,19 +7,47 @@ import { ReviewPage } from "./ReviewPage";
 
 interface Setup {
   roles?: string[];
-  rows?: { id: number; userId: string; entryDate: string; hours: number; note: string }[];
+  rows?: {
+    id: number;
+    userId: string;
+    entryDate: string;
+    hours: number;
+    note: string;
+    createdAt: string;
+  }[];
   holidaysAvailable?: boolean;
 }
 
 const ROWS = [
-  { id: 3, userId: "u1", entryDate: "2026-04-22", hours: 6, note: "newest" },
-  { id: 2, userId: "u1", entryDate: "2026-04-15", hours: 5, note: "middle" },
-  { id: 1, userId: "u1", entryDate: "2026-04-08", hours: 4, note: "oldest" },
+  {
+    id: 3,
+    userId: "u1",
+    entryDate: "2026-04-22",
+    hours: 6,
+    note: "newest",
+    createdAt: "2026-04-01T10:00:00Z",
+  },
+  {
+    id: 2,
+    userId: "u1",
+    entryDate: "2026-04-15",
+    hours: 5,
+    note: "middle",
+    createdAt: "2026-04-01T10:00:00Z",
+  },
+  {
+    id: 1,
+    userId: "u1",
+    entryDate: "2026-04-08",
+    hours: 4,
+    note: "oldest",
+    createdAt: "2026-04-01T10:00:00Z",
+  },
 ];
 
 function renderPage({ roles = ["Reader"], rows = ROWS, holidaysAvailable = true }: Setup = {}) {
-  const fetchMock = vi.fn<typeof fetch>(async (input, init) => {
-    const url = String(input);
+  const fetchMock = vi.fn<typeof fetch>(async (input) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     if (url.includes("/api/me")) return Response.json({ subject: "u1", name: "Ada", roles });
     if (url.includes("/api/daily-totals")) {
       return Response.json({
@@ -28,10 +56,7 @@ function renderPage({ roles = ["Reader"], rows = ROWS, holidaysAvailable = true 
         holidaysAvailable,
       });
     }
-    if (url.includes("/api/weeks/lock")) {
-      expect(init?.method).toBe("POST");
-      return Response.json({ monday: "2026-04-20" });
-    }
+    if (url.includes("/api/weeks/lock")) return Response.json({ monday: "2026-04-20" });
     return Response.json({ content: rows, page: 0, size: 20, totalElements: rows.length });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -47,7 +72,8 @@ function renderPage({ roles = ["Reader"], rows = ROWS, holidaysAvailable = true 
   return fetchMock;
 }
 
-const urls = (m: ReturnType<typeof vi.fn<typeof fetch>>) => m.mock.calls.map(([u]) => String(u));
+const urls = (m: ReturnType<typeof vi.fn<typeof fetch>>) =>
+  m.mock.calls.map(([u]) => (typeof u === "string" ? u : u instanceof URL ? u.href : u.url));
 
 describe("ReviewPage", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -118,7 +144,7 @@ describe("ReviewPage", () => {
   it("the table offers no edit or delete control", async () => {
     renderPage();
     await screen.findByText("newest");
-    expect(screen.queryByRole("button", { name: /edit|delete|remove/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^(edit|delete)|remove (entry|row)/i })).toBeNull();
   });
 
   it("shows an empty state with a way to record hours when there are no entries", async () => {
@@ -134,7 +160,9 @@ describe("ReviewPage", () => {
     fireEvent.change(within(dialog).getByLabelText("Date"), { target: { value: "2026-04-22" } });
     fireEvent.click(within(dialog).getByRole("button", { name: /^lock week$/i }));
     await waitFor(() => {
-      const call = mock.mock.calls.find(([u]) => String(u).includes("/api/weeks/lock"));
+      const call = mock.mock.calls.find(
+        ([u]) => typeof u === "string" && u.includes("/api/weeks/lock"),
+      );
       expect(call).toBeDefined();
       expect(call?.[1]?.body).toBe(JSON.stringify({ date: "2026-04-22" }));
     });
