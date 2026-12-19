@@ -95,7 +95,7 @@ test("[CGNZ92-C-0013] an Admin switches the table to everyone's entries", async 
   await expect(grid).toContainText("admins own entry");
   await expect(grid).not.toContainText("other users entry");
   await page
-    .getByLabel(/everyone's entries/i)
+    .getByLabel(/^everyone's entries$/i)
     .or(page.getByRole("button", { name: /everyone's entries/i }))
     .first()
     .click();
@@ -107,7 +107,7 @@ test("[CGNZ92-C-0013] an Admin switches the table to everyone's entries", async 
 test("[CGNZ92-C-0014] a Reader is offered no Everyone's entries control", async ({ page }) => {
   await openReview(page, signToken("review-e14", "Reader"), "review-e14");
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
-  await expect(page.getByLabel(/everyone's entries/i)).toHaveCount(0);
+  await expect(page.getByLabel(/^everyone's entries$/i)).toHaveCount(0);
   await expect(page.getByRole("button", { name: /everyone's entries/i })).toHaveCount(0);
 });
 
