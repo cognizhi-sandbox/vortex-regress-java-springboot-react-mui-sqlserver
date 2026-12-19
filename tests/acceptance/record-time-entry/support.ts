@@ -1,8 +1,8 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { createSign, generateKeyPairSync, randomBytes } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import type { APIRequestContext } from "@playwright/test";
 
@@ -175,8 +175,48 @@ export const tomorrow = () => {
 /** The backend's console log so far. */
 export const logText = () => readFileSync(process.env.ACCEPTANCE_BACKEND_LOG as string, "utf8");
 
+// Java source for a program that inserts one row into time_entry with plain SQL, a path other
+// than the API. The application keeps its tables in a throwaway schema (t_ and 16 hex digits):
+// the newest one that holds time_entry is the running application's.
+const SQL_INSERT = `import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class SqlInsert {
+  public static void main(String[] a) throws Exception {
+    try (Connection c =
+        DriverManager.getConnection(
+            System.getenv("DATABASE_URL"),
+            System.getenv("DATABASE_USER"),
+            System.getenv("DATABASE_PASSWORD"))) {
+      String schema = null;
+      try (Statement s = c.createStatement();
+          ResultSet r =
+              s.executeQuery(
+                  "select top 1 sc.name from sys.tables t join sys.schemas sc on sc.schema_id = t.schema_id"
+                      + " where t.name = 'time_entry' and sc.name like 't[_]%' order by t.create_date desc")) {
+        if (r.next()) schema = r.getString(1);
+      }
+      if (schema == null) throw new IllegalStateException("no time_entry table found");
+      String sql =
+          "insert into [" + schema + "].time_entry (user_id, entry_date, hours, note, created_at)"
+              + " values (?, ?, ?, ?, sysutcdatetime())";
+      try (PreparedStatement p = c.prepareStatement(sql)) {
+        p.setString(1, a[0]);
+        p.setString(2, a[1]);
+        p.setBigDecimal(3, new java.math.BigDecimal(a[2]));
+        p.setString(4, a[3]);
+        p.executeUpdate();
+      }
+    }
+  }
+}
+`;
+
 /**
- * Inserts an entry with plain SQL, not through the API (java runs SqlInsert.java with the
+ * Inserts an entry with plain SQL, not through the API (java runs the program above with the
  * backend's own SQL Server driver, from the local Maven repository, on DATABASE_URL).
  */
 export function insertEntryBySql(userId: string, entryDate: string, hours: number, note: string) {
@@ -184,7 +224,12 @@ export function insertEntryBySql(userId: string, entryDate: string, hours: numbe
     homedir(),
     ".m2/repository/com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar",
   );
-  execFileSync("java", ["-cp", jar, join(__dirname, "SqlInsert.java"), userId, entryDate, String(hours), note], {
-    stdio: "pipe",
-  });
+  const dir = mkdtempSync(join(tmpdir(), "rte-sql-"));
+  const file = join(dir, "SqlInsert.java");
+  writeFileSync(file, SQL_INSERT);
+  try {
+    execFileSync("java", ["-cp", jar, file, userId, entryDate, String(hours), note], { stdio: "pipe" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
