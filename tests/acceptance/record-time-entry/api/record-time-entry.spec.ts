@@ -11,7 +11,6 @@ import {
   startProvider,
   stop,
   today,
-  tomorrow,
 } from "../support";
 
 // One file for the API cases: the stand-ins listen on fixed ports, and the cases share one
@@ -110,22 +109,6 @@ test("[CGNZ92-C-0026] the save succeeds and the failure is logged when Notificat
         .some((l) => /notif/i.test(l) && /warn|error|fail|time/i.test(l)),
     )
     .toBe(true);
-});
-
-// case: CGNZ92-C-0027@v1
-test("[CGNZ92-C-0027] the server rejects 0 and 25 hours and stores nothing", async ({ request }) => {
-  const token = signToken("rte-c27");
-  for (const hours of [0, 25]) {
-    expect((await saveEntry(request, token, PAST, hours)).status()).toBe(400);
-  }
-  expect(await ownEntries(request, token)).toHaveLength(0);
-});
-
-// case: CGNZ92-C-0028@v1
-test("[CGNZ92-C-0028] the server rejects a future date and stores nothing", async ({ request }) => {
-  const token = signToken("rte-c28");
-  expect((await saveEntry(request, token, tomorrow(), 2)).status()).toBe(400);
-  expect(await ownEntries(request, token)).toHaveLength(0);
 });
 
 // case: CGNZ92-C-0029@v1

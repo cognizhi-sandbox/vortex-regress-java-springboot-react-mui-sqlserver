@@ -84,21 +84,29 @@ async function submitAndCountPosts(
 }
 
 // case: CGNZ92-C-0027@v1
-test("[CGNZ92-C-0027] the form rejects 0 and 25 hours and sends nothing", async ({ page, request }) => {
+test("[CGNZ92-C-0027] the form and the server reject 0 and 25 hours and store nothing", async ({ page, request }) => {
   const sub = "rte-e27";
   const token = signToken(sub);
   await openRecord(page, token, sub);
   expect(await submitAndCountPosts(page, "2026-01-14", "0")).toBe(0);
   expect(await submitAndCountPosts(page, "2026-01-14", "25")).toBe(0);
   expect(await ownEntries(request, token)).toHaveLength(0);
+  // The server refuses the same values when sent directly.
+  for (const hours of [0, 25]) {
+    expect((await saveEntry(request, token, "2026-01-14", hours)).status()).toBe(400);
+  }
+  expect(await ownEntries(request, token)).toHaveLength(0);
 });
 
 // case: CGNZ92-C-0028@v1
-test("[CGNZ92-C-0028] the form rejects a future date and sends nothing", async ({ page, request }) => {
+test("[CGNZ92-C-0028] the form and the server reject a future date and store nothing", async ({ page, request }) => {
   const sub = "rte-e28";
   const token = signToken(sub);
   await openRecord(page, token, sub);
   expect(await submitAndCountPosts(page, tomorrow(), "2")).toBe(0);
+  expect(await ownEntries(request, token)).toHaveLength(0);
+  // The server refuses the same date when sent directly.
+  expect((await saveEntry(request, token, tomorrow(), 2)).status()).toBe(400);
   expect(await ownEntries(request, token)).toHaveLength(0);
 });
 
