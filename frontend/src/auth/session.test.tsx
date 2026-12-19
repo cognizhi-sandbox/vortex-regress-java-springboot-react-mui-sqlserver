@@ -68,6 +68,7 @@ function userFrom(state: unknown): OidcUser {
 }
 
 beforeEach(() => {
+  sessionStorage.clear();
   oidc.props = {};
   oidc.expired = [];
   oidc.auth.isLoading = false;
@@ -129,51 +130,77 @@ describe("the provider wrapper", () => {
     expect(oidc.auth.removeUser).toHaveBeenCalledTimes(1);
   });
 
-  it("uses no provider when the backend names none", () => {
+  it("uses no provider, and shows the page, when the backend names none", () => {
     page(OFF);
     expect(oidc.props).toEqual({});
-    expect(screen.getByText("Sign-in is not set up for this environment.")).toBeDefined();
+    expect(screen.getByText("The protected page")).toBeDefined();
   });
 });
 
 describe("the page guard", () => {
-  it("offers to go to the provider and come back to this page", () => {
+  it("[CGNZ92-C-0038] sends a signed-out visitor to the provider with no content shown", () => {
     page();
     expect(screen.queryByText("The protected page")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     const { pathname, search, hash } = window.location;
+    expect(oidc.auth.signinRedirect).toHaveBeenCalledTimes(1);
     expect(oidc.auth.signinRedirect).toHaveBeenCalledWith({
       state: `${pathname}${search}${hash}`,
     });
+    expect(screen.getByRole("heading", { name: "Time entries" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Opening Microsoft sign-in…" })).toHaveProperty(
+      "disabled",
+      true,
+    );
     expect(screen.queryByText(/Sign-in failed/)).toBeNull();
+  });
+
+  it("stops on the failure screen when a redirect just happened and no session came back", () => {
+    sessionStorage.setItem(
+      "signin.lastRedirect",
+      `${String(Date.now())} ${window.location.pathname}${window.location.search}`,
+    );
+    page();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeDefined();
+    expect(oidc.auth.signinRedirect).not.toHaveBeenCalled();
+  });
+
+  it("redirects again for another page than the one just redirected from", () => {
+    sessionStorage.setItem("signin.lastRedirect", `${String(Date.now())} /elsewhere`);
+    page();
+    expect(oidc.auth.signinRedirect).toHaveBeenCalledTimes(1);
   });
 
   it("shows the page once there is a session", () => {
     oidc.auth.isAuthenticated = true;
     page();
     expect(screen.getByText("The protected page")).toBeDefined();
+    expect(oidc.auth.signinRedirect).not.toHaveBeenCalled();
   });
 
-  it("waits while the provider's answer is read", () => {
+  it("waits while the provider's answer is read, without a second redirect", () => {
     oidc.auth.isLoading = true;
     page();
-    expect(screen.getByLabelText("Signing in")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Opening Microsoft sign-in…" })).toBeDefined();
     expect(screen.queryByText("The protected page")).toBeNull();
+    expect(oidc.auth.signinRedirect).not.toHaveBeenCalled();
   });
 
   it("says what failed even with a session, and shows no page", () => {
     oidc.auth.isAuthenticated = true;
     oidc.auth.error = new Error("invalid_grant");
     page();
-    expect(screen.getByText("Sign-in failed: invalid_grant")).toBeDefined();
+    expect(screen.getByText("invalid_grant", { exact: false })).toBeDefined();
     expect(screen.queryByText("The protected page")).toBeNull();
   });
 
-  it("says what failed and offers another try", () => {
+  it("says what failed and offers another try, without redirecting by itself", () => {
     oidc.auth.error = new Error("invalid_grant");
     page();
-    expect(screen.getByText("Sign-in failed: invalid_grant")).toBeDefined();
-    expect(screen.getByRole("button", { name: "Sign in" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Sign-in didn't finish" })).toBeDefined();
+    expect(screen.getByRole("alert").textContent).toContain("Sign-in failed:");
+    expect(oidc.auth.signinRedirect).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(oidc.auth.signinRedirect).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("The protected page")).toBeNull();
   });
 });

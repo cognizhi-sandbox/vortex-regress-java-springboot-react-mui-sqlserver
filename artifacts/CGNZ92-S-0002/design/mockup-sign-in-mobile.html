@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Time entries</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1C2430;background:#F6F8FB;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1E5AA8;outline-offset:2px}
+.logo{background:#1E5AA8;color:#fff;display:grid;place-items:center;flex:none}
+.btn-p{background:#1E5AA8;color:#fff}.btn-p:hover{background:#163F78}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:48px 20px 24px}
+.sc{width:100%;padding:24px}
+.sc .logo{width:48px;height:48px;border-radius:10px;margin-bottom:20px}
+.sc h1{font-size:26px;font-weight:600;margin:0 0 6px}.sc .lead{color:#5A6473;margin:0 0 24px;line-height:1.5}
+.ms{width:100%;height:52px;border-radius:8px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent}
+.ms .sq{display:grid;grid-template-columns:8px 8px;gap:2px}.ms .sq i{width:8px;height:8px;display:block;background:#fff;opacity:.95}
+.ms:disabled{opacity:.7;cursor:progress}
+.note{margin:20px 0 0;padding-top:16px;border-top:1px solid #E3E7ED;font-size:12px;color:#5A6473;line-height:1.5}
+.below{margin-top:16px;font-size:12px;color:#5A6473;display:flex;gap:12px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite;display:none}
+@keyframes r{to{transform:rotate(360deg)}}.busy .spin{display:block}.busy .sq{display:none}
+</style></head><body><div class="wrap"><div class="sc">
+<span class="logo"><svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<h1>Time entries</h1><p class="lead">Sign in to record and review your hours.</p>
+<button class="ms btn-p" data-signin data-goto="Landing page · Mobile"><span class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="spin" aria-hidden="true"></span><span class="lbl">Sign in with Microsoft</span></button>
+<p class="note">You sign in with your organisation's Microsoft account. Your role — Admin or Reader — comes from that account; ask your administrator if it's wrong.</p>
+</div><div class="below"><span>Time entries</span><span class="mono">v1.0.0</span></div></div><script>document.querySelectorAll('[data-signin]').forEach(b=>b.addEventListener('click',()=>{b.classList.add('busy');b.disabled=true;b.querySelector('.lbl').textContent='Opening Microsoft sign-in…'}));</script></body></html>

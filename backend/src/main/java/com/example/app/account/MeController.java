@@ -2,7 +2,6 @@ package com.example.app.account;
 
 import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,17 +18,8 @@ public class MeController {
 
   @GetMapping("/api/me")
   public Me me(JwtAuthenticationToken auth) {
-    String name = auth.getToken().getClaimAsString("name");
-    if (name == null) name = auth.getToken().getClaimAsString("preferred_username");
-    if (name == null) name = auth.getName();
-    List<String> roles =
-        auth.getAuthorities().stream()
-            .map(GrantedAuthority::getAuthority)
-            .filter(a -> a.startsWith("ROLE_"))
-            .map(a -> a.substring("ROLE_".length()))
-            .sorted()
-            .toList();
-    return new Me(auth.getName(), name, roles);
+    CurrentUser user = CurrentUser.of(auth);
+    return new Me(user.subject(), user.name(), user.roles());
   }
 
   /** Only a user with the role Admin may call this; any other signed-in user is answered 403. */

@@ -1,0 +1,319 @@
+{
+  "key": "CGNZ92-MCK-14",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-account-mobile.html",
+  "url": "http://localhost:5181/account",
+  "width": 390,
+  "at": "2026-12-19T11:56:15.818Z",
+  "pixelDifference": 0.1153,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "249x21",
+      "built": "55x24"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "309,17",
+      "built": "227,18"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "358x48",
+      "built": "90x48"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "16,136",
+      "built": "296,4"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 33,217"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "b at 95,220"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "box",
+      "mockup": "186x17",
+      "built": "324x20"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "95,244",
+      "built": "33,209"
+    },
+    {
+      "kind": "style",
+      "text": "Name",
+      "prop": "box",
+      "mockup": "324x33",
+      "built": "140x42"
+    },
+    {
+      "kind": "style",
+      "text": "Name",
+      "prop": "position",
+      "mockup": "33,286",
+      "built": "33,244"
+    },
+    {
+      "kind": "style",
+      "text": "Role",
+      "prop": "box",
+      "mockup": "324x34",
+      "built": "140x24"
+    },
+    {
+      "kind": "style",
+      "text": "Role",
+      "prop": "position",
+      "mockup": "33,345",
+      "built": "33,298"
+    },
+    {
+      "kind": "style",
+      "text": "Account ID",
+      "prop": "box",
+      "mockup": "324x34",
+      "built": "140x39"
+    },
+    {
+      "kind": "style",
+      "text": "Account ID",
+      "prop": "position",
+      "mockup": "33,409",
+      "built": "33,334"
+    },
+    {
+      "kind": "style",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "prop": "size",
+      "mockup": "13px",
+      "built": "18px"
+    },
+    {
+      "kind": "style",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "prop": "box",
+      "mockup": "234x18",
+      "built": "324x54"
+    },
+    {
+      "kind": "style",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "prop": "position",
+      "mockup": "33,460",
+      "built": "33,155"
+    },
+    {
+      "kind": "missing",
+      "text": "Copy account ID",
+      "mockup": "button at 273,447"
+    },
+    {
+      "kind": "style",
+      "text": "What the Reader role lets you do",
+      "prop": "position",
+      "mockup": "33,541",
+      "built": "33,431"
+    },
+    {
+      "kind": "style",
+      "text": "Roles come from your Microsoft account. Ask your administrator if yours is wrong.",
+      "prop": "position",
+      "mockup": "33,566",
+      "built": "33,455"
+    },
+    {
+      "kind": "style",
+      "text": "Record your own time entries",
+      "prop": "box",
+      "mockup": "292x18",
+      "built": "178x21"
+    },
+    {
+      "kind": "style",
+      "text": "Record your own time entries",
+      "prop": "position",
+      "mockup": "65,625",
+      "built": "55,512"
+    },
+    {
+      "kind": "style",
+      "text": "Review your own entries and daily hours",
+      "prop": "box",
+      "mockup": "292x18",
+      "built": "244x21"
+    },
+    {
+      "kind": "style",
+      "text": "Review your own entries and daily hours",
+      "prop": "position",
+      "mockup": "65,666",
+      "built": "55,545"
+    },
+    {
+      "kind": "style",
+      "text": "See everyone's entries",
+      "prop": "box",
+      "mockup": "225x18",
+      "built": "140x21"
+    },
+    {
+      "kind": "style",
+      "text": "See everyone's entries",
+      "prop": "position",
+      "mockup": "65,706",
+      "built": "52,578"
+    },
+    {
+      "kind": "style",
+      "text": "Admin only",
+      "prop": "position",
+      "mockup": "300,706",
+      "built": "300,578"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "box",
+      "mockup": "225x18",
+      "built": "76x21"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "65,746",
+      "built": "52,611"
+    },
+    {
+      "kind": "missing",
+      "text": "Account ID copied",
+      "mockup": "div at 130,802"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "16,804",
+      "built": "16,792"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 16,846"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -268,95"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry",
+      "mockup": "a at -268,145"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries",
+      "mockup": "a at -268,195"
+    },
+    {
+      "kind": "extra",
+      "text": "✓",
+      "built": "span at 33,512"
+    },
+    {
+      "kind": "extra",
+      "text": "✕",
+      "built": "span at 33,578"
+    }
+  ]
+}

@@ -35,9 +35,11 @@ describe("AccountPage", () => {
       ),
     );
     renderPage();
-    expect(await screen.findByText("Ada Lovelace")).toBeDefined();
+    expect((await screen.findAllByText("Ada Lovelace")).length).toBeGreaterThan(0);
     expect(screen.getByText("Admin")).toBeDefined();
     expect(screen.getByText("Reader")).toBeDefined();
+    expect(screen.getByText("Lock a week")).toBeDefined();
+    expect(screen.queryByText("Admin only")).toBeNull();
   });
 
   it("says when the user has no role", async () => {

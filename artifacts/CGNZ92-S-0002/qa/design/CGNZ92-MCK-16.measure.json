@@ -1,0 +1,221 @@
+{
+  "key": "CGNZ92-MCK-16",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-not-allowed-mobile.html",
+  "url": "http://localhost:5181/review/all",
+  "width": 390,
+  "at": "2026-12-19T12:13:56.911Z",
+  "pixelDifference": 0.1254,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone's entries",
+      "prop": "box",
+      "mockup": "249x21",
+      "built": "128x24"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "309,17",
+      "built": "227,18"
+    },
+    {
+      "kind": "style",
+      "text": "Admin only",
+      "prop": "position",
+      "mockup": "153,334",
+      "built": "156,386"
+    },
+    {
+      "kind": "style",
+      "text": "You don't have access to everyone's entries",
+      "prop": "box",
+      "mockup": "308x48",
+      "built": "308x43"
+    },
+    {
+      "kind": "style",
+      "text": "You don't have access to everyone's entries",
+      "prop": "position",
+      "mockup": "41,368",
+      "built": "41,419"
+    },
+    {
+      "kind": "missing",
+      "text": "You're signed in as Priya Menon with the Reader role, which can see your own entries only. If you need this, ask your administrator to give you the Admin role.",
+      "mockup": "p at 41,422"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "b at 168,424"
+    },
+    {
+      "kind": "missing",
+      "text": "Back to Home",
+      "mockup": "button at 41,526"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "box",
+      "mockup": "308x48",
+      "built": "150x48"
+    },
+    {
+      "kind": "style",
+      "text": "Check your role",
+      "prop": "position",
+      "mockup": "41,582",
+      "built": "120,572"
+    },
+    {
+      "kind": "missing",
+      "text": "Reference req-4b81e0c2a7f3",
+      "mockup": "div at 41,650"
+    },
+    {
+      "kind": "missing",
+      "text": "req-4b81e0c2a7f3",
+      "mockup": "span at 175,650"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "16,825",
+      "built": "16,848"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "16,846",
+      "built": "16,870"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 16,867"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "a at 0,0"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -268,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -268,95"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry",
+      "mockup": "a at -268,145"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries",
+      "mockup": "a at -268,195"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "div at -268,265"
+    },
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at -264,850"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "44x44",
+      "built": "90x48"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "-60,844",
+      "built": "296,4"
+    },
+    {
+      "kind": "extra",
+      "text": "You're signed in as Alex Morgan with the Reader role, which can see your own entries only. If you need this, ask your administrator to give you the Admin role.",
+      "built": "p at 41,468"
+    }
+  ]
+}

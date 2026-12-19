@@ -9,6 +9,7 @@ import { Link as RouterLink, NavLink, Outlet, useLocation } from "react-router";
 
 import { useSignIn } from "../auth/session";
 import { AREAS } from "./areas";
+import { Identity } from "./Identity";
 import {
   ChartIcon,
   CloseIcon,
@@ -130,6 +131,7 @@ function Navigation({ onGo }: { onGo?: () => void }) {
 function pageName(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   if (path === "/account") return "Account";
+  if (path === "/review/all") return "Everyone's entries";
   return AREAS.find((a) => a.to === path)?.label ?? "Home";
 }
 
@@ -221,6 +223,7 @@ export function AppShell() {
           </IconButton>
           <Crumbs pathname={pathname} />
           <Box sx={{ flex: 1 }} />
+          {signIn.enabled && signIn.isSignedIn && <Identity />}
           {signIn.enabled && signIn.isSignedIn && (
             <Button color="primary" startIcon={<SignOutIcon />} onClick={signIn.signOut}>
               Sign out

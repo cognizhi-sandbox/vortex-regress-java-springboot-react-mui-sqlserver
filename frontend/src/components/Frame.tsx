@@ -14,7 +14,7 @@ export function Frame({
   children,
 }: {
   role: "status" | "alert";
-  tone: "primary" | "error";
+  tone: "primary" | "error" | "warning";
   icon: ReactNode;
   title: string;
   message: string;

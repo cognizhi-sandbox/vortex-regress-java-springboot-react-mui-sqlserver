@@ -4,7 +4,6 @@ import java.util.List;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -29,7 +28,8 @@ import org.springframework.security.web.SecurityFilterChain;
  * identity provider in SignInProperties, except the paths listed public here. A token is accepted
  * when its signature, issuer, audience and lifetime are right; its roles (the claim named by
  * OIDC_ROLES_CLAIM) become the authorities `ROLE_<role>`, so a method says `@PreAuthorize("hasRole(
- * 'Admin')")`. The frontend's pages and files are public. The API keeps no session and reads no
+ * 'Admin')")`. A refusal is answered as problem details (ProblemDetailsHandlers). The frontend's
+ * pages and files are public. The API keeps no session and reads no
  * cookie, so there is no CSRF token to check.
  */
 @Configuration
@@ -37,31 +37,27 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableConfigurationProperties(SignInProperties.class)
 public class SecurityConfig {
 
-  /** API paths anyone may call. */
-  static final String[] PUBLIC_API = {
-    "/api/hello",
-    "/api/auth-config",
-    "/actuator/health/**",
-    "/v3/api-docs/**",
-    "/swagger-ui/**",
-    "/swagger-ui.html"
-  };
+  /** The public entry points: the sign-in settings the frontend reads and the health signals. */
+  static final String[] PUBLIC_API = {"/api/auth-config", "/actuator/health/**"};
 
   @Bean
   SecurityFilterChain api(HttpSecurity http, SignInProperties signIn) throws Exception {
+    ProblemDetailsHandlers problems = new ProblemDetailsHandlers();
     http.authorizeHttpRequests(
             auth ->
                 auth.requestMatchers(PUBLIC_API)
                     .permitAll()
-                    // The sample's user read is public: protect it before it serves real data.
-                    .requestMatchers(HttpMethod.GET, "/api/users/*")
-                    .permitAll()
-                    .requestMatchers("/api/**", "/actuator/**", "/v3/**")
+                    .requestMatchers("/api/**", "/actuator/**", "/v3/**", "/swagger-ui/**", "/swagger-ui.html")
                     .authenticated()
                     .anyRequest()
                     .permitAll())
         .oauth2ResourceServer(
-            rs -> rs.jwt(jwt -> jwt.jwtAuthenticationConverter(roles(signIn.rolesClaim()))))
+            rs ->
+                rs.jwt(jwt -> jwt.jwtAuthenticationConverter(roles(signIn.rolesClaim())))
+                    .authenticationEntryPoint(problems)
+                    .accessDeniedHandler(problems))
+        .exceptionHandling(
+            e -> e.authenticationEntryPoint(problems).accessDeniedHandler(problems))
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .csrf(csrf -> csrf.disable());
     return http.build();
