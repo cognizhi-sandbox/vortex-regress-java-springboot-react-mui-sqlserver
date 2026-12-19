@@ -29,7 +29,7 @@ test("[CGNZ92-C-0003] the global navigation links back to the landing page from 
   }
 });
 
-test("[CGNZ92-C-0037] the API answers 401 problem details to an anonymous call, on the sample paths too", async ({
+test("the API answers 401 problem details to an anonymous call, on the sample paths too", async ({
   request,
 }) => {
   for (const path of ["/api/users/1", "/api/hello", "/api/me"]) {
