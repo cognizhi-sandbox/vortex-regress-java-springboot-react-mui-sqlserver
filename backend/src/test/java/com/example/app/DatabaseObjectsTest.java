@@ -122,4 +122,18 @@ class DatabaseObjectsTest {
     assertThatThrownBy(() -> ThrowawayDatabase.runScripts(dataSource, schema.name(), broken))
         .isInstanceOf(ScriptStatementFailedException.class);
   }
+
+  @Test
+  void theTimeEntryTriggerTidiesTheNoteOnAnyPath() {
+    jdbc.update(
+        "INSERT INTO " + schema.name() + ".time_entry (user_id, entry_date, hours, note, created_at)"
+            + " VALUES (?, '2026-01-14', 1.5, ?, SYSUTCDATETIME())",
+        "trigger-user",
+        "  worked \t  on   report  ");
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT note FROM " + schema.name() + ".time_entry WHERE user_id = 'trigger-user'",
+                String.class))
+        .isEqualTo("worked on report");
+  }
 }
