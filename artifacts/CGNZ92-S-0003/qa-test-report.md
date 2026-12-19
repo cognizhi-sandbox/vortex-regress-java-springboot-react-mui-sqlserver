@@ -34,7 +34,7 @@ SCENARIO-VERDICT: Notify after save / Entry is sent — pass (TimeEntryTest C-00
 ## E2E Test Status
 Command `npm run test:e2e` (inside `verify-full`): `4 passed (8.0s)`, 0 failed, 0 skipped. Detail: `integration-test-result.md`.
 
-Browser saves cannot succeed in the preview (sign-in is disabled, POST answers 401, the page shows its save-failed state), so the saved state was not reached in a browser; it is covered by `RecordPage.test.tsx`.
+Browser saves cannot succeed in the preview (sign-in is disabled, POST answers 401, the page shows its save-failed state), so the saved state was measured with the POST answer stubbed in the browser; saving is covered by `TimeEntryTest` and `RecordPage.test.tsx`.
 
 Locked acceptance suite (enforced only at UAT, so warnings, not fixed). Commands: `npx playwright test -c playwright.acceptance.config.ts --project=api --max-failures=0` and `--project=browser`.
 - api: 3 failed, 1 passed, 29 did not run (the config stops after failures). Failed: C-0039 (`GET /api/time-entries/all` answers 404, not 403), C-0022 (`GET /api/time-entries` answers 405), C-0019 (week lock endpoint missing). All three need the Review entries capability.
@@ -58,32 +58,30 @@ No notable concerns. Observed: `NotificationClient` sends on its own virtual thr
 No coverage tool was run (JaCoCo/Vitest coverage are not declared; mutation testing is run by the platform). Coverage is not reported.
 
 ## Design fidelity
-Reference: `artifacts/CGNZ92-S-0003/design/` (MANIFEST.md). Method: `design-measure.mjs` against the app started by `scripts/start.sh` (:5190) at `/record`; output in `artifacts/CGNZ92-S-0003/qa/design/`. Measured only the empty form, desktop and mobile. The script loads a URL only, so the validation-errors, saved and save-failed mockups (MCK-19 to MCK-24) have no `.measure.json`; I drove the errors state by hand (screenshot `CGNZ92-MCK-19-built-state.png`) and the saved state could not be reached (sign-in off). Not fixed in place: the differences below need restyling of the field components, which I left to a design decision. The design-conformance proposal tool answered `disabled: true`.
+Reference: `artifacts/CGNZ92-S-0003/design/` (MANIFEST.md). Method: `design-measure.mjs` (with a small per-state step script kept in /tmp) against the app started by `scripts/start.sh` (:5190) at `/record`; output in `artifacts/CGNZ92-S-0003/qa/design/` (one `.measure.json` per mockup). States were driven in the browser: errors by entering 25 hours and a 2099 date, saved and save-failed by stubbing the POST `/api/time-entries` answer (201 or 500), because sign-in is off in the preview. Differences were not fixed in place: they need restyling of the shared field components and a mobile shell, which I left to a design decision. The design-conformance proposal tool answered `disabled: true`.
 
-DESIGN-VERDICT: CGNZ92-MCK-17 differs — layout, copy, "Before you save" panel match; field and chrome details differ (4.8% of pixels differ, 45 listed differences)
-- RESIDUAL: CGNZ92-MCK-17 Date/Hours/Note fields — mockup: static labels above plain inputs; built: MUI outlined fields with floating labels
+DESIGN-VERDICT: CGNZ92-MCK-17 differs — layout, copy and "Before you save" panel match; field and chrome details differ (4.8% of pixels differ, 45 differences)
+- RESIDUAL: CGNZ92-MCK-17 fields — mockup: static labels above plain inputs; built: MUI outlined fields with floating labels
 - RESIDUAL: CGNZ92-MCK-17 Save button and footer note — mockup: check icon on Save, lock icon on the note; built: none
-- RESIDUAL: CGNZ92-MCK-17 header and sidebar footer — mockup: Reader chip, Sign out, user "Priya Menon", footer "v1.0.0" and provider text; built: none (sign-in disabled in the preview, sample data)
-- RESIDUAL: CGNZ92-MCK-17 breadcrumb and Review entries button — mockup: "›" separator, light outlined button with icon; built: "/", dark outlined button without icon
-DESIGN-VERDICT: CGNZ92-MCK-18 differs — mobile layout not matched (15.1% of pixels differ, built page 1105 px tall vs mockup 844 px)
-- RESIDUAL: CGNZ92-MCK-18 shell — mockup: collapsed navigation with "Close navigation" drawer and mobile breadcrumb; built: the same fields stacked, taller page, drawer and user items not measured as present
-DESIGN-VERDICT: CGNZ92-MCK-19 not built — not measured (script cannot reach the state); by hand the errors state shows "Fix 2 things before saving", field messages and `aria-invalid`, not compared pixel by pixel
-- RESIDUAL: CGNZ92-MCK-19 whole screen — not compared
-DESIGN-VERDICT: CGNZ92-MCK-20 not built — not measured (state and mobile viewport not driven)
-- RESIDUAL: CGNZ92-MCK-20 whole screen — not compared
-DESIGN-VERDICT: CGNZ92-MCK-21 not built — saved state not reachable in the preview (sign-in off); not compared
-- RESIDUAL: CGNZ92-MCK-21 whole screen — not compared
-DESIGN-VERDICT: CGNZ92-MCK-22 not built — saved state, mobile, not reachable; not compared
-- RESIDUAL: CGNZ92-MCK-22 whole screen — not compared
-DESIGN-VERDICT: CGNZ92-MCK-23 differs — save-failed state seen once (banner "Your entry wasn't saved", "Try again", details kept) but not measured
-- RESIDUAL: CGNZ92-MCK-23 whole screen — not compared pixel by pixel
-DESIGN-VERDICT: CGNZ92-MCK-24 not built — save-failed state, mobile, not measured
-- RESIDUAL: CGNZ92-MCK-24 whole screen — not compared
-
-"not built" above means "not measured by me", not "absent from the app".
+- RESIDUAL: CGNZ92-MCK-17 header, sidebar footer, page footer — mockup: Reader chip, Sign out, user name, "v1.0.0", provider text; built: none (sign-in off in the preview; sample data)
+- RESIDUAL: CGNZ92-MCK-17 breadcrumb and Review entries button — mockup: "›" separator, light button with icon; built: "/", dark outlined button without icon
+DESIGN-VERDICT: CGNZ92-MCK-18 differs — mobile layout not matched (15.1% differ; built page 1105 px tall vs 844 px)
+- RESIDUAL: CGNZ92-MCK-18 shell and spacing — mockup: mobile breadcrumb, "Close navigation" drawer, compact 844 px page; built: taller page, those items missing
+DESIGN-VERDICT: CGNZ92-MCK-19 differs — error summary, per-field messages and aria-invalid are built; sample values differ and the note-over-limit message was not driven (6.4% differ, 57 differences)
+- RESIDUAL: CGNZ92-MCK-19 content — mockup: "Fix 3 things" (date, hours, 512-char note); built: "Fix 2 things" because the driven input had no long note (sample data); field and chrome residuals as MCK-17
+DESIGN-VERDICT: CGNZ92-MCK-20 differs — mobile errors state, same causes as MCK-18 and MCK-19 (17.2% differ; built 1233 px vs 844 px)
+- RESIDUAL: CGNZ92-MCK-20 shell and spacing — as MCK-18
+DESIGN-VERDICT: CGNZ92-MCK-21 differs — success banner built with the same wording; "Dismiss" control missing; chrome residuals as MCK-17 (6.8% differ, 49 differences)
+- RESIDUAL: CGNZ92-MCK-21 success banner — mockup: "Dismiss" action; built: none
+DESIGN-VERDICT: CGNZ92-MCK-22 differs — mobile saved state, same causes as MCK-18 (17.7% differ; built 1232 px vs 844 px)
+- RESIDUAL: CGNZ92-MCK-22 shell and spacing — as MCK-18
+DESIGN-VERDICT: CGNZ92-MCK-23 differs — failure banner, "Try again" and kept details built; sample values differ; chrome residuals as MCK-17 (5.4% differ, 58 differences)
+- RESIDUAL: CGNZ92-MCK-23 banner copy — mockup: "...Your details are still in the form."; built: same text plus "— try again in a moment."
+DESIGN-VERDICT: CGNZ92-MCK-24 differs — mobile failure state, same causes as MCK-18 (15.4% differ; built 1253 px vs 844 px)
+- RESIDUAL: CGNZ92-MCK-24 shell and spacing — as MCK-18
 
 ## Issues Found
-None. No defects were filed and none were fixed in place (`integration-defects-resolution.md`). Warnings only: the locked acceptance failures listed in E2E Test Status (UAT) and the incomplete design comparison.
+None. No defects were filed and none were fixed in place (`integration-defects-resolution.md`). Warnings only: the locked acceptance failures listed in E2E Test Status (UAT) and the design differences.
 
 ## Recommendation
 Proceed: fire `validation.all_acs_passed`. Every scenario passes on executed tests, `verify-full` is green, no defects were found.
