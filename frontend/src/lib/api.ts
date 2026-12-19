@@ -85,12 +85,25 @@ export function accessToken(): string | null {
   return user.expired === true ? null : user.access_token;
 }
 
-/** A call to the backend with the access token on it when someone is signed in. */
+let onUnauthorized: (() => void) | null = null;
+
+/** What to do when the backend refuses the signed-in user's token: the sign-in provider sets it. */
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorized = handler;
+}
+
+/**
+ * A call to the backend with the access token on it when someone is signed in. A 401 to a call
+ * that carried a token means the session is no longer good: the handler ends it, and the page
+ * guard sends the user to sign in again.
+ */
 export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   const token = accessToken();
   if (token !== null) headers.set("Authorization", `Bearer ${token}`);
-  return fetch(apiUrl(path), { ...init, headers });
+  const res = await fetch(apiUrl(path), { ...init, headers });
+  if (res.status === 401 && token !== null) onUnauthorized?.();
+  return res;
 }
 
 /** One user, or an error naming the status when the backend refuses. */

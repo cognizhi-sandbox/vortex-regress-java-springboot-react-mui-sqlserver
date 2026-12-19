@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.example.app.account.MeController;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -110,5 +111,39 @@ class TokenCheckTest {
   void refusesATokenFromAnotherIssuer() {
     assertThat(me("/api/me", issuer.tokenFromIssuer("https://other.example", "Admin")))
         .hasStatus(HttpStatus.UNAUTHORIZED);
+  }
+
+  @Test
+  @DisplayName("[CGNZ92-C-0037] the entries API answers 401 problem details to GET and POST with no token")
+  void answersEntriesCallsWithNoTokenWithProblemDetails() {
+    for (var call : java.util.List.of(mvc.get().uri("/api/time-entries"), mvc.post().uri("/api/time-entries"))) {
+      assertThat(call)
+          .hasStatus(HttpStatus.UNAUTHORIZED)
+          .hasContentType(org.springframework.http.MediaType.APPLICATION_PROBLEM_JSON)
+          .bodyJson()
+          .extractingPath("$.status")
+          .isEqualTo(401);
+    }
+    assertThat(mvc.get().uri("/api/time-entries"))
+        .bodyJson()
+        .extractingPath("$.requestId")
+        .asString()
+        .isNotBlank();
+  }
+
+  @Test
+  @DisplayName("[CGNZ92-C-0043] a token from a different tenant is answered 401 problem details")
+  void refusesATokenFromAnotherTenantOnTheEntriesApi() {
+    assertThat(me("/api/time-entries", issuer.tokenFromIssuer("https://other.example/tenant", "Admin")))
+        .hasStatus(HttpStatus.UNAUTHORIZED)
+        .hasContentType(org.springframework.http.MediaType.APPLICATION_PROBLEM_JSON);
+  }
+
+  @Test
+  void closesTheTemplatesSampleApis() {
+    assertThat(mvc.get().uri("/api/hello")).hasStatus(HttpStatus.UNAUTHORIZED);
+    assertThat(mvc.get().uri("/api/users/1")).hasStatus(HttpStatus.UNAUTHORIZED);
+    assertThat(mvc.get().uri("/v3/api-docs")).hasStatus(HttpStatus.UNAUTHORIZED);
+    assertThat(mvc.get().uri("/swagger-ui/index.html")).hasStatus(HttpStatus.UNAUTHORIZED);
   }
 }

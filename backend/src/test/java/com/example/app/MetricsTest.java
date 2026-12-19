@@ -23,7 +23,7 @@ class MetricsTest {
 
   @Test
   void servesTheApplicationsMetersInPrometheusFormat() {
-    assertThat(mvc.get().uri("/api/hello")).hasStatusOk();
+    assertThat(mvc.get().uri("/api/hello").with(jwt())).hasStatusOk();
     assertThat(mvc.get().uri("/actuator/prometheus").with(jwt()))
         .hasStatusOk()
         .bodyText()

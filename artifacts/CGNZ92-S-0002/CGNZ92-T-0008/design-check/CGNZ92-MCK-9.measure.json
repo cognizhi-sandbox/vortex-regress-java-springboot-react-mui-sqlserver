@@ -1,0 +1,39 @@
+{
+  "key": "CGNZ92-MCK-9",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-sign-in.html",
+  "url": "http://localhost:5181/",
+  "width": 1440,
+  "at": "2026-12-19T11:56:18.443Z",
+  "pixelDifference": 0.0174,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "Sign in with Microsoft",
+      "mockup": "button at 553,438"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 740,622"
+    },
+    {
+      "kind": "extra",
+      "text": "Opening Microsoft sign-in…",
+      "built": "button at 553,437"
+    }
+  ]
+}

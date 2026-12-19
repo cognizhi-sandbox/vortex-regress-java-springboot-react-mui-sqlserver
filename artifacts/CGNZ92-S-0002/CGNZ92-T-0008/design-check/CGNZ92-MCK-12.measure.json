@@ -1,0 +1,67 @@
+{
+  "key": "CGNZ92-MCK-12",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-sign-in-failed-mobile.html",
+  "url": "http://localhost:5181/",
+  "width": 390,
+  "at": "2026-12-19T11:56:31.989Z",
+  "pixelDifference": 0.1402,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "Sign-in failed: the sign-in was cancelled or took too long. Your account may also not belong to this organisation's directory.",
+      "mockup": "div at 86,259"
+    },
+    {
+      "kind": "style",
+      "text": "Sign-in failed:",
+      "prop": "position",
+      "mockup": "86,260",
+      "built": "97,255"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "44,372",
+      "built": "45,310"
+    },
+    {
+      "kind": "style",
+      "text": "You sign in with your organisation's Microsoft account. Your role — Admin or Reader — comes from that account; ask your administrator if it's wrong.",
+      "prop": "position",
+      "mockup": "44,444",
+      "built": "45,378"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "139,555",
+      "built": "163,490"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 215,555"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign-in failed: Failed to fetch",
+      "built": "div at 97,246"
+    }
+  ]
+}

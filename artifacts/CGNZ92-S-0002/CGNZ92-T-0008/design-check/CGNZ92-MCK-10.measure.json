@@ -1,0 +1,46 @@
+{
+  "key": "CGNZ92-MCK-10",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-sign-in-mobile.html",
+  "url": "http://localhost:5181/",
+  "width": 390,
+  "at": "2026-12-19T11:56:19.989Z",
+  "pixelDifference": 0.0921,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "Sign in with Microsoft",
+      "mockup": "button at 44,226"
+    },
+    {
+      "kind": "style",
+      "text": "You sign in with your organisation's Microsoft account. Your role — Admin or Reader — comes from that account; ask your administrator if it's wrong.",
+      "prop": "position",
+      "mockup": "44,298",
+      "built": "45,287"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 215,409"
+    },
+    {
+      "kind": "extra",
+      "text": "Opening Microsoft sign-in…",
+      "built": "button at 45,219"
+    }
+  ]
+}

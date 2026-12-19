@@ -1,0 +1,81 @@
+{
+  "key": "CGNZ92-MCK-11",
+  "mockup": "artifacts/CGNZ92-S-0002/design/mockup-sign-in-failed.html",
+  "url": "http://localhost:5181/",
+  "width": 1440,
+  "at": "2026-12-19T11:56:30.462Z",
+  "pixelDifference": 0.0244,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Sign-in didn't finish",
+      "prop": "position",
+      "mockup": "553,292",
+      "built": "553,309"
+    },
+    {
+      "kind": "style",
+      "text": "You're not signed in yet. Try again, and use your work account.",
+      "prop": "position",
+      "mockup": "553,330",
+      "built": "553,347"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign-in failed: the sign-in was cancelled or took too long. Your account may also not belong to this organisation's directory.",
+      "mockup": "div at 595,408"
+    },
+    {
+      "kind": "style",
+      "text": "Sign-in failed:",
+      "prop": "position",
+      "mockup": "595,409",
+      "built": "605,428"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "553,500",
+      "built": "553,483"
+    },
+    {
+      "kind": "style",
+      "text": "You sign in with your organisation's Microsoft account. Your role — Admin or Reader — comes from that account; ask your administrator if it's wrong.",
+      "prop": "position",
+      "mockup": "553,564",
+      "built": "553,547"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "664,684",
+      "built": "688,667"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 740,684"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign-in failed: Failed to fetch",
+      "built": "div at 605,419"
+    }
+  ]
+}
