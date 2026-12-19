@@ -29,8 +29,12 @@ test("[CGNZ92-C-0003] the global navigation links back to the landing page from 
   }
 });
 
-test("the API reads a user through the frontend's /api", async ({ request }) => {
-  const res = await request.get("/api/users/1");
-  expect(res.ok()).toBe(true);
-  expect(await res.json()).toEqual({ id: 1, name: "Ada Lovelace", email: "ada@example.com" });
+test("[CGNZ92-C-0037] the API answers 401 problem details to an anonymous call, on the sample paths too", async ({
+  request,
+}) => {
+  for (const path of ["/api/users/1", "/api/hello", "/api/me"]) {
+    const res = await request.get(path);
+    expect(res.status()).toBe(401);
+    expect(res.headers()["content-type"]).toContain("application/problem+json");
+  }
 });

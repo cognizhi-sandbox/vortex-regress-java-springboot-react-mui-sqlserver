@@ -3,6 +3,8 @@ package com.example.app.user;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+
 import com.example.app.config.SecurityConfig;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -24,7 +26,7 @@ class UserControllerTest {
   @Test
   void readsOneUser() {
     given(users.findById(1L)).willReturn(Optional.of(new AppUser(1L, "Ada", "ada@example.com")));
-    assertThat(mvc.get().uri("/api/users/1"))
+    assertThat(mvc.get().uri("/api/users/1").with(jwt()))
         .hasStatusOk()
         .bodyJson()
         .extractingPath("$.name")
@@ -34,7 +36,12 @@ class UserControllerTest {
   @Test
   void answersNotFoundForAMissingUser() {
     given(users.findById(9L)).willReturn(Optional.empty());
-    assertThat(mvc.get().uri("/api/users/9")).hasStatus(HttpStatus.NOT_FOUND);
+    assertThat(mvc.get().uri("/api/users/9").with(jwt())).hasStatus(HttpStatus.NOT_FOUND);
+  }
+
+  @Test
+  void refusesAUserReadWithNoToken() {
+    assertThat(mvc.get().uri("/api/users/1")).hasStatus(HttpStatus.UNAUTHORIZED);
   }
 
   @Test

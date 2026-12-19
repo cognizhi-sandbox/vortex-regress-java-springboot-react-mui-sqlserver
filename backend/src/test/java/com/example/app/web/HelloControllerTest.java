@@ -2,6 +2,8 @@ package com.example.app.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+
 import com.example.app.config.SecurityConfig;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -20,8 +22,13 @@ class HelloControllerTest {
   @Autowired private MeterRegistry meters;
 
   @Test
-  void answersWithNoToken() {
-    assertThat(mvc.get().uri("/api/hello"))
+  void refusesNoToken() {
+    assertThat(mvc.get().uri("/api/hello")).hasStatus(401);
+  }
+
+  @Test
+  void answersASignedInUser() {
+    assertThat(mvc.get().uri("/api/hello").with(jwt()))
         .hasStatusOk()
         .bodyJson()
         .extractingPath("$.message")
@@ -30,14 +37,14 @@ class HelloControllerTest {
 
   @Test
   void refusesANameLongerThanItsLimit() {
-    assertThat(mvc.get().uri("/api/hello?name=" + "a".repeat(101))).hasStatus(400);
-    assertThat(mvc.get().uri("/api/hello?name=" + "a".repeat(100))).hasStatusOk();
+    assertThat(mvc.get().uri("/api/hello?name=" + "a".repeat(101)).with(jwt())).hasStatus(400);
+    assertThat(mvc.get().uri("/api/hello?name=" + "a".repeat(100)).with(jwt())).hasStatusOk();
   }
 
   @Test
   void countsEachGreeting() {
     double before = meters.counter("app.greetings").count();
-    assertThat(mvc.get().uri("/api/hello")).hasStatusOk();
+    assertThat(mvc.get().uri("/api/hello").with(jwt())).hasStatusOk();
     assertThat(meters.counter("app.greetings").count()).isEqualTo(before + 1);
   }
 }
