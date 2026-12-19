@@ -1,37 +1,30 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
 
 import { HomePage } from "./HomePage";
 
-function renderPage() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
-    <QueryClientProvider client={client}>
-      <HomePage />
-    </QueryClientProvider>,
-  );
-}
-
 describe("HomePage", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("greets the world and shows the first user", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ id: 1, name: "Ada Lovelace", email: "ada@example.com" })),
-    );
-    renderPage();
-    expect(screen.getByRole("heading", { name: "Hello, world" })).toBeDefined();
-    expect(await screen.findByText("Ada Lovelace")).toBeDefined();
-  });
-
-  it("says when the user cannot be read", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response("", { status: 500 })),
-    );
-    renderPage();
-    expect(await screen.findByText("The user could not be read (HTTP 500).")).toBeDefined();
+  it("[CGNZ92-C-0001][CGNZ92-C-0002] renders one link per primary area in the main content", () => {
+    const router = createMemoryRouter([
+      {
+        path: "/",
+        element: (
+          <main>
+            <HomePage />
+          </main>
+        ),
+      },
+    ]);
+    render(<RouterProvider router={router} />);
+    const main = screen.getByRole("main");
+    expect(screen.getByRole("heading", { level: 1 })).toBeDefined();
+    const record = within(main).getByRole("link", { name: /^Record a time entry$/ });
+    const review = within(main).getByRole("link", { name: /^Review entries$/ });
+    const account = within(main).getByRole("link", { name: /^Account$/ });
+    expect(record.getAttribute("href")).toBe("/record");
+    expect(review.getAttribute("href")).toBe("/review");
+    expect(account.getAttribute("href")).toBe("/account");
+    expect(within(main).getAllByRole("link")).toHaveLength(3);
   });
 });
