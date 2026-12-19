@@ -1,6 +1,9 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { createSign, generateKeyPairSync, randomBytes } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import type { APIRequestContext } from "@playwright/test";
 
 // Shared helpers of the record-time-entry acceptance specs (not a spec itself).
@@ -171,3 +174,17 @@ export const tomorrow = () => {
 
 /** The backend's console log so far. */
 export const logText = () => readFileSync(process.env.ACCEPTANCE_BACKEND_LOG as string, "utf8");
+
+/**
+ * Inserts an entry with plain SQL, not through the API (java runs SqlInsert.java with the
+ * backend's own SQL Server driver, from the local Maven repository, on DATABASE_URL).
+ */
+export function insertEntryBySql(userId: string, entryDate: string, hours: number, note: string) {
+  const jar = join(
+    homedir(),
+    ".m2/repository/com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar",
+  );
+  execFileSync("java", ["-cp", jar, join(__dirname, "SqlInsert.java"), userId, entryDate, String(hours), note], {
+    stdio: "pipe",
+  });
+}

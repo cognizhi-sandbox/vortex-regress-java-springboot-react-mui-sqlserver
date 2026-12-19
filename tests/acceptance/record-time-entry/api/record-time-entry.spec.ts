@@ -2,6 +2,7 @@ import type { Server } from "node:http";
 import { expect, test } from "@playwright/test";
 import {
   dateOf,
+  insertEntryBySql,
   logText,
   ownEntries,
   saveEntry,
@@ -56,15 +57,16 @@ test("[CGNZ92-C-0022] a saved entry holds the user id, date, hours, tidied note 
 
 // case: CGNZ92-C-0025@v1
 test("[CGNZ92-C-0025] the stored note is tidied however it is sent", async ({ request }) => {
-  // The case also inserts a row with SQL; a spec has no connection to the database, so this
-  // covers the API path with the messy note and a second shape of untidiness.
-  const token = signToken("rte-c25");
+  const sub = "rte-c25";
+  const token = signToken(sub);
   expect((await saveEntry(request, token, PAST, 1, "  worked   on   report  ")).ok()).toBe(true);
   expect((await saveEntry(request, token, PAST, 2, "worked on report")).ok()).toBe(true);
   expect((await saveEntry(request, token, PAST, 3, "\tworked    on  report   ")).ok()).toBe(true);
+  // A row inserted with SQL, not through the API, is tidied as well.
+  insertEntryBySql(sub, PAST, 4, "  worked    on   report ");
   const rows = await ownEntries(request, token);
-  expect(rows).toHaveLength(3);
-  expect(rows.map((r) => r.note)).toEqual(["worked on report", "worked on report", "worked on report"]);
+  expect(rows).toHaveLength(4);
+  expect(rows.map((r) => r.note)).toEqual(Array(4).fill("worked on report"));
 });
 
 // case: CGNZ92-C-0026@v1
