@@ -23,10 +23,15 @@ public class TimeEntryController {
 
   private final TimeEntryRepository entries;
   private final NotificationClient notifications;
+  private final LockedWeeks lockedWeeks;
   private final Counter saved;
 
   public TimeEntryController(
-      TimeEntryRepository entries, NotificationClient notifications, MeterRegistry meters) {
+      TimeEntryRepository entries,
+      NotificationClient notifications,
+      LockedWeeks lockedWeeks,
+      MeterRegistry meters) {
+    this.lockedWeeks = lockedWeeks;
     this.entries = entries;
     this.notifications = notifications;
     this.saved =
@@ -37,6 +42,7 @@ public class TimeEntryController {
   @ResponseStatus(HttpStatus.CREATED)
   @PreAuthorize("hasAnyRole('Admin', 'Reader')")
   public TimeEntryView save(@Valid @RequestBody TimeEntryRequest request, JwtAuthenticationToken auth) {
+    if (lockedWeeks.isLocked(request.entryDate())) throw new LockedWeekException();
     String user = CurrentUser.of(auth).subject();
     String raw = request.note() == null ? "" : request.note();
     TimeEntry entry = entries.saveAndFlush(new TimeEntry(user, request.entryDate(), request.hours(), raw));

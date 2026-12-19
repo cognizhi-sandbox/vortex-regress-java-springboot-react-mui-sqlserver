@@ -1,0 +1,294 @@
+{
+  "key": "CGNZ92-MCK-31",
+  "mockup": "artifacts/CGNZ92-S-0004/design/mockup-review-entries-holidays-unavailable-and-.html",
+  "url": "http://localhost:5181/review",
+  "width": 1440,
+  "at": "2026-12-19T13:55:21.116Z",
+  "pixelDifference": 0.0474,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 924
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,855"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "b at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1257,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Home / Review entries Reader Sign out",
+      "mockup": "header at 240,0"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1339,10",
+      "built": "1326,9"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day, and every entry newest first.",
+      "prop": "box",
+      "mockup": "978x18",
+      "built": "960x20"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "button at 1254,98"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours worked",
+      "mockup": "span at 1311,177"
+    },
+    {
+      "kind": "missing",
+      "text": "⚠ Public holidays aren’t marked. The holidays service didn’t answer. Your hours are shown as usual.",
+      "mockup": "div at 281,208"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked. The holidays service didn’t answer. Your hours are shown as usual.",
+      "prop": "color",
+      "mockup": "rgb(122, 72, 0)",
+      "built": "rgb(102, 97, 91)"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked. The holidays service didn’t answer. Your hours are shown as usual.",
+      "prop": "background",
+      "mockup": "rgb(255, 244, 229)",
+      "built": "rgb(255, 253, 252)"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked. The holidays service didn’t answer. Your hours are shown as usual.",
+      "prop": "box",
+      "mockup": "556x18",
+      "built": "599x38"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked. The holidays service didn’t answer. Your hours are shown as usual.",
+      "prop": "position",
+      "mockup": "317,219",
+      "built": "338,215"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked.",
+      "prop": "color",
+      "mockup": "rgb(122, 72, 0)",
+      "built": "rgb(102, 97, 91)"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked.",
+      "prop": "background",
+      "mockup": "rgb(255, 244, 229)",
+      "built": "rgb(255, 253, 252)"
+    },
+    {
+      "kind": "style",
+      "text": "Public holidays aren’t marked.",
+      "prop": "position",
+      "mockup": "317,219",
+      "built": "338,224"
+    },
+    {
+      "kind": "style",
+      "text": "0 h",
+      "prop": "position",
+      "mockup": "293,397",
+      "built": "326,408"
+    },
+    {
+      "kind": "missing",
+      "text": "4 h",
+      "mockup": "text at 293,352"
+    },
+    {
+      "kind": "missing",
+      "text": "8 h",
+      "mockup": "text at 293,308"
+    },
+    {
+      "kind": "missing",
+      "text": "12 h",
+      "mockup": "text at 287,263"
+    },
+    {
+      "kind": "style",
+      "text": "1 Dec",
+      "prop": "position",
+      "mockup": "318,411",
+      "built": "352,422"
+    },
+    {
+      "kind": "missing",
+      "text": "7 Dec",
+      "mockup": "text at 522,411"
+    },
+    {
+      "kind": "missing",
+      "text": "14 Dec",
+      "mockup": "text at 757,411"
+    },
+    {
+      "kind": "missing",
+      "text": "Today",
+      "mockup": "text at 930,411"
+    },
+    {
+      "kind": "missing",
+      "text": "21 Dec",
+      "mockup": "text at 995,411"
+    },
+    {
+      "kind": "missing",
+      "text": "28 Dec",
+      "mockup": "text at 1233,411"
+    },
+    {
+      "kind": "missing",
+      "text": "No hours recorded this month",
+      "mockup": "span at 745,332"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries",
+      "prop": "position",
+      "mockup": "264,463",
+      "built": "265,506"
+    },
+    {
+      "kind": "missing",
+      "text": "⏱",
+      "mockup": "div at 812,537"
+    },
+    {
+      "kind": "style",
+      "text": "No entries yet",
+      "prop": "box",
+      "mockup": "1102x24",
+      "built": "420x22"
+    },
+    {
+      "kind": "style",
+      "text": "No entries yet",
+      "prop": "position",
+      "mockup": "289,609",
+      "built": "631,658"
+    },
+    {
+      "kind": "style",
+      "text": "When you record hours, they show up here newest first and on the chart above.",
+      "prop": "position",
+      "mockup": "630,639",
+      "built": "631,686"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,859",
+      "built": "346,894"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "qa-empty",
+      "built": "span at 1197,18"
+    },
+    {
+      "kind": "extra",
+      "text": "8 Dec",
+      "built": "tspan at 583,422"
+    },
+    {
+      "kind": "extra",
+      "text": "15 Dec",
+      "built": "tspan at 811,422"
+    },
+    {
+      "kind": "extra",
+      "text": "22 Dec",
+      "built": "tspan at 1042,422"
+    },
+    {
+      "kind": "extra",
+      "text": "29 Dec",
+      "built": "tspan at 1273,422"
+    },
+    {
+      "kind": "extra",
+      "text": "5 h",
+      "built": "tspan at 326,355"
+    },
+    {
+      "kind": "extra",
+      "text": "10 h",
+      "built": "tspan at 319,303"
+    },
+    {
+      "kind": "extra",
+      "text": "Newest first · select a column to sort",
+      "built": "p at 365,506"
+    }
+  ]
+}

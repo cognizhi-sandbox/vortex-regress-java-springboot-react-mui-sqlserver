@@ -77,7 +77,9 @@ class DatabaseObjectsTest {
             ("CREATE TABLE {schema}.app_user (id bigint PRIMARY KEY, name nvarchar(200),"
                     + " email nvarchar(320))\nGO\n"
                     + "CREATE TABLE {schema}.time_entry (id bigint IDENTITY PRIMARY KEY,"
-                    + " note nvarchar(500))\nGO\n")
+                    + " user_id nvarchar(256), entry_date date, hours numeric(4,2),"
+                    + " note nvarchar(500))\nGO\n"
+                    + "CREATE TABLE {schema}.locked_weeks (monday date PRIMARY KEY)\nGO\n")
                 .getBytes(StandardCharsets.UTF_8)),
         new ClassPathResource("db/objects.sql"));
     ThrowawayDatabase.dropSchema(dataSource, other);

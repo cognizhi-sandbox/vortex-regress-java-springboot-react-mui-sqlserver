@@ -1,0 +1,629 @@
+{
+  "key": "CGNZ92-MCK-25",
+  "mockup": "artifacts/CGNZ92-S-0004/design/mockup-review-entries-reader-own-entries.html",
+  "url": "http://localhost:5181/review",
+  "width": 1440,
+  "at": "2026-12-19T13:15:21.165Z",
+  "pixelDifference": 0.0754,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 1048
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,855"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "b at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1257,18"
+    },
+    {
+      "kind": "missing",
+      "text": "Home / Review entries Reader Sign out",
+      "mockup": "header at 240,0"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1339,10",
+      "built": "1326,9"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours per day, and every entry newest first.",
+      "prop": "box",
+      "mockup": "978x18",
+      "built": "960x20"
+    },
+    {
+      "kind": "missing",
+      "text": "+ Record a time entry",
+      "mockup": "button at 1254,98"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours worked",
+      "mockup": "span at 1184,177"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holiday · NL",
+      "mockup": "span at 1288,177"
+    },
+    {
+      "kind": "style",
+      "text": "0 h",
+      "prop": "position",
+      "mockup": "293,365",
+      "built": "326,346"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "ui-monospace"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "size",
+      "mockup": "11px",
+      "built": "13px"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "box",
+      "mockup": "16x14",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "4 h",
+      "prop": "position",
+      "mockup": "293,314",
+      "built": "436,564"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "ui-monospace"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "size",
+      "mockup": "11px",
+      "built": "13px"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "box",
+      "mockup": "16x14",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "position",
+      "mockup": "293,262",
+      "built": "436,668"
+    },
+    {
+      "kind": "missing",
+      "text": "12 h",
+      "mockup": "text at 287,211"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "ui-monospace"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "size",
+      "mockup": "11px",
+      "built": "13px"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "box",
+      "mockup": "26x14",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "position",
+      "mockup": "897,260",
+      "built": "436,720"
+    },
+    {
+      "kind": "style",
+      "text": "1 Dec",
+      "prop": "position",
+      "mockup": "318,379",
+      "built": "352,360"
+    },
+    {
+      "kind": "missing",
+      "text": "7 Dec",
+      "mockup": "text at 522,379"
+    },
+    {
+      "kind": "missing",
+      "text": "14 Dec",
+      "mockup": "text at 757,379"
+    },
+    {
+      "kind": "missing",
+      "text": "Today",
+      "mockup": "text at 930,379"
+    },
+    {
+      "kind": "missing",
+      "text": "21 Dec",
+      "mockup": "text at 995,379"
+    },
+    {
+      "kind": "missing",
+      "text": "28 Dec",
+      "mockup": "text at 1233,379"
+    },
+    {
+      "kind": "style",
+      "text": "● 25 Dec · Christmas Day",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "● 26 Dec · St. Stephen's Day",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "● 26 Dec · St. Stephen's Day",
+      "prop": "position",
+      "mockup": "445,406",
+      "built": "462,409"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries",
+      "prop": "position",
+      "mockup": "264,461",
+      "built": "265,476"
+    },
+    {
+      "kind": "style",
+      "text": "Newest first · select a column to sort",
+      "prop": "position",
+      "mockup": "360,463",
+      "built": "365,476"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "281,506",
+      "built": "276,527"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "554,506",
+      "built": "505,527"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "25x17"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "612,495",
+      "built": "556,527"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "265,535",
+      "built": "266,564"
+    },
+    {
+      "kind": "style",
+      "text": "3.5 h",
+      "prop": "box",
+      "mockup": "122x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "3.5 h",
+      "prop": "position",
+      "mockup": "490,535",
+      "built": "436,616"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review prep and slides for Friday demo",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review prep and slides for Friday demo",
+      "prop": "position",
+      "mockup": "612,535",
+      "built": "546,616"
+    },
+    {
+      "kind": "style",
+      "text": "Customer call: renewal terms and follow-up notes",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Customer call: renewal terms and follow-up notes",
+      "prop": "position",
+      "mockup": "612,575",
+      "built": "546,564"
+    },
+    {
+      "kind": "style",
+      "text": "Thu 17 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Thu 17 Dec 2026",
+      "prop": "position",
+      "mockup": "265,615",
+      "built": "266,668"
+    },
+    {
+      "kind": "style",
+      "text": "Data migration dry run on the staging database",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Data migration dry run on the staging database",
+      "prop": "position",
+      "mockup": "612,615",
+      "built": "546,668"
+    },
+    {
+      "kind": "style",
+      "text": "Wed 16 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Wed 16 Dec 2026",
+      "prop": "position",
+      "mockup": "265,655",
+      "built": "266,720"
+    },
+    {
+      "kind": "style",
+      "text": "Code review and pairing on the invoice export",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Code review and pairing on the invoice export",
+      "prop": "position",
+      "mockup": "612,655",
+      "built": "546,720"
+    },
+    {
+      "kind": "style",
+      "text": "Tue 15 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Tue 15 Dec 2026",
+      "prop": "position",
+      "mockup": "265,695",
+      "built": "266,772"
+    },
+    {
+      "kind": "style",
+      "text": "6 h",
+      "prop": "box",
+      "mockup": "122x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "6 h",
+      "prop": "position",
+      "mockup": "490,695",
+      "built": "436,772"
+    },
+    {
+      "kind": "style",
+      "text": "Onboarding Lena: access, repo walkthrough, first ticket",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Onboarding Lena: access, repo walkthrough, first ticket",
+      "prop": "position",
+      "mockup": "612,695",
+      "built": "546,772"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14 Dec 2026",
+      "prop": "position",
+      "mockup": "265,735",
+      "built": "266,824"
+    },
+    {
+      "kind": "style",
+      "text": "Quarterly planning workshop",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Quarterly planning workshop",
+      "prop": "position",
+      "mockup": "612,735",
+      "built": "546,824"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 11 Dec 2026",
+      "prop": "box",
+      "mockup": "225x40",
+      "built": "170x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 11 Dec 2026",
+      "prop": "position",
+      "mockup": "265,775",
+      "built": "266,876"
+    },
+    {
+      "kind": "style",
+      "text": "5.25 h",
+      "prop": "box",
+      "mockup": "122x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "5.25 h",
+      "prop": "position",
+      "mockup": "490,775",
+      "built": "436,876"
+    },
+    {
+      "kind": "style",
+      "text": "Fixing flaky integration tests in the payments suite",
+      "prop": "box",
+      "mockup": "607x40",
+      "built": "869x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fixing flaky integration tests in the payments suite",
+      "prop": "position",
+      "mockup": "612,775",
+      "built": "546,876"
+    },
+    {
+      "kind": "missing",
+      "text": "🔒 Locked week",
+      "mockup": "td at 1219,775"
+    },
+    {
+      "kind": "missing",
+      "text": "Page 1",
+      "mockup": "span at 281,833"
+    },
+    {
+      "kind": "missing",
+      "text": "1–7 of 37",
+      "mockup": "span at 1248,833"
+    },
+    {
+      "kind": "missing",
+      "text": "‹",
+      "mockup": "button at 1318,824"
+    },
+    {
+      "kind": "missing",
+      "text": "›",
+      "mockup": "button at 1365,824"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,906",
+      "built": "346,1018"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,906"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "rev-reader",
+      "built": "span at 1192,18"
+    },
+    {
+      "kind": "extra",
+      "text": "8 Dec",
+      "built": "tspan at 583,360"
+    },
+    {
+      "kind": "extra",
+      "text": "15 Dec",
+      "built": "tspan at 811,360"
+    },
+    {
+      "kind": "extra",
+      "text": "22 Dec",
+      "built": "tspan at 1042,360"
+    },
+    {
+      "kind": "extra",
+      "text": "29 Dec",
+      "built": "tspan at 1273,360"
+    },
+    {
+      "kind": "extra",
+      "text": "5 h",
+      "built": "tspan at 326,293"
+    },
+    {
+      "kind": "extra",
+      "text": "10 h",
+      "built": "tspan at 319,241"
+    },
+    {
+      "kind": "extra",
+      "text": "Remove sorting from Date",
+      "built": "button at 303,522"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1077,945"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "div at 1179,940"
+    },
+    {
+      "kind": "extra",
+      "text": "1–7 of 7",
+      "built": "p at 1260,945"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1333,935"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1373,935"
+    }
+  ]
+}
