@@ -18,3 +18,15 @@ BEGIN
     WHERE u.email COLLATE Latin1_General_CS_AS <> LOWER(u.email);
 END
 GO
+CREATE TRIGGER {schema}.time_entry_tidy_note ON {schema}.time_entry AFTER INSERT AS
+BEGIN
+  SET NOCOUNT ON;
+  -- Trim both ends and collapse every run of white space (spaces, tabs, line breaks) to one space,
+  -- whichever way the row got in. NCHAR(1) and NCHAR(2) are markers that no note holds.
+  UPDATE t SET note = LTRIM(RTRIM(
+      REPLACE(REPLACE(REPLACE(
+        REPLACE(REPLACE(REPLACE(t.note, NCHAR(9), N' '), NCHAR(10), N' '), NCHAR(13), N' '),
+        N' ', NCHAR(1) + NCHAR(2)), NCHAR(2) + NCHAR(1), N''), NCHAR(1) + NCHAR(2), N' ')))
+    FROM {schema}.time_entry t JOIN inserted i ON i.id = t.id;
+END
+GO

@@ -75,7 +75,9 @@ class DatabaseObjectsTest {
         other,
         new ByteArrayResource(
             ("CREATE TABLE {schema}.app_user (id bigint PRIMARY KEY, name nvarchar(200),"
-                    + " email nvarchar(320))\nGO\n")
+                    + " email nvarchar(320))\nGO\n"
+                    + "CREATE TABLE {schema}.time_entry (id bigint IDENTITY PRIMARY KEY,"
+                    + " note nvarchar(500))\nGO\n")
                 .getBytes(StandardCharsets.UTF_8)),
         new ClassPathResource("db/objects.sql"));
     ThrowawayDatabase.dropSchema(dataSource, other);
@@ -121,5 +123,19 @@ class DatabaseObjectsTest {
             "SELECT * FROM {schema}.no_such_table\nGO\n".getBytes(StandardCharsets.UTF_8));
     assertThatThrownBy(() -> ThrowawayDatabase.runScripts(dataSource, schema.name(), broken))
         .isInstanceOf(ScriptStatementFailedException.class);
+  }
+
+  @Test
+  void theTimeEntryTriggerTidiesTheNoteOnAnyPath() {
+    jdbc.update(
+        "INSERT INTO " + schema.name() + ".time_entry (user_id, entry_date, hours, note, created_at)"
+            + " VALUES (?, '2026-01-14', 1.5, ?, SYSUTCDATETIME())",
+        "trigger-user",
+        "  worked \t  on   report  ");
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT note FROM " + schema.name() + ".time_entry WHERE user_id = 'trigger-user'",
+                String.class))
+        .isEqualTo("worked on report");
   }
 }

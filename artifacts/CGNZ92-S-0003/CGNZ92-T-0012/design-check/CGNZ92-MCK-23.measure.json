@@ -1,0 +1,442 @@
+{
+  "key": "CGNZ92-MCK-23",
+  "mockup": "artifacts/CGNZ92-S-0003/design/mockup-record-a-time-entry-save-failed.html",
+  "url": "http://localhost:5181/record",
+  "width": 1440,
+  "at": "2026-12-19T12:35:16.482Z",
+  "pixelDifference": 0.057,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(0, 77, 64)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(224, 242, 241)"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "box",
+      "mockup": "119x17",
+      "built": "56x20"
+    },
+    {
+      "kind": "style",
+      "text": "Reader",
+      "prop": "position",
+      "mockup": "58,871",
+      "built": "1257,18"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "36x36",
+      "built": "90x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "187,852",
+      "built": "1326,9"
+    },
+    {
+      "kind": "missing",
+      "text": "›",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "993x18",
+      "built": "1014x20"
+    },
+    {
+      "kind": "style",
+      "text": "Your entry wasn't saved",
+      "prop": "box",
+      "mockup": "690x18",
+      "built": "146x17"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side, so nothing was stored. Your details are still in the form — try again in a moment.",
+      "prop": "box",
+      "mockup": "690x41",
+      "built": "646x42"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(253, 236, 234)"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "109x36",
+      "built": "85x61"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "313,242",
+      "built": "979,166"
+    },
+    {
+      "kind": "style",
+      "text": "New entry",
+      "prop": "box",
+      "mockup": "722x21",
+      "built": "757x19"
+    },
+    {
+      "kind": "style",
+      "text": "New entry",
+      "prop": "position",
+      "mockup": "281,324",
+      "built": "290,279"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in as Priya Menon — the entry is saved to your own entries.",
+      "mockup": "p at 281,349"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "box",
+      "mockup": "353x17",
+      "built": "19x13"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "281,400",
+      "built": "304,350"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-18",
+      "prop": "box",
+      "mockup": "327x20",
+      "built": "369x53"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-18",
+      "prop": "position",
+      "mockup": "294,433",
+      "built": "290,359"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier, and not in a locked week.",
+      "prop": "box",
+      "mockup": "222x17",
+      "built": "369x20"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier, and not in a locked week.",
+      "prop": "position",
+      "mockup": "281,469",
+      "built": "290,415"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "box",
+      "mockup": "353x17",
+      "built": "23x13"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "650,400",
+      "built": "693,350"
+    },
+    {
+      "kind": "style",
+      "text": "7.5",
+      "prop": "box",
+      "mockup": "312x20",
+      "built": "339x53"
+    },
+    {
+      "kind": "style",
+      "text": "7.5",
+      "prop": "position",
+      "mockup": "663,433",
+      "built": "679,359"
+    },
+    {
+      "kind": "style",
+      "text": "h",
+      "prop": "position",
+      "mockup": "983,434",
+      "built": "1025,375"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Decimals are fine.",
+      "prop": "box",
+      "mockup": "252x17",
+      "built": "369x20"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Decimals are fine.",
+      "prop": "position",
+      "mockup": "650,469",
+      "built": "679,415"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "722x17",
+      "built": "19x13"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "281,501",
+      "built": "304,446"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review and backlog grooming with the platform team.",
+      "prop": "box",
+      "mockup": "696x96",
+      "built": "729x80"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review and backlog grooming with the platform team.",
+      "prop": "position",
+      "mockup": "294,535",
+      "built": "304,471"
+    },
+    {
+      "kind": "style",
+      "text": "Extra spaces are tidied when it's saved.",
+      "prop": "position",
+      "mockup": "281,648",
+      "built": "290,571"
+    },
+    {
+      "kind": "style",
+      "text": "58 / 500",
+      "prop": "position",
+      "mockup": "954,648",
+      "built": "998,571"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries can't be edited or deleted.",
+      "prop": "box",
+      "mockup": "234x17",
+      "built": "677x20"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries can't be edited or deleted.",
+      "prop": "position",
+      "mockup": "281,704",
+      "built": "290,640"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "919,694",
+      "built": "983,632"
+    },
+    {
+      "kind": "style",
+      "text": "Before you save",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Before you save",
+      "prop": "position",
+      "mockup": "1061,175",
+      "built": "1117,177"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "position",
+      "mockup": "1061,205",
+      "built": "1117,205"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per entry",
+      "prop": "position",
+      "mockup": "1097,205",
+      "built": "1153,205"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Several entries on the same day are fine.",
+      "prop": "box",
+      "mockup": "211x36",
+      "built": "242x38"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Several entries on the same day are fine.",
+      "prop": "position",
+      "mockup": "1097,225",
+      "built": "1153,226"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "position",
+      "mockup": "1061,277",
+      "built": "1117,276"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "1097,277",
+      "built": "1153,276"
+    },
+    {
+      "kind": "style",
+      "text": "Future dates can't be recorded, and nor can dates in a locked week.",
+      "prop": "position",
+      "mockup": "1097,297",
+      "built": "1153,297"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "position",
+      "mockup": "1061,348",
+      "built": "1117,347"
+    },
+    {
+      "kind": "style",
+      "text": "Short notes",
+      "prop": "position",
+      "mockup": "1097,348",
+      "built": "1153,347"
+    },
+    {
+      "kind": "style",
+      "text": "Up to 500 characters. Extra spaces are tidied when it's saved.",
+      "prop": "box",
+      "mockup": "224x36",
+      "built": "242x38"
+    },
+    {
+      "kind": "style",
+      "text": "Up to 500 characters. Extra spaces are tidied when it's saved.",
+      "prop": "position",
+      "mockup": "1097,368",
+      "built": "1153,368"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,859",
+      "built": "346,870"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134",
+      "built": "span at 1002,18"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in as 8f2c41d7-3b9e-4a60-b1f5-6e0d72ac9134 — the entry is saved to your own entries.",
+      "built": "p at 290,298"
+    }
+  ]
+}
