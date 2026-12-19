@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
@@ -27,5 +27,24 @@ describe("placeholder pages", () => {
     at("/review");
     expect(screen.getByRole("heading", { level: 1, name: "Review entries" })).toBeDefined();
     expect(screen.getByRole("status").textContent).toMatch(/nothing to show/i);
+  });
+
+  it("the record page describes itself and says the form is coming", () => {
+    at("/record");
+    expect(screen.getByText("Log the hours you worked on a date.")).toBeDefined();
+    expect(screen.getByRole("status").textContent).toContain("Nothing to show yet");
+    expect(screen.getByRole("status").textContent).toContain(
+      "Recording time entries is coming. This page will hold the form.",
+    );
+  });
+
+  it("the review page describes itself and offers to record an entry", () => {
+    at("/review");
+    expect(screen.getByText("Your time entries, newest first.")).toBeDefined();
+    expect(screen.getByRole("status").textContent).toContain(
+      "Entries you record show up here, newest first. Record the hours you worked today to get started.",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Record a time entry" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Record a time entry" })).toBeDefined();
   });
 });
