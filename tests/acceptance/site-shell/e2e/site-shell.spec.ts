@@ -121,25 +121,37 @@ test("CGNZ92-C-0002 landing page renders a link per primary area with name and h
 }) => {
   await signedIn(page);
   await page.goto("/");
-  const links = page.getByRole("main").getByRole("link");
+  const main = page.getByRole("main");
+  // Every link on the page has a name and a root-relative target other than the root itself.
+  const links = main.getByRole("link");
   const count = await links.count();
-  expect(count).toBeGreaterThanOrEqual(3);
-  const hrefs = new Set<string>();
   for (let i = 0; i < count; i++) {
     const link = links.nth(i);
     expect(((await link.textContent()) ?? "").trim().length).toBeGreaterThan(0);
-    const href = (await link.getAttribute("href")) ?? "";
-    expect(href).toMatch(/^\//);
-    hrefs.add(href);
+    expect((await link.getAttribute("href")) ?? "").toMatch(/^\/.+/);
   }
-  // Each area has a distinct target, and none is the root itself.
-  expect(hrefs.size).toBe(count);
-  expect(hrefs.has("/")).toBe(false);
-  for (const name of [RECORD, REVIEW]) {
-    await expect(page.getByRole("main").getByRole("link", { name }).first()).toHaveAttribute(
-      "href",
-      /^\/.+/,
-    );
+  // Each named area has exactly one link, with the area's own target.
+  const hrefs: string[] = [];
+  for (const [name, expected] of [
+    [RECORD, "/record"],
+    [REVIEW, undefined],
+  ] as const) {
+    const link = main.getByRole("link", { name });
+    await expect(link).toHaveCount(1);
+    const href = (await link.getAttribute("href")) as string;
+    if (expected) expect(href).toBe(expected);
+    hrefs.push(href);
+  }
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  // The link's target is the page it opens.
+  for (const [name, href] of [
+    [RECORD, hrefs[0]],
+    [REVIEW, hrefs[1]],
+  ] as const) {
+    await page.goto("/");
+    await main.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(page.getByRole("main").getByRole("heading").first()).toBeVisible();
   }
 });
 
@@ -153,8 +165,11 @@ test("CGNZ92-C-0003 global navigation with a link to the landing page on every p
     await page.goto(path);
     const nav = page.getByRole("navigation").first();
     await expect(nav).toBeVisible();
+    const home = nav.getByRole("link", { name: /^home$/i });
+    await expect(home).toHaveCount(1);
+    await expect(home).toHaveAttribute("href", /^\/$/);
     if (path !== "/") {
-      await nav.getByRole("link", { name: /home|landing|^[^a-z]*$/i }).first().click();
+      await home.click();
       await expect(page).toHaveURL(/\/$/);
       await expect(page.getByRole("main").getByRole("link", { name: RECORD }).first()).toBeVisible();
     }
@@ -234,5 +249,9 @@ test("CGNZ92-C-0006 a failed page load renders the shared error frame with retry
   healthy = true;
   await retry.click();
   await expect(retry).toBeHidden();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(
+    page.getByRole("main").getByText(/nothing to show|no (data|entries|results|items)|empty/i).first(),
+  ).toBeVisible();
   expect(calls()).toBeGreaterThan(before);
 });
