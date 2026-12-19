@@ -10,4 +10,15 @@ export const theme = createTheme({
   palette: tokens.palette,
   typography: tokens.typography,
   shape: tokens.shape,
+  components: {
+    // Controls are 36px tall, and 48px on a phone, as the mockups draw them.
+    MuiButton: {
+      styleOverrides: {
+        root: ({ theme: t }) => ({
+          minHeight: 36,
+          [t.breakpoints.down("md")]: { minHeight: 48 },
+        }),
+      },
+    },
+  },
 });
