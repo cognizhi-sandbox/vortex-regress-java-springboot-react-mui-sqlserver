@@ -5,5 +5,18 @@
         primary key (id)
     );
 
+    create table time_entry (
+        entry_date date not null,
+        hours numeric(4,2) not null,
+        created_at datetimeoffset(7) not null,
+        id bigint identity not null,
+        user_id nvarchar(256) not null,
+        note nvarchar(500) not null,
+        primary key (id)
+    );
+
     alter table app_user 
        add constraint UK1j9d9a06i600gd43uu3km82jw unique (email);
+
+    create index ix_time_entry_user_date 
+       on time_entry (user_id, entry_date);

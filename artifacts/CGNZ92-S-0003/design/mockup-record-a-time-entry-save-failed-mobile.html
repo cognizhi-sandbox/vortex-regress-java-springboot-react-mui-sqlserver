@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Record a time entry · Time entries</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1C2430;background:#F6F8FB;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1E5AA8;outline-offset:2px}
+.brand{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #E3E7ED;font-weight:600;font-size:15px}
+.logo{width:28px;height:28px;border-radius:8px;background:#1E5AA8;color:#fff;display:grid;place-items:center}
+.navgrp{padding:16px 12px 4px}.navlbl{font-size:12px;font-weight:600;color:#5A6473;padding:0 8px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#1C2430;font-weight:500;margin-bottom:2px}
+.nav:hover{background:#F6F8FB}.nav.on{background:#E8F0FB;color:#163F78;font-weight:600}
+.nav svg{width:18px;height:18px;flex:none;color:#5A6473}.nav.on svg{color:#1E5AA8}
+.who{margin-top:auto;border-top:1px solid #E3E7ED;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;background:#E0F2F1;color:#004D40;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.whoname{font-weight:600;font-size:13px}.whosub{font-size:12px;color:#5A6473}
+.crumbs{font-size:13px;color:#5A6473;display:flex;gap:6px;align-items:center}.crumbs b{color:#1C2430;font-weight:600}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid transparent;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn-p{background:#1E5AA8;color:#fff}.btn-p:hover{background:#163F78}
+.btn svg{width:16px;height:16px}
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px}
+.ph h1{font-size:24px;font-weight:600;margin:0 0 4px}.ph p{margin:0;color:#5A6473}
+.card{background:#fff;border:1px solid #E3E7ED;border-radius:8px;padding:16px}
+.foot{margin-top:auto;font-size:12px;color:#5A6473;display:flex;gap:16px;border-top:1px solid #E3E7ED;padding:12px 0 0}
+.fcard{padding:0}
+.fbody{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.full{grid-column:1/-1}
+.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#1C2430}
+.ctl{display:flex;align-items:center;height:40px;border:1px solid #C9D3E0;border-radius:8px;background:#fff;padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.ctl:hover{border-color:#5A6473}
+.ctl:focus-within{border-color:#1E5AA8;box-shadow:0 0 0 1px #1E5AA8}
+.ctl input,.ctl textarea{border:0;outline:0;font:inherit;color:inherit;flex:1;min-width:0;background:transparent;font-size:14px}
+.ctl .suf{color:#5A6473;font-size:13px;margin-left:8px}
+.ctl.ta{height:auto;padding:10px 12px;align-items:stretch}.ctl.ta textarea{resize:vertical;min-height:96px;line-height:1.5}
+.help{display:flex;gap:8px;font-size:12px;color:#5A6473;margin-top:6px;line-height:1.4}.help .cnt{margin-left:auto;font-variant-numeric:tabular-nums}
+.err .ctl{border-color:#C62828}.err .ctl:focus-within{box-shadow:0 0 0 1px #C62828}
+.emsg{display:none;align-items:flex-start;gap:6px;font-size:12px;color:#C62828;margin-top:6px;font-weight:500;line-height:1.4}
+.emsg svg{width:14px;height:14px;flex:none;margin-top:1px}
+.err .emsg{display:flex}.err .help .hint{display:none}.err .cnt{color:#C62828;font-weight:600}
+.rule{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.rule:last-child{margin-bottom:0}
+.rule b{display:block;margin-bottom:2px;font-size:13px}.rule span{color:#5A6473;font-size:13px;line-height:1.45}
+.rn{width:24px;height:24px;border-radius:50%;background:#E8F0FB;color:#163F78;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:8px;padding:12px 16px;margin-bottom:16px;border:1px solid}
+.alert .ic{width:20px;height:20px;flex:none;margin-top:1px}
+.alert b{display:block;margin-bottom:2px}.alert p{margin:0;line-height:1.45}
+.a-ok{background:#E8F5E9;border-color:#A5D6A7;color:#1B5E20}
+.a-err{background:#FDECEA;border-color:#F5B5AF;color:#8E0000}
+.alert .x{margin-left:auto;border:0;background:transparent;color:inherit;width:40px;height:40px;border-radius:6px;display:grid;place-items:center;margin:-8px -8px 0 0}
+.alert .x svg{width:16px;height:16px}
+.alert .acts{display:flex;gap:8px;margin-top:10px}
+.btn-ok{background:#fff;border-color:#A5D6A7;color:#1B5E20}
+.btn-err{background:#fff;border-color:#F5B5AF;color:#8E0000}.btn-err:hover{background:#FFF6F5}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite;display:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.busy .spin{display:inline-block}.busy .ico{display:none}
+[hidden]{display:none!important}
+.m{display:flex;flex-direction:column;height:100vh}
+.mtop{height:56px;flex:none;background:#fff;border-bottom:1px solid #E3E7ED;display:flex;align-items:center;padding:0 4px;gap:4px}
+.ib{width:48px;height:48px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:#1C2430}
+.ib svg{width:22px;height:22px}
+.mtitle{font-weight:600;font-size:16px;flex:1}
+.mc{flex:1;overflow:auto;padding:16px 16px 24px;display:flex;flex-direction:column}
+.m .ph{flex-direction:column;align-items:stretch;gap:4px;margin-bottom:16px}.m .ph h1{font-size:22px}
+.m .crumbs{margin-bottom:8px}
+.m .fbody{grid-template-columns:1fr;gap:16px}
+.m .ctl{height:48px;font-size:16px}.m .ctl input,.m .ctl textarea{font-size:16px}.m .ctl.ta{height:auto}
+.m .fld label{font-size:13px}
+.m .msave{position:sticky;bottom:0;background:#fff;border-top:1px solid #E3E7ED;padding:12px 16px;flex:none}
+.m .msave .btn{width:100%;height:48px;justify-content:center;font-size:15px}
+.m .msave .note{font-size:12px;color:#5A6473;text-align:center;margin-top:8px}
+.m .alert .acts .btn{height:44px;flex:1;justify-content:center}
+.m details.rules{margin-top:16px}.m details.rules summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;padding:0 16px}
+.m details.rules summary::-webkit-details-marker{display:none}
+.m details.rules .rbody{padding:0 16px 16px}
+.m .foot{flex-direction:column;gap:4px;margin-top:24px}
+.scrim{position:fixed;inset:0;background:rgba(28,36,48,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:280px;background:#fff;transform:translateX(-100%);transition:transform .2s;display:flex;flex-direction:column;z-index:6}
+#dr:target .scrim{opacity:1;pointer-events:auto}#dr:target .drawer{transform:none;box-shadow:0 8px 24px rgba(28,36,48,.18)}
+.drawer .nav{height:48px;font-size:15px}
+</style></head><body><div class="m" id="dr"><header class="mtop"><a href="#dr" class="ib" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a><span class="mtitle">Record a time entry</span><a href="#" class="ib" aria-label="Review entries" data-goto="Review entries — Reader (own entries) · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 8v9M19 12v5"/></svg></a></header>
+<form id="form" novalidate style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="mc">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#" data-goto="Landing page · Mobile">Home</a><span aria-hidden="true">›</span><b>Record</b></nav>
+<div class="ph"><h1>Record a time entry</h1><p>Log the hours you worked on a date, with a short note.</p></div>
+<div class="alert a-err" role="alert" id="failbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div style="flex:1"><b>Your entry wasn't saved</b><p>Something went wrong on our side, so nothing was stored. Your details are still in the form.</p>
+<div class="acts"><button class="btn btn-err" id="retry" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Try again</button></div></div></div><div class="alert a-ok" role="status" id="okbox" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div style="flex:1"><b>Entry saved</b><p>7.5 h on Fri 18 Dec 2026 is in your entries. The form is ready for your next one.</p>
+<div class="acts"><a href="#" class="btn btn-ok" data-goto="Review entries — Reader (own entries) · Mobile">Review entries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div><button class="x" type="button" aria-label="Dismiss" onclick="this.parentNode.hidden=true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="card fcard"><div class="fbody">
+<div class="fld" id="f-date"><label for="date">Date</label><div class="ctl"><input id="date" type="date" value="2026-12-18" max="2026-12-19" aria-describedby="date-h date-e"></div>
+<div class="help" id="date-h"><span class="hint">Today or earlier, and not in a locked week.</span></div>
+<div class="emsg" id="date-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Choose today or an earlier date.</span></div></div>
+<div class="fld" id="f-hours"><label for="hours">Hours</label><div class="ctl"><input id="hours" inputmode="decimal" value="7.5" placeholder="e.g. 7.5" aria-describedby="hours-h hours-e"><span class="suf">h</span></div>
+<div class="help" id="hours-h"><span class="hint">More than 0 and at most 24. Decimals are fine.</span></div>
+<div class="emsg" id="hours-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Enter more than 0 and at most 24 hours.</span></div></div>
+<div class="fld full" id="f-note"><label for="note">Note</label><div class="ctl ta"><textarea id="note" rows="5" placeholder="What did you work on?" aria-describedby="note-h note-e">Sprint review and backlog grooming with the platform team.</textarea></div>
+<div class="help" id="note-h"><span class="hint">Extra spaces are tidied when it's saved.</span><span class="cnt" id="cnt">58 / 500</span></div>
+<div class="emsg" id="note-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span id="note-em">Keep the note to 500 characters.</span></div></div>
+</div></div>
+<details class="card fcard rules"><summary>Before you save<svg style="width:16px;height:16px;margin-left:auto;color:#5A6473" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="rbody"><div class="rule"><span class="rn">1</span><div><b>Hours per entry</b><span>More than 0 and at most 24. Several entries on the same day are fine.</span></div></div><div class="rule"><span class="rn">2</span><div><b>Today or earlier</b><span>Future dates can't be recorded, and nor can dates in a locked week.</span></div></div><div class="rule"><span class="rn">3</span><div><b>Short notes</b><span>Up to 500 characters. Extra spaces are tidied when it's saved.</span></div></div></div></details>
+<div class="foot"><span>Time entries · Signed in with Microsoft Entra ID</span><span class="mono">v1.0.0</span></div>
+</div>
+<div class="msave"><button type="submit" class="btn btn-p" id="save"><span class="spin" aria-hidden="true"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span class="lbl">Save</span></button><div class="note">Saved entries can't be edited or deleted.</div></div></form>
+<a href="#" class="scrim" aria-label="Close navigation"></a>
+<nav class="drawer" aria-label="Global"><a href="#" class="brand" data-goto="Landing page · Mobile"><span class="logo"><svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time entries</a><div class="navgrp"><div class="navlbl">Workspace</div>
+<a href="#" class="nav" data-goto="Landing page · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+<a href="#" class="nav on" aria-current="page" data-goto="Record a time entry — empty form · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Record a time entry</span></a>
+<a href="#" class="nav" data-goto="Review entries — Reader (own entries) · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 8v9M19 12v5"/></svg><span>Review entries</span></a></div>
+<div class="navgrp"><div class="navlbl">Account</div><a href="#" class="nav" data-goto="Account · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Account</span></a></div><div class="who"><div class="av" aria-hidden="true">PM</div><div style="flex:1;min-width:0"><div class="whoname">Priya Menon</div><div class="whosub">Reader</div></div><button class="ib" aria-label="Sign out" title="Sign out" data-goto="Sign in · Mobile"><span style="width:18px;height:18px;color:#5A6473;display:block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span></button></div></nav></div><script>
+(function(){
+var today='2026-12-19';
+var d=document.getElementById('date'),h=document.getElementById('hours'),n=document.getElementById('note'),c=document.getElementById('cnt');
+var form=document.getElementById('form'),btn=document.getElementById('save');
+function count(){var l=n.value.length;c.textContent=l.toLocaleString('en-GB')+' / 500';var over=l>500;var f=document.getElementById('f-note');
+ if(over){document.getElementById('note-em').textContent="Keep the note to 500 characters. It's "+(l-500).toLocaleString('en-GB')+" over.";}
+ if(!over&&f.classList.contains('err'))f.classList.remove('err');}
+n.addEventListener('input',count);
+function setErr(id,on){var f=document.getElementById('f-'+id);f.classList.toggle('err',on);document.getElementById(id).setAttribute('aria-invalid',on?'true':'false');}
+h.addEventListener('input',function(){var v=parseFloat(h.value);if(v>0&&v<=24)setErr('hours',false);});
+d.addEventListener('change',function(){if(d.value&&d.value<=today)setErr('date',false);});
+form.addEventListener('submit',function(ev){ev.preventDefault();
+ var v=parseFloat(String(h.value).replace(',','.'));
+ var eD=!d.value||d.value>today,eH=!(v>0&&v<=24),eN=n.value.length>500;
+ setErr('date',eD);setErr('hours',eH);setErr('note',eN);
+ document.getElementById('okbox').hidden=true;document.getElementById('failbox').hidden=true;
+ if(eD||eH||eN){(eD?d:eH?h:n).focus();return;}
+ btn.classList.add('busy');btn.disabled=true;btn.querySelector('.lbl').textContent='Saving…';
+ setTimeout(function(){btn.classList.remove('busy');btn.disabled=false;btn.querySelector('.lbl').textContent='Save';
+  var ok=document.getElementById('okbox');
+  ok.querySelector('p').textContent=(Math.round(v*100)/100)+' h on '+new Date(d.value+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' is in your entries. The form is ready for your next one.';ok.hidden=false;
+  h.value='';n.value='';d.value=today;count();
+ },700);
+});
+document.getElementById('retry').addEventListener('click',function(){form.requestSubmit();});
+})();
+</script></body></html>
