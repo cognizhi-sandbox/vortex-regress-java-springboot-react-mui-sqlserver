@@ -1,0 +1,341 @@
+{
+  "key": "CGNZ92-MCK-21",
+  "mockup": "artifacts/CGNZ92-S-0003/design/mockup-record-a-time-entry-saved.html",
+  "url": "http://127.0.0.1:5190/record",
+  "width": 1440,
+  "at": "2026-12-19T12:52:37.256Z",
+  "pixelDifference": 0.0677,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "missing",
+      "text": "PM",
+      "mockup": "div at 16,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Menon",
+      "mockup": "div at 58,853"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 58,871"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 187,852"
+    },
+    {
+      "kind": "missing",
+      "text": "›",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "993x18",
+      "built": "1014x20"
+    },
+    {
+      "kind": "style",
+      "text": "Entry saved",
+      "prop": "box",
+      "mockup": "650x18",
+      "built": "70x17"
+    },
+    {
+      "kind": "missing",
+      "text": "7.5 h on Fri 18 Dec 2026 is in your entries. The form is ready for your next one.",
+      "mockup": "p at 313,191"
+    },
+    {
+      "kind": "missing",
+      "text": "Dismiss",
+      "mockup": "button at 975,171"
+    },
+    {
+      "kind": "style",
+      "text": "New entry",
+      "prop": "box",
+      "mockup": "722x21",
+      "built": "757x19"
+    },
+    {
+      "kind": "style",
+      "text": "New entry",
+      "prop": "position",
+      "mockup": "281,303",
+      "built": "290,258"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in as Priya Menon — the entry is saved to your own entries.",
+      "mockup": "p at 281,328"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "box",
+      "mockup": "353x17",
+      "built": "19x13"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "281,379",
+      "built": "304,329"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-19",
+      "prop": "box",
+      "mockup": "327x20",
+      "built": "369x53"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-19",
+      "prop": "position",
+      "mockup": "294,412",
+      "built": "290,338"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier, and not in a locked week.",
+      "prop": "box",
+      "mockup": "222x17",
+      "built": "369x20"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier, and not in a locked week.",
+      "prop": "position",
+      "mockup": "281,448",
+      "built": "290,394"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "box",
+      "mockup": "353x17",
+      "built": "23x13"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "650,379",
+      "built": "693,329"
+    },
+    {
+      "kind": "style",
+      "text": "h",
+      "prop": "position",
+      "mockup": "983,413",
+      "built": "1025,354"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Decimals are fine.",
+      "prop": "box",
+      "mockup": "252x17",
+      "built": "369x20"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Decimals are fine.",
+      "prop": "position",
+      "mockup": "650,448",
+      "built": "679,394"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "722x17",
+      "built": "19x13"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "281,481",
+      "built": "304,425"
+    },
+    {
+      "kind": "style",
+      "text": "Extra spaces are tidied when it's saved.",
+      "prop": "position",
+      "mockup": "281,628",
+      "built": "290,550"
+    },
+    {
+      "kind": "style",
+      "text": "0 / 500",
+      "prop": "position",
+      "mockup": "961,628",
+      "built": "1005,550"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries can't be edited or deleted.",
+      "prop": "box",
+      "mockup": "234x17",
+      "built": "677x20"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries can't be edited or deleted.",
+      "prop": "position",
+      "mockup": "281,683",
+      "built": "290,619"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "919,674",
+      "built": "983,611"
+    },
+    {
+      "kind": "style",
+      "text": "Before you save",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Before you save",
+      "prop": "position",
+      "mockup": "1061,175",
+      "built": "1117,177"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "position",
+      "mockup": "1061,205",
+      "built": "1117,205"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per entry",
+      "prop": "position",
+      "mockup": "1097,205",
+      "built": "1153,205"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Several entries on the same day are fine.",
+      "prop": "box",
+      "mockup": "211x36",
+      "built": "242x38"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0 and at most 24. Several entries on the same day are fine.",
+      "prop": "position",
+      "mockup": "1097,225",
+      "built": "1153,226"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "position",
+      "mockup": "1061,277",
+      "built": "1117,276"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "1097,277",
+      "built": "1153,276"
+    },
+    {
+      "kind": "style",
+      "text": "Future dates can't be recorded, and nor can dates in a locked week.",
+      "prop": "position",
+      "mockup": "1097,297",
+      "built": "1153,297"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "position",
+      "mockup": "1061,348",
+      "built": "1117,347"
+    },
+    {
+      "kind": "style",
+      "text": "Short notes",
+      "prop": "position",
+      "mockup": "1097,348",
+      "built": "1153,347"
+    },
+    {
+      "kind": "style",
+      "text": "Up to 500 characters. Extra spaces are tidied when it's saved.",
+      "prop": "box",
+      "mockup": "224x36",
+      "built": "242x38"
+    },
+    {
+      "kind": "style",
+      "text": "Up to 500 characters. Extra spaces are tidied when it's saved.",
+      "prop": "position",
+      "mockup": "1097,368",
+      "built": "1153,368"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,859"
+    },
+    {
+      "kind": "missing",
+      "text": "v1.0.0",
+      "mockup": "span at 1380,859"
+    },
+    {
+      "kind": "extra",
+      "text": "/",
+      "built": "span at 304,18"
+    },
+    {
+      "kind": "extra",
+      "text": "2 h on Fri 18 Dec 2026 is in your entries. The form is ready for your next one.",
+      "built": "p at 315,190"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in as you — the entry is saved to your own entries.",
+      "built": "p at 290,277"
+    }
+  ]
+}
