@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>empty</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--s:#00796B;--sl:#E0F2F1;--t1:#1C2430;--t2:#5A6473;--div:#E3E7ED;--bg:#F6F8FB;--paper:#fff;--r:8px;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:14px;color:var(--t1);background:var(--bg);line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px;font-weight:600;font-size:16px;cursor:pointer}
+.mark{width:32px;height:32px;border-radius:var(--r);background:var(--p);color:#fff;display:grid;place-items:center}
+.group{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;padding:12px 12px 8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.ni{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--r);color:var(--t1);font-weight:500;cursor:pointer}
+.ni svg{width:20px;height:20px;flex:none;stroke:var(--t2)}
+.ni:hover{background:var(--bg)}
+.ni.on{background:var(--p);color:#fff}
+.ni.on svg{stroke:#fff}
+.av{width:32px;height:32px;border-radius:50%;background:var(--sl);color:var(--s);display:grid;place-items:center;font-weight:600;font-size:12px}
+.uname{font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.role{background:var(--pl);color:var(--pd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:var(--r);font-weight:600;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--p);color:#fff}.btn.pri:hover{background:var(--pd)}
+.btn.ghost{background:transparent;color:var(--t2)}.btn.ghost:hover{background:var(--bg);color:var(--t1)}
+.ph{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.ph h1{font-size:24px;font-weight:600;line-height:1.3}
+.ph p{color:var(--t2);margin-top:4px}
+.frame{background:var(--paper);border:1px solid var(--div);border-radius:var(--r);padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.frame .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px}
+.frame .ic svg{width:28px;height:28px}
+.frame h2{font-size:18px;font-weight:600}
+.frame p{color:var(--t2);max-width:440px}
+.frame .acts{display:flex;gap:8px;margin-top:8px}
+.m{display:flex;flex-direction:column;min-height:100vh}
+.mbar{height:56px;background:var(--paper);border-bottom:1px solid var(--div);display:flex;align-items:center;padding:0 4px 0 4px;gap:4px;position:sticky;top:0;z-index:5}
+.ib{width:48px;height:48px;border:0;background:transparent;border-radius:var(--r);display:grid;place-items:center}
+.ib svg{width:24px;height:24px;stroke:var(--t1)}
+.mbar .ttl{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px}
+.mbar .mark{width:28px;height:28px}
+.mbar .av{margin-left:auto;margin-right:8px}
+.mpage{padding:16px;flex:1}
+.mpage .ph{flex-direction:column;gap:12px;margin-bottom:20px}
+.mpage .ph h1{font-size:22px}
+.mpage .btn{height:48px;flex:1;font-size:15px}
+.mfoot{padding:16px;font-size:12px;color:var(--t2);border-top:1px solid var(--div);background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.scrim{position:fixed;inset:0;background:rgba(28,36,48,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:288px;background:var(--paper);z-index:10;transform:translateX(-100%);transition:transform .2s;padding:12px;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer .ni{height:48px;font-size:15px}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;padding:4px 0 8px 8px}
+.drawer .brand{padding:0}
+.duser{margin-top:auto;border-top:1px solid var(--div);padding:12px 8px 4px;display:flex;align-items:center;gap:12px}
+.mpage .frame{padding:40px 16px}
+.mpage .frame .acts{flex-direction:column;width:100%}
+.mpage .frame .acts .btn{flex:none;height:48px}
+</style></head><body><div class="m" id="m"><header class="mbar"><button class="ib" aria-label="Open navigation" onclick="document.getElementById('m').classList.add('open')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ttl" href="#" data-goto="Landing page · Mobile"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Entries</a><span class="av" aria-label="Priya Shah">PS</span></header>
+<div class="scrim" onclick="document.getElementById('m').classList.remove('open')"></div>
+<aside class="drawer" aria-label="Navigation"><div class="dhead"><a class="brand" href="#" data-goto="Landing page · Mobile"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</a><button class="ib" aria-label="Close navigation" onclick="document.getElementById('m').classList.remove('open')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="group">Workspace</div><nav class="nav" aria-label="Primary"><a class="ni" href="#" data-goto="Landing page · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="ni" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Record entry</span></a><a class="ni on" href="#" data-goto="Empty state · Mobile" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h9M8 16.5h6"/></svg><span>Entries</span></a></nav><div style="height:8px"></div><a class="ni" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account</span></a>
+<div class="duser"><span class="av" aria-hidden="true">PS</span><div style="flex:1"><div class="uname">Priya Shah</div><span class="pill role">Reader</span></div><button class="btn ghost" style="height:44px">Sign out</button></div></aside>
+<main class="mpage"><div class="ph"><div><h1>Entries</h1><p>Your time entries, newest first.</p></div></div>
+<section class="frame" aria-labelledby="et"><span class="ic" style="background:var(--pl)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E5AA8" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 14h4l1.5 2h5L16 14h4"/></svg></span><h2 id="et">No time entries yet</h2><p>When you record the hours you worked, they appear here with a chart of your daily totals.</p><div class="acts"><button class="btn pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Record your first entry</button></div></section></main><footer class="mfoot"><span>Time entries · Signed in with Microsoft Entra ID</span><span>Need help? Ask your Time entries Admin.</span></footer></div></body></html>
