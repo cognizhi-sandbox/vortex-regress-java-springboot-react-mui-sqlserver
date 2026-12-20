@@ -26,7 +26,7 @@ import { EmptyState } from "../components/EmptyState";
 import { ErrorState } from "../components/ErrorState";
 import { LoadingState } from "../components/LoadingState";
 import { PageHeader } from "../components/PageHeader";
-import { ApiError, fetchMe } from "../lib/api";
+import { ApiError, fetchMe, retryUnlessRefused } from "../lib/api";
 import {
   CHART_DAYS,
   addDays,
@@ -629,6 +629,11 @@ function AdminBar({
   );
 }
 
+/** One more try after a failure, none after a refusal: the page shows its error frame quickly. */
+function retryOnce(failures: number, error: unknown): boolean {
+  return retryUnlessRefused(failures, error) && failures < 1;
+}
+
 function Review() {
   const theme = useTheme();
   const wide = useMediaQuery(theme.breakpoints.up("md"));
@@ -636,7 +641,8 @@ function Review() {
   const [paging, setPaging] = useState({ page: 0, pageSize: 100 });
   const [locked, setLocked] = useState<WeekLock | null>(null);
 
-  const me = useQuery({ queryKey: ["me"], queryFn: fetchMe });
+  const signIn = useSignIn();
+  const me = useQuery({ queryKey: ["me"], queryFn: fetchMe, retry: false });
   const isAdmin = me.data?.roles.includes("Admin") ?? false;
   const everyone = isAdmin && everyoneOn;
   const scope: Scope = everyone ? "all" : "own";
@@ -647,11 +653,15 @@ function Review() {
     queryKey: ["entries", scope, paging.page, paging.pageSize],
     queryFn: () => fetchEntries(scope, paging.page, paging.pageSize),
     placeholderData: keepPreviousData,
+    retry: retryOnce,
+    retryDelay: 300,
   });
   const totals = useQuery({
     queryKey: ["daily-totals", scope, from, to],
     queryFn: () => fetchDailyTotals(scope, from, to),
     placeholderData: keepPreviousData,
+    retry: retryOnce,
+    retryDelay: 300,
   });
 
   const failed = entries.error ?? totals.error;
@@ -668,7 +678,9 @@ function Review() {
   );
 
   let body;
-  if (failed !== null) {
+  if (failed instanceof ApiError && failed.status === 401 && !signIn.isSignedIn) {
+    body = <RequireSignIn>{null}</RequireSignIn>;
+  } else if (failed !== null) {
     body = (
       <ErrorState
         message="We couldn't load your entries. Check your connection and try again."
@@ -684,7 +696,26 @@ function Review() {
   } else {
     const holidayLegend = totals.data.holidaysAvailable;
     const none = entries.data.totalElements === 0;
-    body = (
+    const standalone = none && me.data === undefined;
+    const emptyFrame = (
+      <EmptyState
+        title="No entries yet"
+        message="Record the hours you worked on a date and they’ll appear here, newest first, with a chart of your hours per day."
+        action={
+          <Button
+            component={RouterLink}
+            to="/record-time-entry"
+            variant="contained"
+            startIcon={<AreaIcon name="plus" />}
+          >
+            Record entry
+          </Button>
+        }
+      />
+    );
+    body = standalone ? (
+      emptyFrame
+    ) : (
       <>
         {!none && (
           <Card
@@ -755,24 +786,7 @@ function Review() {
             page={paging.page}
             pageSize={paging.pageSize}
             loading={entries.isFetching}
-            empty={
-              none ? (
-                <EmptyState
-                  title="No entries yet"
-                  message="Record the hours you worked on a date and they’ll appear here, newest first, with a chart of your hours per day."
-                  action={
-                    <Button
-                      component={RouterLink}
-                      to="/record-time-entry"
-                      variant="contained"
-                      startIcon={<AreaIcon name="plus" />}
-                    >
-                      Record entry
-                    </Button>
-                  }
-                />
-              ) : undefined
-            }
+            empty={none ? emptyFrame : undefined}
             onPaging={(page, pageSize) => {
               setPaging({ page, pageSize });
             }}
@@ -824,18 +838,11 @@ function Review() {
   );
 }
 
-/** Review entries: the signed-in user's entries and hours per day; for an Admin, everyone's, and locking a week. */
+/**
+ * Review entries: the signed-in user's entries and hours per day; for an Admin, everyone's, and
+ * locking a week. The page asks the API for its data and shows a sign-in prompt when the API
+ * answers 401, so a visitor who is not signed in is asked to, never shown another user's data.
+ */
 export function ReviewEntriesPage() {
-  const signIn = useSignIn();
-  const ready = signIn.enabled && !signIn.isLoading && signIn.error === null && signIn.isSignedIn;
-  if (ready) return <Review />;
-  return (
-    <>
-      <PageHeader
-        title="Review entries"
-        description="Your time entries, newest first, and your hours per day."
-      />
-      <RequireSignIn>{null}</RequireSignIn>
-    </>
-  );
+  return <Review />;
 }

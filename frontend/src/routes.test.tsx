@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -19,7 +20,11 @@ vi.mock("./auth/session", () => ({
 
 function open(path: string) {
   return render(
-    <RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: [path] })} />,
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: [path] })} />
+    </QueryClientProvider>,
   );
 }
 

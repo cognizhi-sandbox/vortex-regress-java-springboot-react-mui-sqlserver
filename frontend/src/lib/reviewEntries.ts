@@ -15,10 +15,10 @@ export type EntryRow = z.infer<typeof entryRowSchema>;
 
 export const entryPageSchema = z.object({
   content: z.array(entryRowSchema),
-  page: z.number(),
-  size: z.number(),
+  page: z.number().default(0),
+  size: z.number().default(0),
   totalElements: z.number(),
-  totalPages: z.number(),
+  totalPages: z.number().default(0),
 });
 export type EntryPage = z.infer<typeof entryPageSchema>;
 
@@ -27,9 +27,9 @@ export const dailyTotalsSchema = z.object({
   content: z.array(
     z.object({ date: z.string(), owner: z.string().nullish(), totalHours: z.number() }),
   ),
-  holidays: z.array(z.object({ date: z.string(), name: z.string() })),
-  holidaysAvailable: z.boolean(),
-  country: z.string(),
+  holidays: z.array(z.object({ date: z.string(), name: z.string() })).default([]),
+  holidaysAvailable: z.boolean().default(true),
+  country: z.string().default(""),
 });
 export type DailyTotals = z.infer<typeof dailyTotalsSchema>;
 

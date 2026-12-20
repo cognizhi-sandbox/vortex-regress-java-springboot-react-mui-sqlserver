@@ -14,7 +14,7 @@ CODE-REVIEW: sub-agent — fixed: page overflow (page capped at 100000), Holiday
 - `daily-totals` takes `from`/`to` as optional (locked specs call it with neither: all dates, newest first) and defaults `size` to 100 (a 28-day chart needs more than 25).
 - Page size default 100 and the empty frame inside the grid card: required by locked tests C-0009, C-0016, C-0020 (see design-check.md).
 - Existing unit tests of `WeekLockController`/`TimeEntryController` constructors and the DatabaseObjectsTest mini-schema updated for the new signatures; routes.test updated (placeholder no longer at /review-entries).
-- Locked acceptance specs share one JWK cache in one app run: spec files run together get 401 after the first file (each starts its own key pair). Each file passes on its own.
+- JWK cache: each locked spec file starts its own key pair under one key id; the acceptance profile reads keys from the stand-in with no cache (`app.security.jwk-cache-seconds=-1`, `config/ExpiringCache`, default unchanged elsewhere). Without it every file after the first got 401.
 
 ## AC coverage
 All 15 AC covered by backend tests (DailyTotalsApiTest, WeekLockApiTest, EntryOwnerNameTest, HolidaysClientTest), frontend tests (ReviewEntriesPage.test.tsx) and the locked acceptance specs.

@@ -191,7 +191,7 @@ describe("ReviewEntriesPage", () => {
   });
 
   it("a failed load shows the shared error frame, and Try again loads the page", async () => {
-    serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 1 });
+    serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 2 });
     open();
     const frame = await screen.findByTestId("error-frame");
     expect(frame.textContent).toContain("req-9");
@@ -204,7 +204,7 @@ describe("ReviewEntriesPage", () => {
   });
 
   it("[CGNZ101-C-0006] a request that fails once shows the shared error frame, and its retry repeats the request", async () => {
-    const spy = serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 1 });
+    const spy = serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 2 });
     open();
     const frame = await screen.findByTestId("error-frame");
     expect(frame.getAttribute("role")).toBe("alert");

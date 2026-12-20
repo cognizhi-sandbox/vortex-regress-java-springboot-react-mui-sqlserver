@@ -1,6 +1,7 @@
 package com.example.app.config;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,6 +37,15 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 @EnableConfigurationProperties(SignInProperties.class)
 public class SecurityConfig {
+
+  /**
+   * How long the provider's keys are kept, in seconds, when the keys are read from
+   * OIDC_JWK_SET_URI. 0 keeps the library's default (5 minutes, refreshed for an unknown key id);
+   * a negative number keeps nothing. The acceptance profile sets -1: each locked spec file starts a provider with a new key pair
+   * under the same key id, which a longer cache would refuse until it expired.
+   */
+  @Value("${app.security.jwk-cache-seconds:0}")
+  private long jwkCacheSeconds;
 
   /** API paths anyone may call. */
   static final String[] PUBLIC_API = {
@@ -124,10 +134,12 @@ public class SecurityConfig {
                 JwtClaimNames.AUD, aud -> aud != null && aud.contains(signIn.audience())));
     return new SupplierJwtDecoder(
         () -> {
-          NimbusJwtDecoder decoder =
-              signIn.jwkSetUri().isBlank()
-                  ? (NimbusJwtDecoder) JwtDecoders.fromIssuerLocation(signIn.issuerUri())
-                  : NimbusJwtDecoder.withJwkSetUri(signIn.jwkSetUri())
+          NimbusJwtDecoder decoder;
+          if (signIn.jwkSetUri().isBlank()) {
+            decoder = (NimbusJwtDecoder) JwtDecoders.fromIssuerLocation(signIn.issuerUri());
+          } else {
+            NimbusJwtDecoder.JwkSetUriJwtDecoderBuilder builder =
+                NimbusJwtDecoder.withJwkSetUri(signIn.jwkSetUri())
                       // The algorithms a provider signs with; discovery reads them from the keys.
                       .jwsAlgorithms(
                           algs ->
@@ -141,8 +153,10 @@ public class SecurityConfig {
                                       SignatureAlgorithm.PS512,
                                       SignatureAlgorithm.ES256,
                                       SignatureAlgorithm.ES384,
-                                      SignatureAlgorithm.ES512)))
-                      .build();
+                                      SignatureAlgorithm.ES512)));
+            if (jwkCacheSeconds != 0) builder.cache(new ExpiringCache(jwkCacheSeconds));
+            decoder = builder.build();
+          }
           decoder.setJwtValidator(validator);
           return decoder;
         });
