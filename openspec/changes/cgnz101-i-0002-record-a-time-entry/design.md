@@ -28,5 +28,11 @@ New code on the Spring Boot backend (`backend/`) and React/MUI frontend (`fronte
 
 ## Observability
 
-- Health at `/actuator/health`; Micrometer `Counter` `time_entries_saved` at `/actuator/prometheus`; one SLF4J log line per save.
+- Health signals: `/actuator/health/liveness` (alive) and `/actuator/health/readiness` (able to serve). Readiness includes the SQL Server connection (the `db` health indicator), the data store the service cannot work without. The notification.v1 service is not a readiness dependency, because saving does not fail without it.
+- Metrics: Micrometer `Counter` `time_entries_saved` at `/actuator/prometheus`.
+- Request identifier: a servlet filter, the first in the backend's chain, takes the incoming `X-Request-Id` header only when it matches `^[A-Za-z0-9-]{1,64}$`, and otherwise generates a UUID. It puts the value in the SLF4J MDC as `request_id`, sets it on the response, sends it as `X-Request-Id` on every outgoing call (the notification.v1 client), and includes it as a `requestId` property in every RFC 9457 problem-details error body.
+- Logging: one SLF4J log line per save, written through Logback as JSON lines in Elastic Common Schema on standard output, never to a file. Every line carries level, time (`@timestamp`) and `request_id`. Logs hold identifiers (user id, time entry id) only, never personal data.
+- Graceful shutdown: `server.shutdown=graceful` with `spring.lifecycle.timeout-per-shutdown-phase=30s`. On a stop signal the server stops taking new requests, finishes those in flight within 30 s, then closes the HikariCP pool and the outside-call client.
+- Time limits on the SQL Server connection: HikariCP `connectionTimeout` of 5 s (time to get a connection) and JDBC `loginTimeout` of 5 s (time to connect); each statement has a limit of 5 s through the JDBC `queryTimeout` setting, and the save transaction has `@Transactional(timeout = 5)`.
+- Time limits on the outside call: the notification.v1 `RestClient` has a connect timeout of 2 s and a read timeout of 5 s, set once in that client. The outside call is made after the database transaction commits, not inside it.
 - Save path does one database write and one bounded-time outside call, targeting under one second.
