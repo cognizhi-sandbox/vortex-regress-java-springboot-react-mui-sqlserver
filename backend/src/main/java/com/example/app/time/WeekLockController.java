@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.TemporalAdjusters;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -53,7 +54,12 @@ public class WeekLockController {
           jdbc.update("EXEC sp_set_session_context @key = N'actor', @value = ?", admin);
           try {
             if (locks.existsById(monday)) throw TimeEntryException.alreadyLocked();
-            locks.saveAndFlush(new WeekLock(monday, admin, LocalDateTime.now(ZoneOffset.UTC)));
+            try {
+              locks.saveAndFlush(new WeekLock(monday, admin, LocalDateTime.now(ZoneOffset.UTC)));
+            } catch (DataIntegrityViolationException e) {
+              // Another Admin locked the same week at the same moment.
+              throw TimeEntryException.alreadyLocked();
+            }
           } finally {
             jdbc.update("EXEC sp_set_session_context @key = N'actor', @value = NULL");
           }

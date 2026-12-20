@@ -15,6 +15,7 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -65,7 +66,15 @@ public class TimeEntryService {
   /** Saves a new entry for the owner; a repeat of the same key and body answers the first save. */
   public EntryView create(String owner, String key, EntryRequest request) {
     String hash = key == null ? null : hash(request);
-    Outcome outcome = tx.execute(status -> store(owner, key, hash, request));
+    Outcome outcome;
+    try {
+      outcome = tx.execute(status -> store(owner, key, hash, request));
+    } catch (DataIntegrityViolationException e) {
+      // Two saves with the same key at once: the other one won the unique (owner, key) row. This
+      // one's transaction is rolled back, so it answers the winner's entry like any repeat.
+      if (key == null) throw e;
+      outcome = tx.execute(status -> store(owner, key, hash, request));
+    }
     TimeEntry entry = outcome.entry();
     if (!outcome.replay()) {
       saved.increment();

@@ -112,6 +112,22 @@ class TimeEntryServiceTest {
   }
 
   @Test
+  @DisplayName("[CGNZ101-C-0022] two saves with one key at once: the loser answers the winner's entry")
+  void concurrentSameKey() {
+    TimeEntry winner = new TimeEntry("u1", day, new BigDecimal("7.50"), "hi there");
+    ReflectionTestUtils.setField(winner, "id", 7L);
+    given(keys.findByOwnerAndKey("u1", "k"))
+        .willReturn(Optional.empty())
+        .willReturn(Optional.of(new TimeEntryIdempotency("u1", "k", TimeEntryService.hash(request), 7L)));
+    given(keys.saveAndFlush(any(TimeEntryIdempotency.class)))
+        .willThrow(new org.springframework.dao.DataIntegrityViolationException("unique"));
+    given(entries.findById(7L)).willReturn(Optional.of(winner));
+    assertThat(service.create("u1", "k", request).id()).isEqualTo(7L);
+    assertThat(saved()).isZero();
+    verify(notification, never()).saved(anyString(), anyLong());
+  }
+
+  @Test
   @DisplayName("[CGNZ101-C-0042] only the owner may change an entry")
   void onlyTheOwnerChanges() {
     TimeEntry mine = new TimeEntry("u1", day, new BigDecimal("2.00"), null);

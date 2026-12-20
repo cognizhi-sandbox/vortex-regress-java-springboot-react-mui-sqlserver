@@ -203,7 +203,9 @@ function Help({
 
 function Form() {
   const navigate = useNavigate();
-  const [key, setKey] = useState(newKey);
+  // The values last sent and the Idempotency-Key they went with: the same values retried reuse
+  // the key, changed values after a failure get a new one.
+  const [attempt, setAttempt] = useState<{ values: string; key: string } | null>(null);
   const [attempted, setAttempted] = useState(false);
   const {
     register,
@@ -216,9 +218,10 @@ function Form() {
     defaultValues: { date: todayLocal(), hours: "", note: "" },
   });
   const save = useMutation({
-    mutationFn: (values: EntryValues) => createTimeEntry(values, key),
+    mutationFn: ({ values, key }: { values: EntryValues; key: string }) =>
+      createTimeEntry(values, key),
     onSuccess: () => {
-      setKey(newKey());
+      setAttempt(null);
       void navigate("/review-entries");
     },
   });
@@ -251,7 +254,12 @@ function Form() {
         onSubmit={(e) => {
           setAttempted(true);
           save.reset();
-          void handleSubmit((values) => save.mutate(values))(e);
+          void handleSubmit((values) => {
+            const text = JSON.stringify(values);
+            const key = attempt?.values === text ? attempt.key : newKey();
+            setAttempt({ values: text, key });
+            save.mutate({ values, key });
+          })(e);
         }}
         sx={{ p: { xs: 2, md: 3 }, borderColor: "divider", overflow: "visible" }}
       >
