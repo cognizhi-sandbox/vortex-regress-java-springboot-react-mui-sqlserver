@@ -18,8 +18,7 @@ describe("LandingPage", () => {
     const links = screen.getAllByRole("link");
     for (const area of AREAS) {
       const matching = links.filter((l) => l.getAttribute("href") === area.path);
-      expect(matching.length).toBeGreaterThan(0);
-      expect(within(matching[0]!).getByText(area.label)).toBeDefined();
+      expect(matching.some((l) => within(l).queryByText(area.label) !== null)).toBe(true);
     }
   });
 });

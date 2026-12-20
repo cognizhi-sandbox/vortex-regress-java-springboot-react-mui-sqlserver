@@ -10,8 +10,8 @@ vi.mock("./auth/session", () => ({
     isLoading: false,
     isSignedIn: false,
     error: null,
-    signIn: vi.fn(),
-    signOut: vi.fn(),
+    signIn: vi.fn<() => void>(),
+    signOut: vi.fn<() => void>(),
   }),
 }));
 
