@@ -36,5 +36,5 @@ test("GET /api/v3/PublicHolidays/{year}/{countryCode} answers 404 for an unknown
   request,
 }) => {
   const res = await request.get(url(2026, "ZZ"));
-  expect([200, 404]).toContain(res.status());
+  expect(res.status()).toBe(404);
 });
