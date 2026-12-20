@@ -18,7 +18,7 @@
 - D1 (PLAN): left rail replaces the top bar, as the mockups require; sign-in/out kept in the header.
 - `routes.tsx`, `StateFrame.tsx`, `AreaIcon.tsx` added beyond the ownership list; no contract change. `ErrorState` gained an optional `requestId`; its button reads "Try again" (the mockup's copy) rather than "Retry".
 - C-0006 deferred to CGNZ101-I-0003: its locked e2e test needs the Review entries page to make a failing request; here it is a placeholder. The shared frame and retry are covered by the unit test.
-- Locked test C-0002 disputed: `links.filter({ name })` ignores `name` and expects one link in main.
+- Locked test C-0002 was disputed (wrong `filter({ name })`); the Test Author amended it and the amended suite passes.
 - No page in this ticket fails to load, so the error mockups were measured through a temporary route (removed).
 - The tests committed at red were adjusted after red for lint (mock types), one assertion in LandingPage.test, and the "Try again" label.
 
