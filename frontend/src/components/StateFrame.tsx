@@ -64,7 +64,19 @@ export function StateFrame({
       </Typography>
       <Typography sx={{ color: "text.secondary", maxWidth: 440 }}>{message}</Typography>
       {children && (
-        <Box sx={{ display: "flex", gap: 1, mt: 1, flexWrap: "wrap", justifyContent: "center" }}>
+        <Box
+          sx={{
+            display: "flex",
+            gap: 1,
+            mt: 1,
+            flexWrap: "wrap",
+            justifyContent: "center",
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "stretch", sm: "center" },
+            width: { xs: "100%", sm: "auto" },
+            "& .MuiButton-root": { minHeight: { xs: 48, sm: "auto" } },
+          }}
+        >
           {children}
         </Box>
       )}

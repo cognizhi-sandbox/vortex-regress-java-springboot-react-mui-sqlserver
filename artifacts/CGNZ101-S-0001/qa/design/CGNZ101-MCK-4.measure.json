@@ -1,0 +1,180 @@
+{
+  "key": "CGNZ101-MCK-4",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-site-shell-mobile.html",
+  "url": "http://127.0.0.1:5190/review-entries",
+  "width": 390,
+  "at": "2026-12-20T19:23:29.760Z",
+  "pixelDifference": 0.1267,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "22px"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "box",
+      "mockup": "87x28",
+      "built": "189x29"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "position",
+      "mockup": "56,14",
+      "built": "16,72"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-268,24",
+      "built": "64,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -276,109"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "box",
+      "mockup": "264x48",
+      "built": "358x48"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "position",
+      "mockup": "-276,161",
+      "built": "16,137"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,841"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,861"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -104,840"
+    },
+    {
+      "kind": "missing",
+      "text": "Loading your entries…",
+      "mockup": "span at 65,162"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,845"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "extra",
+      "text": "No time entries yet",
+      "built": "h2 at 120,326"
+    },
+    {
+      "kind": "extra",
+      "text": "When you record the hours you worked, they appear here with a chart of your daily totals.",
+      "built": "p at 41,359"
+    },
+    {
+      "kind": "extra",
+      "text": "Record your first entry",
+      "built": "a at 41,420"
+    }
+  ]
+}
