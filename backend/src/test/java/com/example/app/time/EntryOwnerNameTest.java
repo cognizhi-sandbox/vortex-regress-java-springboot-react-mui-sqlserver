@@ -49,7 +49,7 @@ class EntryOwnerNameTest extends TimeEntryApiBaseTest {
   @DisplayName("[CGNZ101-C-0009] an owner with no recorded name is shown by their subject")
   void fallsBackToSubject() throws Exception {
     String sub = unique("nameless");
-    create(sub, freshPastDate(), 1, null);
+    asActorOk(sub, "INSERT INTO " + table("time_entry") + " (owner, entry_date, hours) VALUES (?, ?, 1)", sub, freshPastDate());
     assertThat(list(bearer(unique("adm"), "Admin"), "?scope=all&page=0&size=100")).contains("\"ownerName\":\"" + sub + "\"");
   }
 

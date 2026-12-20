@@ -67,6 +67,8 @@ public class SecurityConfig {
                     .hasAnyRole("Reader", "Admin")
                     .requestMatchers(HttpMethod.GET, "/api/entries")
                     .hasAnyRole("Reader", "Admin")
+                    .requestMatchers(HttpMethod.GET, "/api/daily-totals")
+                    .hasAnyRole("Reader", "Admin")
                     .requestMatchers(HttpMethod.POST, "/api/week-locks")
                     .hasRole("Admin")
                     .requestMatchers("/api/**", "/actuator/**", "/v3/**")

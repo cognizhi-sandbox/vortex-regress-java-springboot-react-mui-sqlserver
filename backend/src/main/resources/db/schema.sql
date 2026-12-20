@@ -17,6 +17,12 @@
         primary key (id)
     );
 
+    create table owner_name (
+        name nvarchar(200) not null,
+        subject nvarchar(255) not null,
+        primary key (subject)
+    );
+
     create table time_entry (
         entry_date date not null,
         hours numeric(4,2) not null,

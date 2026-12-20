@@ -243,41 +243,53 @@ class TimeEntryBehaviourTest {
     assertThat(TimeEntryService.hash(new EntryRequest(day, new BigDecimal("7.5"), "a c"))).isNotEqualTo(hash);
   }
 
+  private static jakarta.persistence.EntityManager lockingEm(jakarta.persistence.Query query) {
+    jakarta.persistence.EntityManager em = mock(jakarta.persistence.EntityManager.class);
+    given(em.createNativeQuery(contains("lock_week"))).willReturn(query);
+    given(query.setParameter(org.mockito.ArgumentMatchers.anyInt(), any())).willReturn(query);
+    return em;
+  }
+
   @Test
-  @DisplayName("a lock request locks the Monday of its date for the Admin, once")
+  @DisplayName("a lock request calls the lock_week procedure with the Monday of its date and the Admin, once")
   void locking() {
     JdbcTemplate db = mock(JdbcTemplate.class);
     WeekLockRepository repo = mock(WeekLockRepository.class);
+    jakarta.persistence.Query query = mock(jakarta.persistence.Query.class);
+    LocalDate monday = LocalDate.of(2026, 12, 7);
+    given(repo.findById(monday)).willReturn(Optional.of(new WeekLock(monday, "admin-1", LocalDateTime.of(2026, 12, 20, 14, 32))));
     WeekLockController controller =
-        new WeekLockController(repo, db, mock(PlatformTransactionManager.class));
+        new WeekLockController(repo, db, mock(PlatformTransactionManager.class), lockingEm(query));
     Jwt admin = Jwt.withTokenValue("t").header("alg", "none").subject("admin-1").build();
     WeekLockController.LockView view =
         controller.lock(admin, new WeekLockController.LockRequest(LocalDate.of(2026, 12, 13)));
-    assertThat(view.weekStart()).isEqualTo(LocalDate.of(2026, 12, 7));
+    assertThat(view.weekStart()).isEqualTo(monday);
     assertThat(view.lockedBy()).isEqualTo("admin-1");
-    ArgumentCaptor<WeekLock> saved = ArgumentCaptor.forClass(WeekLock.class);
-    verify(repo).saveAndFlush(saved.capture());
-    assertThat(saved.getValue().getWeekStart()).isEqualTo(LocalDate.of(2026, 12, 7));
-    assertThat(saved.getValue().getLockedBy()).isEqualTo("admin-1");
-    verify(db).update(contains("N'actor', @value = ?"), eq("admin-1"));
+    assertThat(view.lockedAt()).isEqualTo(java.time.Instant.parse("2026-12-20T14:32:00Z"));
+    verify(query).setParameter(1, monday);
+    verify(query).setParameter(2, "admin-1");
+    verify(query).executeUpdate();
     verify(db).update(contains("@value = NULL"));
 
-    given(repo.existsById(LocalDate.of(2026, 12, 7))).willReturn(true);
+    given(repo.existsById(monday)).willReturn(true);
     assertThatThrownBy(
             () -> controller.lock(admin, new WeekLockController.LockRequest(LocalDate.of(2026, 12, 8))))
         .isInstanceOf(TimeEntryException.class)
         .extracting(e -> ((TimeEntryException) e).status())
         .isEqualTo(HttpStatus.CONFLICT);
+    verify(query).executeUpdate();
     verify(db, times(2)).update(contains("@value = NULL"));
   }
 
   @Test
-  @DisplayName("losing a race to lock the same week reads as already locked")
+  @DisplayName("the procedure's already-locked error, from a lost race, reads as already locked")
   void lockRace() {
     WeekLockRepository repo = mock(WeekLockRepository.class);
-    given(repo.saveAndFlush(any(WeekLock.class))).willThrow(new DataIntegrityViolationException("dup"));
+    jakarta.persistence.Query query = mock(jakarta.persistence.Query.class);
+    given(query.executeUpdate())
+        .willThrow(new jakarta.persistence.PersistenceException(new SQLException("locked", "S0001", 50004)));
     WeekLockController controller =
-        new WeekLockController(repo, mock(JdbcTemplate.class), mock(PlatformTransactionManager.class));
+        new WeekLockController(repo, mock(JdbcTemplate.class), mock(PlatformTransactionManager.class), lockingEm(query));
     Jwt admin = Jwt.withTokenValue("t").header("alg", "none").subject("a").build();
     assertThatThrownBy(
             () -> controller.lock(admin, new WeekLockController.LockRequest(LocalDate.of(2026, 12, 8))))
@@ -289,7 +301,7 @@ class TimeEntryBehaviourTest {
   @DisplayName("the controller passes the token's subject, the key and the request on, and the view back")
   void controllerDelegates() {
     TimeEntryService svc = mock(TimeEntryService.class);
-    TimeEntryController controller = new TimeEntryController(svc);
+    TimeEntryController controller = new TimeEntryController(svc, mock(OwnerNames.class));
     Jwt user = Jwt.withTokenValue("t").header("alg", "none").subject("u9").build();
     EntryRequest request = new EntryRequest(day, BigDecimal.ONE, null);
     EntryView view = new EntryView(3L, day, BigDecimal.ONE, null);

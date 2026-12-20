@@ -73,3 +73,20 @@ BEGIN
       FROM inserted i FULL JOIN deleted d ON d.week_start = i.week_start;
 END
 GO
+CREATE VIEW {schema}.daily_totals AS
+  SELECT owner, entry_date, SUM(hours) AS total_hours
+    FROM {schema}.time_entry
+    GROUP BY owner, entry_date
+GO
+CREATE PROCEDURE {schema}.lock_week @week_start date, @locked_by nvarchar(255) AS
+BEGIN
+  SET NOCOUNT ON;
+  -- A week is its Monday: the date given may be any day of it.
+  DECLARE @monday date = DATEADD(DAY, -((DATEPART(WEEKDAY, @week_start) + @@DATEFIRST - 2) % 7), @week_start);
+  IF EXISTS (SELECT 1 FROM {schema}.week_lock WHERE week_start = @monday)
+    THROW 50004, N'This week is already locked.', 1;
+  -- The audit trigger on week_lock names the Admin as the actor.
+  EXEC sp_set_session_context @key = N'actor', @value = @locked_by;
+  INSERT INTO {schema}.week_lock (week_start, locked_by, locked_at) VALUES (@monday, @locked_by, SYSUTCDATETIME());
+END
+GO
