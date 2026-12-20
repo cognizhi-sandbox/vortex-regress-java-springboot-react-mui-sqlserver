@@ -12,7 +12,7 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 
-class TimeEntryApiTest extends TimeEntryApiTestBase {
+class TimeEntryApiTest extends TimeEntryApiBaseTest {
 
   private static int status(MvcTestResult r) {
     return r.getResponse().getStatus();
@@ -237,7 +237,7 @@ class TimeEntryApiTest extends TimeEntryApiTestBase {
   }
 
   @Test
-  @DisplayName("[CGNZ101-C-0040] a signed-in user with no known role is refused with 403")
+  @DisplayName("[CGNZ101-C-0043] a signed-in user with no known role is refused with 403")
   void noRole() {
     String token = "Bearer " + issuer.tokenWith(c -> c.subject("x"), "Stranger");
     assertThat(
@@ -315,7 +315,7 @@ class TimeEntryApiTest extends TimeEntryApiTestBase {
     long id = create(sub, d, 2, "secret note text");
     change(sub, "Reader", id, body(d, "3", "other secret"));
     List<Map<String, Object>> audit =
-        jdbc.queryForList(
+        query(
             "SELECT action, actor, row_id, before_value, after_value FROM " + table("audit_record")
                 + " WHERE actor = ? AND table_name = 'time_entry' ORDER BY id",
             sub);

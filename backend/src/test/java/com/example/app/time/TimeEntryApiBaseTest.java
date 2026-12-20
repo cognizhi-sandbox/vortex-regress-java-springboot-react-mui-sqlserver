@@ -38,7 +38,7 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 @ActiveProfiles("throwaway")
 @Import(TestDatabase.class)
 @ExtendWith(OutputCaptureExtension.class)
-abstract class TimeEntryApiTestBase {
+abstract class TimeEntryApiBaseTest {
 
   static final TestIssuer issuer = new TestIssuer();
   static final WireMockServer notification = new WireMockServer(options().dynamicPort());
@@ -126,9 +126,27 @@ abstract class TimeEntryApiTestBase {
   }
 
   protected List<Map<String, Object>> entriesOf(String owner) {
-    return jdbc.queryForList(
+    return query(
         "SELECT id, owner, entry_date, hours, note FROM " + table("time_entry") + " WHERE owner = ? ORDER BY id",
         owner);
+  }
+
+  /** A read whose failure is a failed assertion about the data, not an error of the test. */
+  protected List<Map<String, Object>> query(String sql, Object... args) {
+    try {
+      return jdbc.queryForList(sql, args);
+    } catch (org.springframework.dao.DataAccessException e) {
+      throw new AssertionError("the data is not there: " + e.getMessage(), e);
+    }
+  }
+
+  /** As {@link #asActor}, where the statement is expected to work: a failure fails the test. */
+  protected void asActorOk(String actor, String sql, Object... args) {
+    try {
+      asActor(actor, sql, args);
+    } catch (org.springframework.dao.DataAccessException e) {
+      throw new AssertionError("the statement should have worked: " + e.getMessage(), e);
+    }
   }
 
   /** Runs one statement with the database session's actor set, as the application does. */
@@ -151,7 +169,7 @@ abstract class TimeEntryApiTestBase {
   /** Locks the week (Monday start) that holds the date. */
   protected void lockWeekOf(LocalDate date) {
     LocalDate monday = date.minusDays(date.getDayOfWeek().getValue() - 1L);
-    asActor(
+    asActorOk(
         "admin-test",
         "INSERT INTO " + table("week_lock") + " (week_start, locked_by, locked_at) VALUES (?, ?, SYSUTCDATETIME())",
         monday,

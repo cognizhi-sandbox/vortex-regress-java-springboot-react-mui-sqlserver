@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class ReaderSignInTest extends TimeEntryApiTestBase {
+class ReaderSignInTest extends TimeEntryApiBaseTest {
 
   @Test
   @DisplayName("[CGNZ101-C-0039] a Reader is not an Admin")

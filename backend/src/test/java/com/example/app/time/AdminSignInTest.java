@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class AdminSignInTest extends TimeEntryApiTestBase {
+class AdminSignInTest extends TimeEntryApiBaseTest {
 
   @Test
   @DisplayName("[CGNZ101-C-0039] a token whose roles claim holds Admin is treated as an Admin")

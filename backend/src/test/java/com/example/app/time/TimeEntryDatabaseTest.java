@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** The triggers in db/objects.sql, reached by direct SQL, whatever route saves. */
-class TimeEntryDatabaseTest extends TimeEntryApiTestBase {
+class TimeEntryDatabaseTest extends TimeEntryApiBaseTest {
 
   private static final String INSERT =
       "INSERT INTO %s (owner, entry_date, hours, note) VALUES (?, ?, ?, ?)";
@@ -21,7 +21,7 @@ class TimeEntryDatabaseTest extends TimeEntryApiTestBase {
   @DisplayName("[CGNZ101-C-0032] a row inserted directly has its note tidied")
   void tidiesDirectInsert() {
     String sub = unique("db");
-    asActor(sub, insertSql(), sub, freshPastDate(), 1, "  worked   on  x ");
+    asActorOk(sub, insertSql(), sub, freshPastDate(), 1, "  worked   on  x ");
     assertThat(entriesOf(sub).get(0).get("note")).isEqualTo("worked on x");
   }
 
@@ -29,8 +29,8 @@ class TimeEntryDatabaseTest extends TimeEntryApiTestBase {
   @DisplayName("[CGNZ101-C-0032] a direct update has its note tidied too")
   void tidiesDirectUpdate() {
     String sub = unique("db");
-    asActor(sub, insertSql(), sub, freshPastDate(), 1, "a");
-    asActor(sub, "UPDATE " + table("time_entry") + " SET note = ? WHERE owner = ?", "  b    c ", sub);
+    asActorOk(sub, insertSql(), sub, freshPastDate(), 1, "a");
+    asActorOk(sub, "UPDATE " + table("time_entry") + " SET note = ? WHERE owner = ?", "  b    c ", sub);
     assertThat(entriesOf(sub).get(0).get("note")).isEqualTo("b c");
   }
 
@@ -49,7 +49,7 @@ class TimeEntryDatabaseTest extends TimeEntryApiTestBase {
   void refusesLockedUpdate() {
     String sub = unique("db");
     LocalDate d = freshPastDate();
-    asActor(sub, insertSql(), sub, d, 1, "x");
+    asActorOk(sub, insertSql(), sub, d, 1, "x");
     lockWeekOf(d);
     assertThatThrownBy(() -> asActor(sub, "UPDATE " + table("time_entry") + " SET hours = 5 WHERE owner = ?", sub))
         .hasMessageContaining("locked");
@@ -65,9 +65,9 @@ class TimeEntryDatabaseTest extends TimeEntryApiTestBase {
     LocalDate d = freshPastDate();
     lockWeekOf(d);
     assertThat(
-            jdbc.queryForObject(
-                "SELECT count(*) FROM " + table("audit_record") + " WHERE table_name = 'week_lock' AND actor = 'admin-test'",
-                Integer.class))
-        .isPositive();
+            query("SELECT count(*) AS n FROM " + table("audit_record") + " WHERE table_name = 'week_lock' AND actor = 'admin-test'")
+                .get(0)
+                .get("n"))
+        .isNotEqualTo(0);
   }
 }
