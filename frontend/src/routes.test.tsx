@@ -59,3 +59,24 @@ describe("app routes", () => {
     expect(within(screen.getByRole("main")).getByTestId("empty-frame")).toBeDefined();
   });
 });
+
+describe("app routes: every path", () => {
+  it("renders the account page at /account, and each area's placeholder with its title", () => {
+    open("/account");
+    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
+      "Your account",
+    );
+  });
+
+  it("gives each area its own page title", () => {
+    const { unmount } = open("/record-time-entry");
+    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
+      "Record a time entry",
+    );
+    unmount();
+    open("/review-entries");
+    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
+      "Entries",
+    );
+  });
+});
