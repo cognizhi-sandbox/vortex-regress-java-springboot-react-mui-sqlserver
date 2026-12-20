@@ -1,7 +1,10 @@
 ## Components
 
-- Backend: `EntryController` (list own / list all, Admin only via `@PreAuthorize("hasRole('Admin')")`), `DailyTotalsController` (reads the view), `WeekLockController` (Admin only), `HolidaysClient` (Spring `RestClient`, address from `VORTEX_INTERFACE_URL_HOLIDAYS_V3`, timeout, bounded retry, failure mapped to an empty list).
-- Frontend: a Review page behind `RequireSignIn` with an MUI X Data Grid (default sort date descending), an MUI X Chart of hours per day with holiday marks, the "Everyone's entries" switch (rendered only for Admin), and a lock-week action for Admin. Data goes through `apiFetch()` and TanStack Query, parsed with Zod.
+- Backend: `EntryController` (list own / list all, Admin only via `@PreAuthorize("hasRole('Admin')")`), `DailyTotalsController` (reads the view), `WeekLockController` (Admin only), `HolidaysClient` (Spring `RestClient`, address from `VORTEX_INTERFACE_URL_HOLIDAYS_V3`).
+  - `HolidaysClient` sets its timeout (connect and read, at most 10 s in total per attempt), its retry rule and its error mapping in one place, the client's own configuration, never at a call site.
+  - It retries only the idempotent `GET /api/v3/PublicHolidays/{year}/{countryCode}`, at most 3 attempts in all, waiting exponentially longer before each retry (for example 200 ms, then 400 ms) with a random jitter added to each wait.
+  - When the attempts are exhausted or the call fails, the client reports a distinct "unavailable" result, not an empty list. The failure is logged once, at the client, with the interface key `holidays.v3` and the request identifier (identifiers only, no personal data), and counted in a Micrometer counter tagged with the interface key. The endpoint that serves the chart then answers with the daily totals and a flag `holidaysAvailable: false`, so the failure is neither swallowed nor turned into an error for the whole page.
+- Frontend: a Review page behind `RequireSignIn` with an MUI X Data Grid (default sort date descending), an MUI X Chart of hours per day with holiday marks, the "Everyone's entries" switch (rendered only for Admin), and a lock-week action for Admin. When `holidaysAvailable` is false, the page still renders the grid and the chart and shows a short notice beside the chart that holiday marks are unavailable. Data goes through `apiFetch()` and TanStack Query, parsed with Zod.
 
 ## Data
 
