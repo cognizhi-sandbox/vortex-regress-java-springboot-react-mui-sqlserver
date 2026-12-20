@@ -70,7 +70,7 @@ class DailyTotalsApiTest extends TimeEntryApiBaseTest {
     holidaysOk(holiday);
     MvcTestResult r = totals(bearer(sub, "Reader"), "?scope=own&from=" + d.minusDays(3) + "&to=" + d.plusDays(3));
     assertThat(text(r)).contains("\"holidaysAvailable\":true").contains("\"holidays\":[{\"date\":\"" + holiday + "\"");
-    holidays.verify(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/" + holiday.getYear() + "/GB")));
+    assertThat(holidays.findAll(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/" + holiday.getYear() + "/GB")))).isNotEmpty();
   }
 
   @Test
@@ -81,7 +81,7 @@ class DailyTotalsApiTest extends TimeEntryApiBaseTest {
     holidaysOk(d);
     String token = "Bearer " + issuer.tokenWith(c -> c.subject(sub).claim("country", "de"), "Reader");
     totals(token, "?scope=own&from=" + d + "&to=" + d);
-    holidays.verify(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/DE")));
+    assertThat(holidays.findAll(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/DE")))).isNotEmpty();
     assertThat(holidays.findAll(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/GB")))).isEmpty();
   }
 
@@ -92,11 +92,11 @@ class DailyTotalsApiTest extends TimeEntryApiBaseTest {
     LocalDate d = freshPastDate();
     holidaysOk(d);
     totals(bearer(sub, "Reader"), "?scope=own&from=" + d + "&to=" + d);
-    holidays.verify(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/GB")));
+    assertThat(holidays.findAll(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/GB")))).isNotEmpty();
     String bad = "Bearer " + issuer.tokenWith(c -> c.subject(sub).claim("country", "../x"), "Reader");
     holidays.resetRequests();
     totals(bad, "?scope=own&from=" + d + "&to=" + d);
-    holidays.verify(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/GB")));
+    assertThat(holidays.findAll(getRequestedFor(urlPathMatching("/api/v3/PublicHolidays/\\d{4}/GB")))).isNotEmpty();
   }
 
   @Test

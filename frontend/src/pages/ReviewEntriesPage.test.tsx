@@ -185,7 +185,7 @@ describe("ReviewEntriesPage", () => {
     expect(screen.queryByRole("button", { name: /lock/i })).toBeNull();
   });
 
-  it("[CGNZ101-C-0006] a failed load shows the shared error frame, and Try again loads the page", async () => {
+  it("a failed load shows the shared error frame, and Try again loads the page", async () => {
     serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 1 });
     open();
     const frame = await screen.findByTestId("error-frame");

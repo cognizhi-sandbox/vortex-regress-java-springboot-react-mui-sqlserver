@@ -30,6 +30,7 @@ class WeekLockApiTest extends TimeEntryApiBaseTest {
     assertThat(lock(bearer(unique("adm"), "Admin"), wed).getResponse().getStatus()).isEqualTo(201);
     var rows = query("SELECT week_start FROM " + table("week_lock") + " WHERE week_start = ?", monday);
     assertThat(rows).hasSize(1);
+    assertThat(query("SELECT name FROM sys.procedures WHERE name = 'lock_week' AND schema_id = SCHEMA_ID(?)", schema.name())).hasSize(1);
     for (LocalDate d : new LocalDate[] {monday, wed, monday.plusDays(6)}) {
       assertThat(save(unique("u"), "Reader", body(d, "1", null)).getResponse().getStatus()).as(d.toString()).isEqualTo(422);
     }
@@ -94,7 +95,7 @@ class WeekLockApiTest extends TimeEntryApiBaseTest {
     LocalDate wed = wednesday();
     String sub = unique("u");
     long id = create(sub, wed.minusDays(2), 2, null);
-    assertThat(lock(bearer(unique("adm"), "Admin"), wed).getResponse().getStatus()).isEqualTo(201);
+    assertThat(lock(bearer(unique("adm"), "Admin"), wed).getResponse().getContentAsString()).contains("lockedAt");
     assertThat(save(sub, "Reader", body(wed, "3", null)).getResponse().getStatus()).isEqualTo(422);
     assertThat(change(sub, "Reader", id, body(wed.minusDays(2), "9", "changed")).getResponse().getStatus()).isEqualTo(422);
     var rows = entriesOf(sub);

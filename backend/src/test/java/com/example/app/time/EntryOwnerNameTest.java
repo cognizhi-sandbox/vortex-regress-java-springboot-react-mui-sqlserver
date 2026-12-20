@@ -56,6 +56,8 @@ class EntryOwnerNameTest extends TimeEntryApiBaseTest {
   @Test
   @DisplayName("[CGNZ101-C-0021] a Reader asking for everyone's entries gets 403")
   void readerRefused() {
-    assertThat(mvc.get().uri("/api/entries?scope=all").header("Authorization", bearer(unique("r"), "Reader"))).hasStatus(403);
+    String reader = bearer(unique("r"), "Reader");
+    assertThat(mvc.get().uri("/api/entries?scope=all").header("Authorization", reader)).hasStatus(403);
+    assertThat(mvc.get().uri("/api/daily-totals?scope=all").header("Authorization", reader)).hasStatus(403);
   }
 }
