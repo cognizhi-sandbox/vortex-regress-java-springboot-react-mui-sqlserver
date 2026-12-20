@@ -13,16 +13,37 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2, mb: 3, flexWrap: "wrap" }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        alignItems: "flex-start",
+        gap: { xs: 1.5, md: 2 },
+        mb: { xs: 2.5, md: 3 },
+      }}
+    >
       <Box sx={{ minWidth: 0 }}>
-        <Typography variant="h1" sx={{ fontSize: "1.5rem", lineHeight: 1.3 }}>
+        <Typography
+          variant="h1"
+          sx={{ fontSize: { xs: "1.375rem", md: "1.5rem" }, lineHeight: 1.3 }}
+        >
           {title}
         </Typography>
-        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-          {description}
-        </Typography>
+        <Typography sx={{ color: "text.secondary", mt: 0.5 }}>{description}</Typography>
       </Box>
-      {action && <Box sx={{ ml: "auto", display: "flex", gap: 1 }}>{action}</Box>}
+      {action && (
+        <Box
+          sx={{
+            ml: { md: "auto" },
+            width: { xs: "100%", md: "auto" },
+            display: "flex",
+            gap: 1,
+            "& .MuiButton-root": { flex: { xs: 1, md: "none" }, height: { xs: 48, md: 36 } },
+          }}
+        >
+          {action}
+        </Box>
+      )}
     </Box>
   );
 }

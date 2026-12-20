@@ -12,6 +12,8 @@ export interface Area {
   /** The heading of the area's page. */
   pageTitle: string;
   pageDescription: string;
+  /** The shared empty frame this area shows until its capability replaces the page. */
+  empty: { title: string; message: string; cta: string; to: string };
 }
 
 /** The primary areas. The landing page and the left rail both read this list: add an area here only. */
@@ -31,6 +33,13 @@ export const AREAS: Area[] = [
     cta: "Record entry",
     pageTitle: "Record a time entry",
     pageDescription: "Log the hours you worked on a date.",
+    empty: {
+      title: "Nothing here yet",
+      message:
+        "This part of the application is on its way. Head back to the landing page in the meantime.",
+      cta: "Back to the landing page",
+      to: "/",
+    },
   },
   {
     key: "review-entries",
@@ -47,5 +56,12 @@ export const AREAS: Area[] = [
     cta: "Open entries",
     pageTitle: "Entries",
     pageDescription: "Your time entries, newest first.",
+    empty: {
+      title: "No time entries yet",
+      message:
+        "When you record the hours you worked, they appear here with a chart of your daily totals.",
+      cta: "Record your first entry",
+      to: "/record-time-entry",
+    },
   },
 ];

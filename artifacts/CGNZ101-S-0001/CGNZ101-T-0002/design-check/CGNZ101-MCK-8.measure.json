@@ -1,0 +1,198 @@
+{
+  "key": "CGNZ101-MCK-8",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-error-state-mobile.html",
+  "url": "http://localhost:5181/tmp-error",
+  "width": 390,
+  "at": "2026-12-20T19:14:12.952Z",
+  "pixelDifference": 0.0883,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "22px"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "box",
+      "mockup": "87x28",
+      "built": "189x29"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "position",
+      "mockup": "56,14",
+      "built": "16,72"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-268,24",
+      "built": "64,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -276,109"
+    },
+    {
+      "kind": "missing",
+      "text": "Record entry",
+      "mockup": "a at -276,161"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,841"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,861"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -104,840"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "324x48",
+      "built": "111x37"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "33,391",
+      "built": "83,394"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "box",
+      "mockup": "324x48",
+      "built": "105x37"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "position",
+      "mockup": "33,447",
+      "built": "202,394"
+    },
+    {
+      "kind": "style",
+      "text": "If it keeps happening, give your Admin this reference: req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "prop": "box",
+      "mockup": "288x36",
+      "built": "308x36"
+    },
+    {
+      "kind": "style",
+      "text": "If it keeps happening, give your Admin this reference: req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "prop": "position",
+      "mockup": "51,515",
+      "built": "41,447"
+    },
+    {
+      "kind": "style",
+      "text": "req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "prop": "position",
+      "mockup": "51,534",
+      "built": "51,466"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,845"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign in",
+      "built": "button at 300,9"
+    },
+    {
+      "kind": "extra",
+      "text": "·",
+      "built": "span at 85,840"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in with Microsoft Entra ID",
+      "built": "span at 92,840"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ describe("ErrorState", () => {
     );
     const frame = await screen.findByTestId("error-frame");
     expect(frame.textContent).toContain("Could not load.");
-    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("Page content")).toBeDefined();
     expect(load).toHaveBeenCalledTimes(2);
     expect(screen.queryByTestId("error-frame")).toBeNull();

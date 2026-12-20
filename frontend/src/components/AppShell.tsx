@@ -26,7 +26,7 @@ const NAV = [
   ...AREAS.map((a) => ({ to: a.path, label: a.navLabel, icon: a.key, end: false })),
 ];
 
-function Rail({ onNavigate }: { onNavigate?: () => void }) {
+function Rail({ onNavigate, onClose }: { onNavigate?: () => void; onClose?: () => void }) {
   const item = (to: string, label: string, icon: string, end: boolean) => (
     <ListItemButton
       key={to}
@@ -35,8 +35,12 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
       end={end}
       onClick={onNavigate}
       sx={{
-        height: 40,
+        height: { xs: 48, md: 40 },
+        fontSize: { xs: 15, md: 14 },
         borderRadius: 1,
+        color: "text.primary",
+        fontWeight: 500,
+        "& .MuiListItemText-primary": { fontWeight: 500 },
         "&.active": {
           bgcolor: "primary.main",
           color: "primary.contrastText",
@@ -47,7 +51,7 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
       <ListItemIcon sx={{ minWidth: 32, color: "inherit" }}>
         <AreaIcon name={icon} />
       </ListItemIcon>
-      <ListItemText primary={label} slotProps={{ primary: { sx: { fontWeight: 500 } } }} />
+      <ListItemText primary={label} />
     </ListItemButton>
   );
   return (
@@ -60,23 +64,61 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
         p: "16px 12px",
       }}
     >
+      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <Box
+          component={Link}
+          to="/"
+          onClick={onNavigate}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.5,
+            px: 1,
+            pt: 0.5,
+            pb: 2.5,
+            fontWeight: 600,
+            fontSize: "1rem",
+            color: "text.primary",
+            textDecoration: "none",
+          }}
+        >
+          <Box
+            sx={{
+              width: 32,
+              height: 32,
+              borderRadius: 1,
+              bgcolor: "primary.main",
+              color: "primary.contrastText",
+              display: "grid",
+              placeItems: "center",
+            }}
+          >
+            <AreaIcon name="brand" />
+          </Box>
+          Time entries
+        </Box>
+        {onClose && (
+          <IconButton
+            aria-label="Close navigation"
+            onClick={onClose}
+            sx={{ borderRadius: 1, width: 48, height: 48 }}
+          >
+            <AreaIcon name="close" />
+          </IconButton>
+        )}
+      </Box>
       <Typography
-        component={Link}
-        to="/"
-        onClick={onNavigate}
         sx={{
+          color: "text.secondary",
+          px: 1.5,
+          pt: 1.5,
+          pb: 1,
+          fontSize: 12,
           fontWeight: 600,
-          fontSize: "1rem",
-          px: 1,
-          pt: 0.5,
-          pb: 2.5,
-          color: "text.primary",
-          textDecoration: "none",
+          textTransform: "uppercase",
+          letterSpacing: "0.06em",
         }}
       >
-        Time entries
-      </Typography>
-      <Typography variant="overline" color="text.secondary" sx={{ px: 1.5, pb: 1 }}>
         Workspace
       </Typography>
       <List
@@ -117,7 +159,7 @@ export function AppShell() {
         </Drawer>
       ) : (
         <Drawer open={open} onClose={() => setOpen(false)}>
-          <Rail onNavigate={() => setOpen(false)} />
+          <Rail onNavigate={() => setOpen(false)} onClose={() => setOpen(false)} />
         </Drawer>
       )}
       <Box sx={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
@@ -127,11 +169,46 @@ export function AppShell() {
           elevation={0}
           sx={{ bgcolor: "background.paper", borderBottom: 1, borderColor: "divider" }}
         >
-          <Toolbar sx={{ gap: 1.5, minHeight: 56 }}>
+          <Toolbar sx={{ gap: 1.5, minHeight: { xs: 55, sm: 55 } }}>
             {!wide && (
-              <IconButton edge="start" aria-label="Open navigation" onClick={() => setOpen(true)}>
-                <AreaIcon name="menu" />
-              </IconButton>
+              <>
+                <IconButton
+                  edge="start"
+                  aria-label="Open navigation"
+                  onClick={() => setOpen(true)}
+                  sx={{ borderRadius: 1, width: 48, height: 48, color: "text.primary" }}
+                >
+                  <AreaIcon name="menu" />
+                </IconButton>
+                <Box
+                  component={Link}
+                  to="/"
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.25,
+                    fontWeight: 600,
+                    fontSize: "1rem",
+                    color: "text.primary",
+                    textDecoration: "none",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 1,
+                      bgcolor: "primary.main",
+                      color: "primary.contrastText",
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    <AreaIcon name="brand" />
+                  </Box>
+                  Time entries
+                </Box>
+              </>
             )}
             <Box sx={{ ml: "auto", display: "flex", alignItems: "center", gap: 1.5 }}>
               {signIn.enabled && signIn.isSignedIn && (
@@ -145,7 +222,7 @@ export function AppShell() {
             </Box>
           </Toolbar>
         </AppBar>
-        <Box component="main" sx={{ flex: 1, p: { xs: 2, md: 3 }, width: "100%", maxWidth: 1200 }}>
+        <Box component="main" sx={{ flex: 1, p: { xs: 2, md: 3 }, width: "100%", maxWidth: 1152 }}>
           <Outlet />
         </Box>
         <Footer />

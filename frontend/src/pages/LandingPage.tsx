@@ -21,7 +21,12 @@ export function LandingPage() {
         description="Record the hours you work and look back over them, all in one place."
         action={
           FIRST && (
-            <Button component={Link} to={FIRST.path} variant="contained">
+            <Button
+              component={Link}
+              to={FIRST.path}
+              variant="contained"
+              startIcon={<AreaIcon name="plus" />}
+            >
               {FIRST.cta}
             </Button>
           )
@@ -50,7 +55,7 @@ export function LandingPage() {
                     {area.label}
                   </Typography>
                 </Box>
-                <Typography color="text.secondary" sx={{ mb: 1.5 }}>
+                <Typography sx={{ color: "text.secondary", mb: 1.5 }}>
                   {area.description}
                 </Typography>
                 <Box
@@ -70,16 +75,30 @@ export function LandingPage() {
                       component="li"
                       key={h}
                       variant="body2"
-                      color="text.secondary"
-                      sx={{ fontSize: 13 }}
+                      sx={{ color: "text.secondary", fontSize: 13 }}
                     >
                       · {h}
                     </Typography>
                   ))}
                 </Box>
-                <Typography component="span" color="primary" sx={{ fontWeight: 600 }}>
-                  {area.cta} →
-                </Typography>
+                <Box
+                  component="span"
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 1,
+                    height: { xs: 48, md: 36 },
+                    px: 2,
+                    border: 1,
+                    borderColor: "divider",
+                    borderRadius: 1,
+                    color: "primary.main",
+                    fontWeight: 600,
+                  }}
+                >
+                  {area.cta}
+                  <AreaIcon name="arrow" />
+                </Box>
               </CardContent>
             </CardActionArea>
           </Card>

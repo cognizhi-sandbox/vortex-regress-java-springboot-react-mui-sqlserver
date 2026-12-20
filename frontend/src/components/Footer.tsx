@@ -13,23 +13,33 @@ export function Footer() {
         borderTop: 1,
         borderColor: "divider",
         bgcolor: "background.paper",
-        px: 3,
+        px: { xs: 2, md: 3 },
         py: 2,
         display: "flex",
-        flexWrap: "wrap",
-        gap: 2,
-        alignItems: "center",
+        flexDirection: { xs: "column", md: "row" },
+        gap: { xs: 0.5, md: 2 },
+        alignItems: { xs: "flex-start", md: "center" },
       }}
     >
-      <Typography variant="caption" color="text.secondary">
-        Time entries
-      </Typography>
-      {signIn.enabled && (
-        <Typography variant="caption" color="text.secondary">
-          Signed in with Microsoft Entra ID
+      <Box sx={{ display: "flex", gap: { md: 2 } }}>
+        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+          Time entries
         </Typography>
-      )}
-      <Typography variant="caption" color="text.secondary" sx={{ ml: "auto" }}>
+        {signIn.enabled && (
+          <>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.secondary", display: { md: "none" }, mx: 0.5 }}
+            >
+              ·
+            </Typography>
+            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+              Signed in with Microsoft Entra ID
+            </Typography>
+          </>
+        )}
+      </Box>
+      <Typography variant="caption" sx={{ color: "text.secondary", ml: { md: "auto" } }}>
         Need help? Ask your Time entries Admin.
       </Typography>
     </Box>
