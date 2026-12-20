@@ -56,6 +56,12 @@ public class SecurityConfig {
                     // The sample's user read is public: protect it before it serves real data.
                     .requestMatchers(HttpMethod.GET, "/api/users/*")
                     .permitAll()
+                    // Recording and changing entries: a signed-in Reader or Admin (the methods
+                    // check it again with @PreAuthorize).
+                    .requestMatchers(HttpMethod.POST, "/api/time-entries")
+                    .hasAnyRole("Reader", "Admin")
+                    .requestMatchers(HttpMethod.PUT, "/api/time-entries/*")
+                    .hasAnyRole("Reader", "Admin")
                     .requestMatchers("/api/**", "/actuator/**", "/v3/**")
                     .authenticated()
                     .anyRequest()

@@ -42,6 +42,9 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    /** The problem details' title and the request id, when the backend sent them. */
+    readonly title?: string,
+    readonly requestId?: string,
   ) {
     super(message);
     this.name = "ApiError";

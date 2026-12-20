@@ -166,6 +166,11 @@ class TimeEntryApiBaseTest {
               try (var st = con.prepareStatement(sql)) {
                 for (int i = 0; i < args.length; i++) st.setObject(i + 1, args[i]);
                 st.execute();
+              } finally {
+                // the pool hands this connection to the next caller: leave no actor on it
+                try (var clear = con.prepareStatement("EXEC sp_set_session_context @key = N'actor', @value = NULL")) {
+                  clear.execute();
+                }
               }
               return null;
             });
