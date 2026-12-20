@@ -24,7 +24,18 @@ New code on the Spring Boot backend (`backend/`) and React/MUI frontend (`fronte
 
 ## Security
 
+Guideline version: v1.0.0.
+
 - Resource server with JWT; the owner is taken from the token, never the request. Only the owner may change an entry; the server enforces it.
+- Every endpoint that reads or changes data requires a signed-in user. The permission check is one shared, deny-by-default rule in the Spring Security configuration, not written in each handler. An endpoint is public only when it is on the named public list.
+- Every change to an entry writes an audit record of who (the token subject), what and when. The record is inserted into an append-only audit table in the same database transaction as the change, so the change and its record succeed or fail together and no code path can skip it. The application's database account has insert and select rights on that table and no update or delete right. The same record is also written as a structured line to the platform log stream.
+
+Rules this capability touches (section: Security):
+- ACC-001, SEC-102: sign-in is required on every data entry point, through one shared deny-by-default check; only the named public list is exempt.
+- ACC-002: permission is checked on the server, and the request is refused unless granted. The owner comes from the token.
+- ACC-003, SEC-112: each change writes an audit record of who, what and when, in one transaction with the change, into a table the application account may only insert into, and to the platform log stream.
+- SEC-117: the application reaches the database with an account that is not an administrator and does not own the schema.
+- GOV-102: this section names guideline version v1.0.0 and lists the keys it answers.
 
 ## Observability
 
