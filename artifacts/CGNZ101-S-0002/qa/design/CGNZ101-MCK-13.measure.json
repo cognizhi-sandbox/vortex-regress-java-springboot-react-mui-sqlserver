@@ -1,0 +1,201 @@
+{
+  "key": "CGNZ101-MCK-13",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-week-locked.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T20:35:32.380Z",
+  "pixelDifference": 0.0343,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1332,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "missing",
+      "text": "Reference: req-5c1e9a27-84d3-4b0f-a6e2-19f07d3b8c41",
+      "mockup": "div at 338,266"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "289,317",
+      "built": "289,298"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-11",
+      "mockup": "input at 302,349"
+    },
+    {
+      "kind": "missing",
+      "text": "This date is in a locked week (Mon 7 Dec – Sun 13 Dec 2026). Pick a date in an open week.",
+      "mockup": "span at 309,386"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "666,317",
+      "built": "666,298"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "input at 679,350"
+    },
+    {
+      "kind": "style",
+      "text": "h",
+      "prop": "position",
+      "mockup": "999,351",
+      "built": "997,331"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24 — two decimals at most, e.g. 7.25",
+      "prop": "position",
+      "mockup": "666,386",
+      "built": "666,368"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "289,437",
+      "built": "289,418"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "317,437",
+      "built": "317,418"
+    },
+    {
+      "kind": "missing",
+      "text": "Quarter-end close: reconciled supplier invoices",
+      "mockup": "textarea at 302,471"
+    },
+    {
+      "kind": "style",
+      "text": "Extra spaces are tidied when it's saved",
+      "prop": "position",
+      "mockup": "289,584",
+      "built": "289,564"
+    },
+    {
+      "kind": "missing",
+      "text": "47 / 500",
+      "mockup": "span at 961,584"
+    },
+    {
+      "kind": "missing",
+      "text": "Saved as Priya Shah",
+      "mockup": "span at 289,652"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "872,643",
+      "built": "874,622"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "955,643",
+      "built": "955,622"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 648,856"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 734,850"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-20",
+      "built": "input at 289,331"
+    },
+    {
+      "kind": "extra",
+      "text": "This date is in a locked week (Mon 14 Dec – Sun 20 Dec 2026). Pick a date in an open week.",
+      "built": "span at 309,368"
+    },
+    {
+      "kind": "extra",
+      "text": "7.5",
+      "built": "input at 666,331"
+    },
+    {
+      "kind": "extra",
+      "text": "0 / 500",
+      "built": "span at 977,564"
+    },
+    {
+      "kind": "extra",
+      "text": "Saved under your sign-in",
+      "built": "p at 289,631"
+    }
+  ]
+}
