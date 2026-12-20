@@ -1,0 +1,103 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/f03cc8fc
+capabilities:
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date, with a short note, so that time is captured in one place. A Reader works with their own entries only; an Admin also reviews everyone's entries and locks weeks. Saving must be fast (within one second), the database must keep the note tidy and refuse entries in locked weeks, and the Notification service must be told on each save without ever blocking it."
+      solution: "A form with Date, Hours and Note fields and a Save button, checked in the browser and on the server. A time entry is stored with owner, date, hours and note; only its owner may change it, and only while its week is unlocked. The database trims the note and collapses runs of spaces, and refuses saves in a locked week. The Notification service is told on each save (POST /v1/notifications) and its failure is logged without stopping the save. Sign-in uses Microsoft Entra ID with roles Admin and Reader; the application reports health, counts saved entries for Prometheus and logs each save."
+      userStories:
+        - "As a signed-in user, I want to record the hours I worked on a date with a short note, so that my time is captured in one place."
+        - "As a Reader, I want to work with my own entries only, so that other people's entries are not exposed to me."
+        - "As an Admin, I want everything a Reader can do, so that I can also review and lock weeks."
+        - "As an operator, I want health, a saved-entries metric and a log line per save, so that I can watch the application."
+      acceptanceCriteria:
+        - "Entry value rules — Valid entry: the entry with 7.5 hours dated today is stored"
+        - "Entry value rules — Hours too high: the entry with 24.5 hours is refused by the browser and, if sent, by the server"
+        - "Entry value rules — Future date: the entry dated tomorrow is refused"
+        - "Entries checked individually — Several entries in a day: another 8 hours on a date with 20 hours already saved is saved"
+        - "Record form — Form shown: fields labelled Date, Hours and Note and a Save button are shown"
+        - "Record form — Entry saved: the entry is stored with the user as owner"
+        - "Optional note length — No note: the entry is saved"
+        - "Optional note length — Note too long: a note of 501 characters after tidying is refused"
+        - "Notify on save — Notification sent: POST /v1/notifications is called once"
+        - "Notification failure tolerated — Notification down: the entry is stored and the failure is logged"
+        - "Note tidied by the database — Spaces tidied: the stored note is 'worked on x' for any route of saving"
+        - "Locked week refused — Save into locked week: the save is refused with a message that the week is locked"
+        - "Locked week refused — Change in locked week: the change is refused with a clear message"
+        - "Save latency — Normal save: the answer arrives within one second"
+        - "Health endpoint — Health asked: it reports its status"
+        - "Saved-entry metric — Counter rises: the Prometheus endpoint shows N+1"
+        - "Log line per save — Save logged: exactly one log line records it"
+        - "Sign-in and roles — Role read: a token whose roles claim holds Admin is treated as an Admin"
+        - "Sign-in and roles — No token: a request without a token to a protected endpoint is answered 401"
+        - "Entry ownership — Owner changes: the change is stored"
+        - "Entry ownership — Other user changes: the change is refused"
+        - "Role scope — Reader scope: only the Reader's own entries are available to them"
+        - "Role scope — Admin scope: everyone's entries are available and the lock is accepted"
+      outOfScope:
+        - "Reviewing entries in a table or chart, and locking weeks (Review entries)."
+        - "A limit on total hours per day across several entries."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-2d38dc15-5486d91f-001, IV-2d38dc15-5486d91f-002, IV-2d38dc15-89610683-001, IV-2d38dc15-89610683-002, IV-2d38dc15-89610683-003, IV-2d38dc15-89610683-004, IV-2d38dc15-96854d07-001, IV-2d38dc15-96854d07-002, IV-2d38dc15-ac017f38-001, IV-2d38dc15-ac017f38-002, IV-2d38dc15-ac017f38-003, IV-2d38dc15-ac017f38-004, IV-2d38dc15-b5a7fdd4-001, IV-2d38dc15-e1f40753-001, IV-2d38dc15-e1f40753-002]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 2
+    dependsOn: [record-time-entry]
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "People who record time entries need to look back at them. A user must see their own entries, and an Admin must be able to review everyone's entries and lock a week so that it becomes final."
+      solution: "A table of the user's own entries, newest first and sortable, and a chart of total hours per day read from a database view, marking the public holidays of the user's country from the Holidays service (the chart still shows if the service is unavailable). An Admin-only control labelled Everyone's entries shows all users' entries with an owner-name column and sums the chart across users. An Admin-only week lock (Monday to Sunday) is done by a stored procedure the application calls; a lock is final and there is no unlock."
+      userStories:
+        - "As a user, I want to see my own entries newest first in a sortable table, so that I can look back at my time."
+        - "As a user, I want a chart of total hours per day with public holidays marked, so that I can see my time against the calendar."
+        - "As an Admin, I want to switch the table to everyone's entries, so that I can review all time recorded."
+        - "As an Admin, I want to lock a week, so that no entry in it can be added or changed."
+        - "As a Reader, I want not to be offered other users' entries, so that I work with my own only."
+      acceptanceCriteria:
+        - "Own entries table — Default order: only the user's entries are listed, newest date first"
+        - "Own entries table — User sorts: the rows are reordered by hours"
+        - "Everyone's entries for an Admin — Admin switches: the table lists all users' entries with an owner name column and the chart sums hours across users"
+        - "Holiday marks on the chart — Holiday in range: that date is marked as a public holiday"
+        - "User's country — Claim present: the claim's country code is used"
+        - "User's country — Claim missing: the configured default country code is used"
+        - "Chart without the Holidays service — Service down: the daily totals are drawn with no holiday marks and no error page"
+        - "Admin locks a week — Admin locks: the stored procedure locks the week from its Monday to its Sunday"
+        - "Admin locks a week — Reader refused: the server refuses the request"
+        - "A lock is final — No unlock: no endpoint, procedure or control exists to unlock a week"
+        - "Daily totals from a database view — Chart totals: that day shows 7 hours, read from the view"
+        - "Week lock record — Lock recorded: a row holds the week's Monday, the Admin and the time"
+        - "Week lock record — Save into a locked week: the save is refused"
+        - "Reader sees only own entries — Control hidden: no Everyone's entries control appears"
+        - "Reader sees only own entries — Server refuses: the server answers 403"
+      outOfScope:
+        - "Recording or changing entries (Record a time entry)."
+        - "Unlocking a week."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-2d38dc15-66a19a3e-001, IV-2d38dc15-66a19a3e-002, IV-2d38dc15-66a19a3e-003, IV-2d38dc15-66a19a3e-004, IV-2d38dc15-66a19a3e-005, IV-2d38dc15-66a19a3e-006, IV-2d38dc15-66a19a3e-007, IV-2d38dc15-96854d07-003, IV-2d38dc15-96854d07-004, IV-2d38dc15-e1f40753-003]
+      reviewedBy: null
+      reviewedAt: null

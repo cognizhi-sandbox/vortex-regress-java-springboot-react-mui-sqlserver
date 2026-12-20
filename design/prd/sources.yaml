@@ -1,0 +1,34 @@
+sections:
+  - section: Summary
+    from: &all
+      - openspec/changes/cgnz101-i-0001-bootstrap-landing-page-an/specs/site-shell/spec.md
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+      - openspec/changes/cgnz101-i-0003-review-entries/specs/review-entries/spec.md
+  - section: Context
+    from:
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+      - openspec/changes/cgnz101-i-0003-review-entries/specs/review-entries/spec.md
+  - section: Goals
+    from:
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+      - openspec/changes/cgnz101-i-0003-review-entries/specs/review-entries/spec.md
+  - section: Non-goals
+    from:
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+      - openspec/changes/cgnz101-i-0003-review-entries/specs/review-entries/spec.md
+  - section: Users
+    from:
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+  - section: User journeys
+    from: *all
+  - section: Capability map
+    from: *all
+  - section: Screens
+    from: *all
+  - section: Constraints and assumptions
+    from:
+      - openspec/changes/cgnz101-i-0002-record-a-time-entry/specs/record-time-entry/spec.md
+      - openspec/changes/cgnz101-i-0003-review-entries/specs/review-entries/spec.md
+  - section: Open questions
+    from:
+      - openspec/changes/cgnz101-i-0001-bootstrap-landing-page-an/specs/site-shell/spec.md
