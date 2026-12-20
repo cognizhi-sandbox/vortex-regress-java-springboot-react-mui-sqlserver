@@ -38,7 +38,7 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 @ActiveProfiles("throwaway")
 @Import(TestDatabase.class)
 @ExtendWith(OutputCaptureExtension.class)
-abstract class TimeEntryApiBaseTest {
+class TimeEntryApiBaseTest {
 
   static final TestIssuer issuer = new TestIssuer();
   static final WireMockServer notification = new WireMockServer(options().dynamicPort());
@@ -74,6 +74,11 @@ abstract class TimeEntryApiBaseTest {
                     .withStatus(202)
                     .withHeader("Content-Type", "application/json")
                     .withBody("{\"id\":\"n-1\"}")));
+  }
+
+  @org.junit.jupiter.api.Test
+  void theApplicationStartsWithTheStandIns() {
+    org.assertj.core.api.Assertions.assertThat(schema.name()).isNotBlank();
   }
 
   protected static String unique(String prefix) {
