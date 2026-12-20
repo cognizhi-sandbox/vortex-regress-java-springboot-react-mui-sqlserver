@@ -7,7 +7,9 @@ import FormLabel from "@mui/material/FormLabel";
 import InputAdornment from "@mui/material/InputAdornment";
 import Link from "@mui/material/Link";
 import OutlinedInput from "@mui/material/OutlinedInput";
+import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm, useWatch, type Resolver } from "react-hook-form";
@@ -68,7 +70,11 @@ const SUMMARY: Record<Field, { label: string; id: string }> = {
   note: { label: "Note", id: "f-note" },
 };
 
-function shortOf(message: string, field: Field): string {
+function shortOf(message: string, field: Field, noteLength: number): string {
+  if (field === "note" && noteLength > NOTE_MAX) {
+    const over = noteLength - NOTE_MAX;
+    return ` is ${String(over)} ${over === 1 ? "character" : "characters"} over the limit`;
+  }
   const label = SUMMARY[field].label;
   const rest = message.split(". ")[0]?.replace(/\.$/, "") ?? message;
   if (rest.startsWith(label)) return rest.slice(label.length);
@@ -94,26 +100,61 @@ function weekOf(date: string): string {
   return `${day(monday)} to ${day(sunday)} ${String(sunday.getFullYear())}`;
 }
 
-const labelSx = { fontSize: "0.75rem", fontWeight: 600, color: "text.primary" } as const;
+const labelSx = {
+  fontSize: "0.75rem",
+  fontWeight: 600,
+  color: "text.primary",
+  "&.Mui-error": { color: "error.dark" },
+} as const;
 
 const visuallyHidden = {
   position: "absolute",
-  width: 1,
-  height: 1,
+  width: "1px",
+  height: "1px",
   overflow: "hidden",
   clip: "rect(0 0 0 0)",
 } as const;
 
+const alertSx = {
+  mb: 2.5,
+  color: "error.dark",
+  bgcolor: "error.light",
+  border: 1,
+  borderColor: "#F3C7C3",
+  "& .MuiAlert-icon": { color: "error.dark", mr: 1.5 },
+  "& .MuiAlertTitle-root": { fontWeight: 600 },
+} as const;
+
+/** Mon 7 Dec – Sun 13 Dec 2026: the same week, short. */
+function weekShort(date: string): string {
+  const d = new Date(`${date}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return "that week";
+  const monday = new Date(d);
+  monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  const day = (x: Date) =>
+    x.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  return `${day(monday)} – ${day(sunday)} ${String(sunday.getFullYear())}`;
+}
+
 const inputSx = {
-  height: 40,
+  height: { xs: 48, md: 40 },
   bgcolor: "background.paper",
-  fontSize: "0.875rem",
+  fontSize: { xs: "1rem", md: "0.875rem" },
   "& .MuiOutlinedInput-notchedOutline": { borderColor: "#C3CAD4" },
   "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "text.secondary" },
   "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "primary.main" },
   "&.Mui-error .MuiOutlinedInput-notchedOutline": { borderColor: "error.main" },
   "&.MuiInputBase-multiline": { height: "auto", py: 1.25, px: 1.5 },
-  "& .MuiOutlinedInput-input": { px: 1.5 },
+  "& textarea": {
+    height: { xs: "122px !important", md: "96px !important" },
+    lineHeight: 1.5,
+    resize: "vertical",
+    overflow: "auto !important",
+  },
+  "& .MuiOutlinedInput-input": { px: 1.5, py: 0 },
+  "&.MuiInputBase-multiline .MuiOutlinedInput-input": { p: 0 },
 } as const;
 
 function Help({
@@ -148,7 +189,10 @@ function Help({
       {extra !== undefined && (
         <Box
           component="span"
-          sx={{ ml: "auto", fontFamily: "ui-monospace, Menlo, Consolas, monospace" }}
+          sx={{
+            ml: "auto",
+            fontFamily: "monospace",
+          }}
         >
           {extra}
         </Box>
@@ -186,7 +230,7 @@ function Form() {
   const message = (f: Field): string | undefined =>
     errors[f]?.message ??
     (f === "date" && locked
-      ? `This date is in a locked week (${weekOf(getValues("date"))}). Pick a date in an open week.`
+      ? `This date is in a locked week (${weekShort(getValues("date"))}). Pick a date in an open week.`
       : undefined);
   const dateText = message("date");
 
@@ -209,17 +253,17 @@ function Form() {
           save.reset();
           void handleSubmit((values) => save.mutate(values))(e);
         }}
-        sx={{ p: 3, borderColor: "divider" }}
+        sx={{ p: { xs: 2, md: 3 }, borderColor: "divider", overflow: "visible" }}
       >
-        <Typography id="entry-form-title" component="h2" sx={visuallyHidden}>
+        <Typography
+          id="entry-form-title"
+          component="h2"
+          sx={{ ...visuallyHidden, fontSize: "1.3125rem", fontWeight: 700 }}
+        >
           New entry
         </Typography>
         {showSummary && (
-          <Alert
-            severity="error"
-            icon={<AreaIcon name="alert" />}
-            sx={{ mb: 2.5, color: "error.dark", border: 1, borderColor: "#F3C7C3" }}
-          >
+          <Alert severity="error" icon={<AreaIcon name="alert" />} sx={alertSx}>
             <AlertTitle>
               {`Fix ${String(invalid.length)} ${invalid.length === 1 ? "field" : "fields"} to save this entry`}
             </AlertTitle>
@@ -234,25 +278,21 @@ function Form() {
                   >
                     {SUMMARY[f].label}
                   </Link>
-                  {shortOf(errors[f]?.message ?? "", f)}
+                  {shortOf(errors[f]?.message ?? "", f, noteLength)}
                 </li>
               ))}
             </Box>
           </Alert>
         )}
         {locked && (
-          <Alert
-            severity="error"
-            icon={<AreaIcon name="lock" />}
-            sx={{ mb: 2.5, color: "error.dark", border: 1, borderColor: "#F3C7C3" }}
-          >
+          <Alert severity="error" icon={<AreaIcon name="lock" />} sx={alertSx}>
             <AlertTitle>This week is locked</AlertTitle>
             {`Entries dated ${weekOf(getValues("date"))} can't be added or changed. Your entry wasn't saved — change the date to an open week, or ask your Time entries Admin.`}
             {refused.requestId !== undefined && (
               <Box
                 sx={{
                   mt: 0.75,
-                  fontFamily: "ui-monospace, Menlo, Consolas, monospace",
+                  fontFamily: "monospace",
                   fontSize: "0.75rem",
                   opacity: 0.85,
                 }}
@@ -270,7 +310,7 @@ function Form() {
               <Box
                 sx={{
                   mt: 0.75,
-                  fontFamily: "ui-monospace, Menlo, Consolas, monospace",
+                  fontFamily: "monospace",
                   fontSize: "0.75rem",
                 }}
               >
@@ -288,7 +328,7 @@ function Form() {
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "1fr 1fr" },
-            gap: "16px 24px",
+            gap: { xs: "20px 24px", md: "16px 24px" },
           }}
         >
           <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75, minWidth: 0 }}>
@@ -318,7 +358,9 @@ function Form() {
               error={Boolean(errors.hours)}
               sx={{
                 ...inputSx,
-                "& input": { fontFamily: "ui-monospace, Menlo, Consolas, monospace" },
+                "& input": {
+                  fontFamily: "monospace",
+                },
               }}
               endAdornment={
                 <InputAdornment position="end" sx={{ color: "text.secondary" }}>
@@ -356,7 +398,7 @@ function Form() {
             <OutlinedInput
               id="f-note"
               multiline
-              minRows={4}
+              rows={4}
               error={Boolean(errors.note)}
               sx={inputSx}
               inputProps={{
@@ -379,24 +421,48 @@ function Form() {
             gap: 1,
             alignItems: "center",
             mt: 3,
-            pt: 2,
+            pt: { xs: 1.5, md: 2 },
+            pb: { xs: 1.5, md: 0 },
+            px: { xs: 2, md: 0 },
+            mx: { xs: "-33px", md: 0 },
+            mb: { xs: "-17px", md: 0 },
             borderTop: 1,
             borderColor: "divider",
-            flexWrap: "wrap",
+            // On a phone the actions stay at the foot of the screen, full width.
+            position: { xs: "sticky", md: "static" },
+            bottom: 0,
+            bgcolor: "background.paper",
+            "& .MuiButton-root": { height: { xs: 48, md: 36 } },
           }}
         >
-          <Typography sx={{ mr: "auto", fontSize: "0.75rem", color: "text.secondary" }}>
+          <Typography
+            sx={{
+              mr: "auto",
+              fontSize: "0.75rem",
+              color: "text.secondary",
+              display: { xs: "none", md: "block" },
+            }}
+          >
             Saved under your sign-in
           </Typography>
-          <Button component={RouterLink} to="/" sx={{ color: "text.secondary" }}>
+          <Button component={RouterLink} to="/" sx={{ color: "text.secondary", px: 2 }}>
             Cancel
           </Button>
-          <Button type="submit" variant="contained" loading={save.isPending}>
+          <Button
+            type="submit"
+            variant="contained"
+            loading={save.isPending}
+            sx={{ flex: { xs: 1, md: "none" } }}
+          >
             Save
           </Button>
         </Box>
       </Card>
-      <Card variant="outlined" component="aside" sx={{ p: 2, borderColor: "divider" }}>
+      <Card
+        variant="outlined"
+        component="aside"
+        sx={{ p: 2, borderColor: "divider", display: { xs: "none", md: "block" } }}
+      >
         <Typography
           component="h3"
           sx={{
@@ -444,20 +510,38 @@ function Form() {
 
 /** Record a time entry: the form behind sign-in, inside the shell. */
 export function TimeEntryForm() {
+  const theme = useTheme();
+  const wide = useMediaQuery(theme.breakpoints.up("md"), { defaultMatches: true });
   return (
     <>
+      <Button
+        component={RouterLink}
+        to="/"
+        startIcon={<AreaIcon name="chevron-left" size={18} />}
+        sx={{
+          display: { xs: "inline-flex", md: "none" },
+          mb: 1.5,
+          ml: -1,
+          color: "text.primary",
+          fontWeight: 500,
+        }}
+      >
+        Home
+      </Button>
       <PageHeader
         title="Record a time entry"
         description="Log the hours you worked on a date, with a short note."
         action={
-          <Button
-            component={RouterLink}
-            to="/review-entries"
-            variant="outlined"
-            endIcon={<AreaIcon name="arrow" />}
-          >
-            View my entries
-          </Button>
+          wide && (
+            <Button
+              component={RouterLink}
+              to="/review-entries"
+              variant="outlined"
+              endIcon={<AreaIcon name="arrow" />}
+            >
+              View my entries
+            </Button>
+          )
         }
       />
       <RequireSignIn>

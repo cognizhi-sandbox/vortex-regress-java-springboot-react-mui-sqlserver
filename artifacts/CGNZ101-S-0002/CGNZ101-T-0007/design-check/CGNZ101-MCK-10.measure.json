@@ -1,0 +1,280 @@
+{
+  "key": "CGNZ101-MCK-10",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-form-mobile.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T20:27:02.635Z",
+  "pixelDifference": 0.157,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "box",
+      "mockup": "264x48",
+      "built": "76x37"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "-276,109",
+      "built": "8,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Record entry",
+      "mockup": "a at -276,161"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries",
+      "mockup": "a at -276,213"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,785"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,805"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x44",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "-104,784",
+      "built": "308,9"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "358x29",
+      "built": "335x29"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "16,112",
+      "built": "16,121"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "358x20",
+      "built": "335x20"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "33,198",
+      "built": "33,210"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-18",
+      "mockup": "input at 46,234"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "33,277",
+      "built": "33,288"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "33,314",
+      "built": "33,325"
+    },
+    {
+      "kind": "missing",
+      "text": "7.5",
+      "mockup": "input at 46,351"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24 — two decimals at most, e.g. 7.25",
+      "prop": "position",
+      "mockup": "33,393",
+      "built": "33,402"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "33,430",
+      "built": "33,440"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "64,430",
+      "built": "61,440"
+    },
+    {
+      "kind": "missing",
+      "text": "Sprint review prep and backlog grooming for the Q1 roadmap",
+      "mockup": "textarea at 46,466"
+    },
+    {
+      "kind": "missing",
+      "text": "58 / 500",
+      "mockup": "span at 299,603"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "16,712",
+      "built": "16,665"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "102,712",
+      "built": "97,665"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,789"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 62,732"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 270,722"
+    },
+    {
+      "kind": "extra",
+      "text": "New entry",
+      "built": "h2 at 33,210"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-20",
+      "built": "input at 33,246"
+    },
+    {
+      "kind": "extra",
+      "text": "0 / 500",
+      "built": "span at 315,611"
+    },
+    {
+      "kind": "extra",
+      "text": "·",
+      "built": "span at 85,784"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in with Microsoft Entra ID",
+      "built": "span at 92,784"
+    }
+  ]
+}
