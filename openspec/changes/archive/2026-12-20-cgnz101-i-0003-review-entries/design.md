@@ -33,3 +33,26 @@ Rules this section touches: GOV-101 (limiting decision recorded in Key Decisions
 - API-103: problem details errors.
 - DATA-102: view and procedure are versioned in `db/objects.sql`.
 - A11Y-001: chart has a text alternative and the table is keyboard operable.
+
+## Planning findings (sprint CGNZ101-S-0003)
+
+Codebase read before decomposing: `backend/.../time/{EntryController,WeekLockController,TimeEntryRepository,WeekLock,AuditRecord}`, `db/objects.sql`, `db/schema.sql`, `frontend/src/{routes.tsx,pages,components}`, `tests/acceptance/review-entries/**`, `.github/workflows`.
+
+### Already built by the Record a time entry change (reuse, do not rebuild)
+- `GET /api/entries?scope=own|all&page&size` (`EntryController`), `POST /api/week-locks` (`WeekLockController`, Admin only), `week_lock` and `audit_record` tables with triggers (`time_entry_rules`, `time_entry_audit_delete`, `week_lock_audit`), the locked-week refusal in the `time_entry_rules` trigger (error 50002), request-id filter, problem details, `/review-entries` route as a placeholder page.
+
+### Spec discrepancies
+- D1: design.md says the lock is done by a stored procedure `lock_week`; the built `WeekLockController` saves a JPA entity and has no procedure. R-0008 requires the procedure. Build `lock_week` in `db/objects.sql` (Monday normalisation, insert, refuse an already locked week with a distinct error, actor from `SESSION_CONTEXT`) and make the controller call it. Keep the 201 body and the 409 "already locked" answer the locked specs read.
+- D2: design.md names a new `audit_log` table written by `lock_week` and entry triggers. `audit_record` already exists and its triggers already audit `time_entry` and `week_lock` (both written by the database, insert-only intent). Do not add `audit_log`; keep `audit_record`. The insert-only grant for the application account stays a deployment concern (SEC-117), not a schema change here.
+- D3: design.md puts the `week_lock` table in this change; it exists. Task 1.1 adds only the `daily_totals` view and the indexes named under Interfaces, and checks the table matches `(week_start, locked_by, locked_at)`.
+- D4: `EntryController` returns `owner` as the token subject; the Admin view needs an owner NAME (scenario "Admin switches"). Resolve it from the user table where known, else show the subject; do not change the list ordering or paging contract.
+- D5: `/api/week-locks` is hidden from nothing but is listed under Interfaces as `POST` only. No `DELETE`, `PUT` or `PATCH` may exist (R-0009).
+- D6: `tasks.md` has no line for the indexes, the 92-day and page-size refusals or the daily-totals scope rules, though design.md requires them. They fall under 1.1 and 2.2.
+- D7: one FEATURE holds both services (platform rule), although the stack plan prefers a ticket per service; backend steps land first.
+- D8: the ARCHITECTURE.md Key Decisions entry for "a lock is final" is written by planning in this ticket (see ARCHITECTURE.md), so no implementation ticket touches a root doc.
+
+### Test-harness phase
+Locked acceptance specs `tests/acceptance/review-entries/{api,e2e}` already exist and fail until this change ships; they are the oracle and are never edited. Add: JUnit (`@WebMvcTest` per role `AdminSignInTest`/`ReaderSignInTest` style with `TestIssuer`, WireMock for `HolidaysClient` incl. retry and soft failure, `@SpringBootTest` on `TestDatabase` for the view, procedure and trigger), Vitest and Testing Library for the page, a Playwright spec `e2e/review-entries.spec.ts`. Run the `regenerate-schema` extra after any entity change.
+
+### CI phase
+None needed: `.github/workflows` already runs on pushes and pull requests to `vortex/**`.

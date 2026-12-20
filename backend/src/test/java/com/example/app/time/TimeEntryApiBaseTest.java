@@ -43,8 +43,11 @@ class TimeEntryApiBaseTest {
   static final TestIssuer issuer = new TestIssuer();
   static final WireMockServer notification = new WireMockServer(options().dynamicPort());
 
+  static final WireMockServer holidays = new WireMockServer(options().dynamicPort());
+
   static {
     notification.start();
+    holidays.start();
   }
 
   @DynamicPropertySource
@@ -53,6 +56,9 @@ class TimeEntryApiBaseTest {
     props.add("app.security.audience", () -> TestIssuer.AUDIENCE);
     props.add("app.security.client-id", () -> "test-client");
     props.add("app.integration.notification.url", notification::baseUrl);
+    props.add("app.integration.holidays.url", holidays::baseUrl);
+    // A short read timeout keeps the tests of a slow Holidays service quick.
+    props.add("app.integration.holidays.read-timeout", () -> "1s");
   }
 
   @AfterAll
@@ -66,6 +72,7 @@ class TimeEntryApiBaseTest {
 
   @BeforeEach
   void notificationAnswers() {
+    holidays.resetAll();
     notification.resetAll();
     notification.stubFor(
         com.github.tomakehurst.wiremock.client.WireMock.post("/v1/notifications")

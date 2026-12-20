@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,16 +27,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class EntryController {
 
   /** One entry of a list; `owner` is the subject of the user who recorded it. */
-  public record EntryRow(long id, String owner, LocalDate date, BigDecimal hours, String note) {}
+  public record EntryRow(
+      long id, String owner, String ownerName, LocalDate date, BigDecimal hours, String note) {}
 
   /** A page of entries. */
   public record EntryPage(
       List<EntryRow> content, int page, int size, long totalElements, int totalPages) {}
 
   private final TimeEntryRepository entries;
+  private final OwnerNames ownerNames;
 
-  public EntryController(TimeEntryRepository entries) {
+  public EntryController(TimeEntryRepository entries, OwnerNames ownerNames) {
     this.entries = entries;
+    this.ownerNames = ownerNames;
   }
 
   @GetMapping("/api/entries")
@@ -54,12 +58,19 @@ public class EntryController {
         scope.equals("all")
             ? entries.findAllByOrderByEntryDateDescIdDesc(paging)
             : entries.findByOwnerOrderByEntryDateDescIdDesc(user.getSubject(), paging);
+    Map<String, String> names =
+        ownerNames.of(found.getContent().stream().map(TimeEntry::getOwner).distinct().toList());
     return new EntryPage(
         found.getContent().stream()
             .map(
                 e ->
                     new EntryRow(
-                        e.getId(), e.getOwner(), e.getEntryDate(), e.getHours(), e.getNote()))
+                        e.getId(),
+                        e.getOwner(),
+                        names.get(e.getOwner()),
+                        e.getEntryDate(),
+                        e.getHours(),
+                        e.getNote()))
             .toList(),
         found.getNumber(),
         found.getSize(),

@@ -41,6 +41,10 @@ public class TimeEntryException extends RuntimeException {
         HttpStatus.CONFLICT, "Week already locked", "This week is already locked.");
   }
 
+  public static TimeEntryException invalid(String message) {
+    return new TimeEntryException(HttpStatus.BAD_REQUEST, "Invalid request", message);
+  }
+
   public static TimeEntryException notOwner() {
     return new TimeEntryException(
         HttpStatus.FORBIDDEN, "Not your entry", "Only the owner of an entry may change it.");

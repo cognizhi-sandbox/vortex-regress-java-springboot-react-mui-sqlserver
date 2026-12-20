@@ -23,9 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class TimeEntryController {
 
   private final TimeEntryService service;
+  private final OwnerNames ownerNames;
 
-  public TimeEntryController(TimeEntryService service) {
+  public TimeEntryController(TimeEntryService service, OwnerNames ownerNames) {
     this.service = service;
+    this.ownerNames = ownerNames;
   }
 
   @PostMapping
@@ -37,6 +39,7 @@ public class TimeEntryController {
           @Size(min = 1, max = 64, message = "must be 1 to 64 characters")
           String key,
       @Valid @RequestBody EntryRequest request) {
+    ownerNames.remember(user);
     return service.create(user.getSubject(), key, request);
   }
 
@@ -46,6 +49,7 @@ public class TimeEntryController {
       @AuthenticationPrincipal Jwt user,
       @PathVariable long id,
       @Valid @RequestBody EntryRequest request) {
+    ownerNames.remember(user);
     return service.update(user.getSubject(), id, request);
   }
 }

@@ -33,6 +33,7 @@
       "contrastText": "#ffffff"
     },
     "text": { "primary": "#1C2430", "secondary": "#5A6473" },
+    "grey": { "400": "#C4CAD3" },
     "divider": "#E3E7ED",
     "background": { "default": "#F6F8FB", "paper": "#ffffff" }
   },

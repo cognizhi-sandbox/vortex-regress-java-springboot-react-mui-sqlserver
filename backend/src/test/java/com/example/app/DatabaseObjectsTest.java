@@ -79,7 +79,7 @@ class DatabaseObjectsTest {
                     + "CREATE TABLE {schema}.time_entry (id bigint PRIMARY KEY, owner nvarchar(255),"
                     + " entry_date date, hours numeric(4,2), note nvarchar(500))\nGO\n"
                     + "CREATE TABLE {schema}.week_lock (week_start date PRIMARY KEY,"
-                    + " locked_by nvarchar(255))\nGO\n"
+                    + " locked_by nvarchar(255), locked_at datetime2)\nGO\n"
                     + "CREATE TABLE {schema}.audit_record (id bigint identity PRIMARY KEY,"
                     + " occurred_at datetime2, actor nvarchar(255), action nvarchar(10),"
                     + " table_name nvarchar(64), row_id nvarchar(64), before_value nvarchar(1000),"
