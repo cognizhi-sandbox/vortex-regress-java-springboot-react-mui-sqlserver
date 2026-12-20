@@ -44,18 +44,18 @@ describe("app routes", () => {
     ).toBe("/review-entries");
   });
 
-  it("[CGNZ101-C-0003] the navigation with a Home link is on several pages", () => {
+  it("[CGNZ101-C-0003] the navigation with a Home link is on several pages", async () => {
     for (const path of ["/", "/record-time-entry", "/review-entries"]) {
       const { unmount } = open(path);
-      const nav = screen.getAllByRole("navigation")[0]!;
+      const nav = (await screen.findAllByRole("navigation"))[0]!;
       expect(within(nav).getByRole("link", { name: /home/i }).getAttribute("href")).toBe("/");
       unmount();
     }
   });
 
-  it("[CGNZ101-C-0004] page content renders inside the header, navigation and footer", () => {
+  it("[CGNZ101-C-0004] page content renders inside the header, navigation and footer", async () => {
     open("/review-entries");
-    expect(screen.getByRole("banner")).toBeDefined();
+    expect(await screen.findByRole("banner")).toBeDefined();
     expect(screen.getAllByRole("navigation").length).toBeGreaterThan(0);
     expect(screen.getByRole("contentinfo")).toBeDefined();
     expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 })).toBeDefined();
@@ -80,15 +80,13 @@ describe("app routes: every path", () => {
     );
   });
 
-  it("gives each area its own page title", () => {
+  it("gives each area its own page title", async () => {
     const { unmount } = open("/record-time-entry");
     expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
       "Record a time entry",
     );
     unmount();
     open("/review-entries");
-    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
-      "Review entries",
-    );
+    await screen.findByRole("heading", { level: 1, name: "Review entries" });
   });
 });

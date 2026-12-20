@@ -21,3 +21,4 @@ All 15 AC covered by backend tests (DailyTotalsApiTest, WeekLockApiTest, EntryOw
 
 ## Verification
 See tdd-test-result.md. Design check: design-check.md.
+- Review route is lazy-loaded (React.lazy with a Suspense fallback): the Data Grid and charts no longer load with every page; fixes the replay failure of the record-page e2e in CI.
