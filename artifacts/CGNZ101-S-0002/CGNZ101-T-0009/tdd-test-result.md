@@ -17,3 +17,5 @@ Measured with Stryker on the four frontend files this sprint changed (`npx stryk
 PIT (backend) was not run here; the new JUnit tests cover the classes it listed as unreached or surviving.
 
 Gate: `node .vortex/check-versions.mjs && (cd backend && ./mvnw -B -q test) && (cd frontend && npm run typecheck && npm run lint && npm test) && npm run format:check && npm test` — `EXIT:0` (frontend `Tests 121 passed (121)`, root `Tests 14 passed (14)`).
+
+TDD-RESULT: 121 passed, 0 failed
