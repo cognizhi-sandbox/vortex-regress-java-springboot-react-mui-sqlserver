@@ -1,0 +1,60 @@
+{
+  "key": "CGNZ101-MCK-5",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-empty-state.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T19:14:08.353Z",
+  "pixelDifference": 0.0174,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1332,10"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign in",
+      "built": "button at 1342,9"
+    }
+  ]
+}

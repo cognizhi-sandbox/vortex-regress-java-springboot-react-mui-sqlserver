@@ -1,0 +1,159 @@
+{
+  "key": "CGNZ101-MCK-6",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-empty-state-mobile.html",
+  "url": "http://127.0.0.1:5190/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T19:23:22.268Z",
+  "pixelDifference": 0.0524,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries",
+      "mockup": "a at 56,14"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-268,24",
+      "built": "64,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -276,109"
+    },
+    {
+      "kind": "missing",
+      "text": "Record entry",
+      "mockup": "a at -276,161"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,841"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,861"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -104,840"
+    },
+    {
+      "kind": "missing",
+      "text": "Your time entries, newest first.",
+      "mockup": "p at 16,105"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "h2 at 120,258"
+    },
+    {
+      "kind": "missing",
+      "text": "When you record the hours you worked, they appear here with a chart of your daily totals.",
+      "mockup": "p at 33,296"
+    },
+    {
+      "kind": "missing",
+      "text": "Record your first entry",
+      "mockup": "button at 33,357"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,845"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "h1 at 16,72"
+    },
+    {
+      "kind": "extra",
+      "text": "Log the hours you worked on a date.",
+      "built": "p at 16,105"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing here yet",
+      "built": "h2 at 131,266"
+    },
+    {
+      "kind": "extra",
+      "text": "This part of the application is on its way. Head back to the landing page in the meantime.",
+      "built": "p at 41,299"
+    },
+    {
+      "kind": "extra",
+      "text": "Back to the landing page",
+      "built": "a at 41,360"
+    }
+  ]
+}
