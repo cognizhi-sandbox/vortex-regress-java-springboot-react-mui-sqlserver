@@ -51,7 +51,7 @@ test("[CGNZ101-C-0009] an Admin turning on Everyone's entries sees all users' en
   await createEntry(request, idp, b, date, 4);
   await openReview(page, idp, admin);
   await expect(page.getByText(a.name)).toHaveCount(0);
-  await page.getByLabel(/everyone's entries/i).check();
+  await page.getByLabel(/^everyone's entries$/i).check();
   await expect(page.getByRole("columnheader", { name: /owner/i })).toBeVisible();
   await expect(page.getByRole("gridcell", { name: a.name })).toBeVisible();
   await expect(page.getByRole("gridcell", { name: b.name })).toBeVisible();
@@ -71,7 +71,7 @@ test("[CGNZ101-C-0020] a Reader is not offered the Everyone's entries control", 
 }) => {
   await openReview(page, idp, person("Reader", "Rita"));
   await expect(page.getByRole("grid")).toBeVisible();
-  await expect(page.getByLabel(/everyone's entries/i)).toHaveCount(0);
+  await expect(page.getByLabel(/^everyone's entries$/i)).toHaveCount(0);
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
 });
 
