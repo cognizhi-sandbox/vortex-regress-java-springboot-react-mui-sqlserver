@@ -91,7 +91,7 @@ class WeekLockApiTest extends TimeEntryApiBaseTest {
 
   @Test
   @DisplayName("[CGNZ101-C-0019] adding or changing an entry dated in a locked week is refused and nothing changes")
-  void lockedWeekRefusesSaves() {
+  void lockedWeekRefusesSaves() throws Exception {
     LocalDate wed = wednesday();
     String sub = unique("u");
     long id = create(sub, wed.minusDays(2), 2, null);
