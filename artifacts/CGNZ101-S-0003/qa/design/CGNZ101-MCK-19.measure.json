@@ -1,0 +1,624 @@
+{
+  "key": "CGNZ101-MCK-19",
+  "mockup": "artifacts/CGNZ101-S-0003/design/mockup-lock-a-week-confirm-and-confirmation.html",
+  "url": "built",
+  "width": 1440,
+  "at": "2026-12-20T22:33:33.213Z",
+  "pixelDifference": 0.9101,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 954
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "DO",
+      "mockup": "span at 1117,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Daniel Okafor",
+      "mockup": "span at 1161,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1255,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1332,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone’s time entries, newest first, and hours per day.",
+      "mockup": "p at 264,115"
+    },
+    {
+      "kind": "style",
+      "text": "on",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "on",
+      "prop": "box",
+      "mockup": "40x24",
+      "built": "72x24"
+    },
+    {
+      "kind": "style",
+      "text": "on",
+      "prop": "position",
+      "mockup": "281,184",
+      "built": "257,188"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "838,168",
+      "built": "850,172"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-16",
+      "mockup": "input at 838,188"
+    },
+    {
+      "kind": "missing",
+      "text": "Week Mon 14 Dec – Sun 20 Dec 2026",
+      "mockup": "div at 1010,195"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours per day — everyone",
+      "mockup": "h2 at 281,270"
+    },
+    {
+      "kind": "style",
+      "text": "23 Nov – 20 Dec 2026",
+      "prop": "position",
+      "mockup": "478,273",
+      "built": "390,277"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holiday (US)",
+      "mockup": "span at 1236,273"
+    },
+    {
+      "kind": "missing",
+      "text": "Thanksgiving Day",
+      "mockup": "text at 404,312"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "position",
+      "mockup": "304,465",
+      "built": "304,500"
+    },
+    {
+      "kind": "missing",
+      "text": "10",
+      "mockup": "text at 299,437"
+    },
+    {
+      "kind": "missing",
+      "text": "20",
+      "mockup": "text at 299,410"
+    },
+    {
+      "kind": "missing",
+      "text": "30",
+      "mockup": "text at 299,382"
+    },
+    {
+      "kind": "missing",
+      "text": "40",
+      "mockup": "text at 299,354"
+    },
+    {
+      "kind": "missing",
+      "text": "50",
+      "mockup": "text at 299,326"
+    },
+    {
+      "kind": "style",
+      "text": "23 Nov",
+      "prop": "position",
+      "mockup": "317,479",
+      "built": "318,511"
+    },
+    {
+      "kind": "style",
+      "text": "30 Nov",
+      "prop": "position",
+      "mockup": "574,479",
+      "built": "575,511"
+    },
+    {
+      "kind": "style",
+      "text": "7 Dec",
+      "prop": "position",
+      "mockup": "834,479",
+      "built": "834,511"
+    },
+    {
+      "kind": "style",
+      "text": "14 Dec",
+      "prop": "position",
+      "mockup": "1088,479",
+      "built": "1087,511"
+    },
+    {
+      "kind": "style",
+      "text": "20 Dec",
+      "prop": "position",
+      "mockup": "1308,479",
+      "built": "1307,511"
+    },
+    {
+      "kind": "missing",
+      "text": "5 people · newest first",
+      "mockup": "span at 420,549"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "radius",
+      "mockup": "4px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "box",
+      "mockup": "43x17",
+      "built": "25x17"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "277,589",
+      "built": "275,635"
+    },
+    {
+      "kind": "missing",
+      "text": "Owner",
+      "mockup": "button at 418,589"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "radius",
+      "mockup": "4px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "box",
+      "mockup": "49x17",
+      "built": "31x17"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "558,589",
+      "built": "439,635"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "radius",
+      "mockup": "4px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "43x17",
+      "built": "25x17"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "631,589",
+      "built": "490,635"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "265,618",
+      "built": "265,664"
+    },
+    {
+      "kind": "missing",
+      "text": "TG Tomás García",
+      "mockup": "span at 418,626"
+    },
+    {
+      "kind": "missing",
+      "text": "TG",
+      "mockup": "span at 418,626"
+    },
+    {
+      "kind": "missing",
+      "text": "7.50 h",
+      "mockup": "td at 546,618"
+    },
+    {
+      "kind": "missing",
+      "text": "Docs for the lock procedure",
+      "mockup": "td at 619,618"
+    },
+    {
+      "kind": "missing",
+      "text": "PS Priya Shah",
+      "mockup": "span at 418,666"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 418,666"
+    },
+    {
+      "kind": "missing",
+      "text": "4.00 h",
+      "mockup": "td at 546,658"
+    },
+    {
+      "kind": "missing",
+      "text": "Release prep for staging",
+      "mockup": "td at 619,658"
+    },
+    {
+      "kind": "missing",
+      "text": "4.50 h",
+      "mockup": "td at 546,698"
+    },
+    {
+      "kind": "missing",
+      "text": "Bug triage",
+      "mockup": "td at 619,698"
+    },
+    {
+      "kind": "missing",
+      "text": "ML Mei Lin",
+      "mockup": "span at 418,746"
+    },
+    {
+      "kind": "missing",
+      "text": "ML",
+      "mockup": "span at 418,746"
+    },
+    {
+      "kind": "missing",
+      "text": "DO Daniel Okafor",
+      "mockup": "span at 418,786"
+    },
+    {
+      "kind": "missing",
+      "text": "8.00 h",
+      "mockup": "td at 546,778"
+    },
+    {
+      "kind": "missing",
+      "text": "Holiday chart spike",
+      "mockup": "td at 619,778"
+    },
+    {
+      "kind": "missing",
+      "text": "AB Aisha Bello",
+      "mockup": "span at 418,826"
+    },
+    {
+      "kind": "missing",
+      "text": "AB",
+      "mockup": "span at 418,826"
+    },
+    {
+      "kind": "style",
+      "text": "Thu 17 Dec 2026",
+      "prop": "position",
+      "mockup": "265,858",
+      "built": "265,704"
+    },
+    {
+      "kind": "missing",
+      "text": "Code review — record form",
+      "mockup": "td at 619,858"
+    },
+    {
+      "kind": "missing",
+      "text": "3.00 h",
+      "mockup": "td at 546,898"
+    },
+    {
+      "kind": "missing",
+      "text": "Timesheet API: validation rules",
+      "mockup": "td at 619,898"
+    },
+    {
+      "kind": "missing",
+      "text": "Rows per page: 8",
+      "mockup": "span at 1098,953"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "ui-monospace"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "weight",
+      "mockup": "700",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "position",
+      "mockup": "1183,953",
+      "built": "304,327"
+    },
+    {
+      "kind": "missing",
+      "text": "1–8 of 97",
+      "mockup": "span at 1206,953"
+    },
+    {
+      "kind": "missing",
+      "text": "Previous page",
+      "mockup": "button at 1275,946"
+    },
+    {
+      "kind": "missing",
+      "text": "Next page",
+      "mockup": "button at 1323,946"
+    },
+    {
+      "kind": "style",
+      "text": "Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "345,1028",
+      "built": "345,918"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "position",
+      "mockup": "1200,1028",
+      "built": "1200,918"
+    },
+    {
+      "kind": "missing",
+      "text": "Lock the week of 14–20 Dec 2026?",
+      "mockup": "h2 at 504,345"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 14 Dec – Sun 20 Dec 2026",
+      "mockup": "div at 549,396"
+    },
+    {
+      "kind": "missing",
+      "text": "Locked by you, Daniel Okafor",
+      "mockup": "div at 549,416"
+    },
+    {
+      "kind": "style",
+      "text": "No one will be able to add or change an entry dated in this week. A lock is final and can’t be undone.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "729,519",
+      "built": "735,530"
+    },
+    {
+      "kind": "extra",
+      "text": "Your time entries, newest first, and your hours per day.",
+      "built": "p at 264,115"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-11-30",
+      "built": "input at 850,191"
+    },
+    {
+      "kind": "extra",
+      "text": "Week Mon 30 Nov – Sun 6 Dec 2026",
+      "built": "p at 1022,200"
+    },
+    {
+      "kind": "extra",
+      "text": "Hours per day",
+      "built": "h2 at 281,274"
+    },
+    {
+      "kind": "extra",
+      "text": "Public holiday (GB)",
+      "built": "span at 1235,277"
+    },
+    {
+      "kind": "extra",
+      "text": "1",
+      "built": "tspan at 304,478"
+    },
+    {
+      "kind": "extra",
+      "text": "2",
+      "built": "tspan at 304,457"
+    },
+    {
+      "kind": "extra",
+      "text": "3",
+      "built": "tspan at 304,435"
+    },
+    {
+      "kind": "extra",
+      "text": "4",
+      "built": "tspan at 304,413"
+    },
+    {
+      "kind": "extra",
+      "text": "5",
+      "built": "tspan at 304,392"
+    },
+    {
+      "kind": "extra",
+      "text": "6",
+      "built": "tspan at 304,370"
+    },
+    {
+      "kind": "extra",
+      "text": "7",
+      "built": "tspan at 304,349"
+    },
+    {
+      "kind": "extra",
+      "text": "Your entries",
+      "built": "h2 at 281,589"
+    },
+    {
+      "kind": "extra",
+      "text": "Newest first · select a column heading to sort",
+      "built": "span at 377,592"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort Date in ascending order",
+      "built": "button at 302,630"
+    },
+    {
+      "kind": "extra",
+      "text": "6.00",
+      "built": "div at 406,664"
+    },
+    {
+      "kind": "extra",
+      "text": "acceptance",
+      "built": "span at 490,665"
+    },
+    {
+      "kind": "extra",
+      "text": "8.00",
+      "built": "div at 406,704"
+    },
+    {
+      "kind": "extra",
+      "text": "Wed 16 Dec 2026",
+      "built": "div at 265,744"
+    },
+    {
+      "kind": "extra",
+      "text": "7.50",
+      "built": "div at 406,744"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026",
+      "built": "div at 265,784"
+    },
+    {
+      "kind": "extra",
+      "text": "4.00",
+      "built": "div at 406,784"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1024,840"
+    },
+    {
+      "kind": "extra",
+      "text": "100",
+      "built": "div at 1126,837"
+    },
+    {
+      "kind": "extra",
+      "text": "1–4 of 4",
+      "built": "p at 1212,840"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1285,831"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1325,831"
+    },
+    {
+      "kind": "extra",
+      "text": "Lock the week of 30 Nov – 6 Dec 2026?",
+      "built": "h2 at 480,318"
+    },
+    {
+      "kind": "extra",
+      "text": "Mon 30 Nov – Sun 6 Dec 2026",
+      "built": "p at 549,395"
+    },
+    {
+      "kind": "extra",
+      "text": "Locked by you, Mia-86f5888a",
+      "built": "p at 549,415"
+    }
+  ]
+}

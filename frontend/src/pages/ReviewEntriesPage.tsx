@@ -571,6 +571,7 @@ function AdminBar({
           setAsking(false);
         }}
         aria-labelledby="lock-title"
+        slotProps={{ paper: { sx: { width: 480, maxWidth: "calc(100% - 32px)" } } }}
       >
         <DialogTitle id="lock-title" sx={{ fontSize: 20, fontWeight: 600 }}>
           {`Lock the week of ${week ?? ""}?`}
