@@ -11,11 +11,11 @@
 
 ## Interfaces
 
-- `GET /api/entries?scope=own|all&page&size` (maximum page size stated); `scope=all` returns 403 for a Reader. Entries carry an owner name for the Admin view.
-- `GET /api/daily-totals?scope=own|all`; `scope=all` is Admin only.
+- `GET /api/entries?scope=own|all&page&size`: `page` is zero-based, `size` defaults to 25 and has a maximum of 100. A `size` above 100 is refused with a 400 problem-details response; it is never silently reduced. Order is fixed: `entry_date desc, id desc`. The own-scope query is served by an index on `time_entry(owner, entry_date desc, id desc)`; the all-owners scope by an index on `time_entry(entry_date desc, id desc)`. `scope=all` returns 403 for a Reader. Entries carry an owner name for the Admin view.
+- `GET /api/daily-totals?scope=own|all&from&to&page&size`: `from` and `to` are required dates and the span between them is at most 92 days; a longer span is refused with a 400 problem-details response. `page` is zero-based, `size` defaults to 25 and has a maximum of 100; a larger `size` is refused with a 400. Order is fixed: `entry_date desc, owner`. The view is served by the same `time_entry(owner, entry_date)` index for own scope and `time_entry(entry_date)` for all-owners scope. `scope=all` is Admin only.
 - `POST /api/week-locks` (Admin only), body `{date}`; calls the stored procedure.
 - Holidays: `GET /api/v3/PublicHolidays/{year}/{countryCode}` (interface `holidays.v3`). The country comes from the sign-in country claim, else the configured default.
-- Errors use RFC 9457 problem details.
+- Errors: one `@RestControllerAdvice` handler maps every error to an RFC 9457 problem-details body. Each body includes the request identifier (the same one carried in the logs) and never a stack trace or an internal name.
 
 ## Rules this capability touches
 
