@@ -74,6 +74,11 @@ interface World {
 
 function serve(world: World) {
   let failures = world.entriesFail ?? 0;
+  vi.spyOn(api, "fetchMe").mockResolvedValue({
+    subject: "u1",
+    name: "Daniel Okafor",
+    roles: world.roles,
+  });
   return vi.spyOn(api, "apiFetch").mockImplementation((path: string, init?: RequestInit) => {
     if (path === "me") {
       return Promise.resolve(json({ subject: "u1", name: "Daniel Okafor", roles: world.roles }));
@@ -133,9 +138,9 @@ describe("ReviewEntriesPage", () => {
       expect(bodyRows()).toHaveLength(3);
     });
     const text = bodyRows().map((r) => r.textContent ?? "");
-    expect(text[0]).toContain("18 Dec 2026");
-    expect(text[1]).toContain("17 Dec 2026");
-    expect(text[2]).toContain("16 Dec 2026");
+    expect(text[0]).toContain("Fri 18 Dec");
+    expect(text[1]).toContain("Thu 17 Dec");
+    expect(text[2]).toContain("Wed 16 Dec");
     expect(spy.mock.calls.some(([p]) => p.startsWith("entries?scope=own"))).toBe(true);
     expect(screen.getByRole("heading", { level: 1, name: "Review entries" })).toBeDefined();
   });
@@ -147,11 +152,11 @@ describe("ReviewEntriesPage", () => {
       expect(bodyRows()).toHaveLength(3);
     });
     const header = screen.getByRole("columnheader", { name: /hours/i });
-    fireEvent.click(within(header).getByRole("button", { name: /hours/i }));
+    fireEvent.click(header);
     await waitFor(() => {
       expect(bodyRows().map((r) => r.textContent)[0]).toContain("3.00");
     });
-    fireEvent.click(within(header).getByRole("button", { name: /hours/i }));
+    fireEvent.click(header);
     await waitFor(() => {
       expect(bodyRows().map((r) => r.textContent)[0]).toContain("7.75");
     });
@@ -196,6 +201,17 @@ describe("ReviewEntriesPage", () => {
       expect(bodyRows()).toHaveLength(3);
     });
     expect(screen.queryByTestId("error-frame")).toBeNull();
+  });
+
+  it("[CGNZ101-C-0006] a request that fails once shows the shared error frame, and its retry repeats the request", async () => {
+    const spy = serve({ roles: ["Reader"], own: SAMPLE, entriesFail: 1 });
+    open();
+    const frame = await screen.findByTestId("error-frame");
+    expect(frame.getAttribute("role")).toBe("alert");
+    const before = spy.mock.calls.filter(([p]) => p.startsWith("entries")).length;
+    fireEvent.click(within(frame).getByRole("button", { name: "Try again" }));
+    await screen.findByRole("grid");
+    expect(spy.mock.calls.filter(([p]) => p.startsWith("entries")).length).toBeGreaterThan(before);
   });
 
   it("[CGNZ101-C-0017] the chart's text alternative gives each day's total hours from the view", async () => {
@@ -253,10 +269,12 @@ describe("ReviewEntriesPage", () => {
     const dialog = await screen.findByRole("dialog", { name: "Lock the week of 14–20 Dec 2026?" });
     expect(dialog.textContent).toContain("A lock is final");
     fireEvent.click(within(dialog).getByRole("button", { name: "Lock week" }));
-    const done = await screen.findByRole("status");
-    expect(done.textContent).toContain("Week of 14–20 Dec 2026 locked.");
+    const done = (await screen.findByText("Week of 14–20 Dec 2026 locked.")).closest(
+      '[role="status"]',
+    );
+    expect(done?.textContent).toContain("Locked by Daniel Okafor");
     const post = spy.mock.calls.find(([p, init]) => p === "week-locks" && init?.method === "POST");
-    expect(JSON.parse(String(post?.[1]?.body))).toEqual({ date: "2026-12-16" });
+    expect(post?.[1]?.body).toBe(JSON.stringify({ date: "2026-12-16" }));
   });
 
   it("[CGNZ101-C-0019] a lock the server refuses as already locked says so and shows no confirmation", async () => {

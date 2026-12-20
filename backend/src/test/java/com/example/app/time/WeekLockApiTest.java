@@ -14,7 +14,8 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 class WeekLockApiTest extends TimeEntryApiBaseTest {
 
   private static LocalDate wednesday() {
-    return freshPastDate().with(TemporalAdjusters.nextOrSame(DayOfWeek.WEDNESDAY));
+    // 1990s: a range the other tests' random dates never reach, so a lock here never refuses their saves
+    return LocalDate.of(1990, 1, 1).plusDays((long) (Math.random() * 3000)).with(TemporalAdjusters.nextOrSame(DayOfWeek.WEDNESDAY));
   }
 
   private MvcTestResult lock(String token, LocalDate date) {

@@ -1,7 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
+import { AREAS } from "./lib/areas";
+import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { appRoutes } from "./routes";
 
 vi.mock("./auth/session", () => ({
@@ -55,8 +57,13 @@ describe("app routes", () => {
   });
 
   it("[CGNZ101-C-0005] a placeholder page renders the shared empty frame", () => {
-    open("/review-entries");
-    expect(within(screen.getByRole("main")).getByTestId("empty-frame")).toBeDefined();
+    const [, review] = AREAS;
+    render(
+      <MemoryRouter>
+        <PlaceholderPage area={review!} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId("empty-frame")).toBeDefined();
   });
 });
 
@@ -76,7 +83,7 @@ describe("app routes: every path", () => {
     unmount();
     open("/review-entries");
     expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 }).textContent).toBe(
-      "Entries",
+      "Review entries",
     );
   });
 });

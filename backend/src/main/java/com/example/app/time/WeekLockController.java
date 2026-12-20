@@ -85,7 +85,10 @@ public class WeekLockController {
 
   private static boolean isAlreadyLocked(Throwable e) {
     for (Throwable t = e; t != null; t = t.getCause()) {
-      if (t instanceof SQLException sql && sql.getErrorCode() == ALREADY_LOCKED_ERROR) return true;
+      if (t instanceof SQLException sql
+          && (sql.getErrorCode() == ALREADY_LOCKED_ERROR
+              || sql.getErrorCode() == 2627
+              || sql.getErrorCode() == 2601)) return true;
     }
     return false;
   }

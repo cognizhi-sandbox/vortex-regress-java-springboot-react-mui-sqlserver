@@ -17,7 +17,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -67,14 +66,16 @@ public class DailyTotalsController {
 
   @GetMapping("/api/daily-totals")
   @PreAuthorize("hasAnyRole('Reader', 'Admin') and (#scope != 'all' or hasRole('Admin'))")
-  @Transactional(readOnly = true, timeout = 5)
   public DailyTotalsPage list(
       @AuthenticationPrincipal Jwt user,
       @RequestParam(defaultValue = "own") @Pattern(regexp = "own|all", message = "must be own or all")
           String scope,
       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
       @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
-      @RequestParam(defaultValue = "0") @Min(value = 0, message = "must be 0 or more") int page,
+      @RequestParam(defaultValue = "0")
+          @Min(value = 0, message = "must be 0 or more")
+          @Max(value = 100000, message = "must be 100000 or less")
+          int page,
       @RequestParam(defaultValue = "100")
           @Min(value = 1, message = "must be 1 or more")
           @Max(value = 100, message = "must be 100 or less")
