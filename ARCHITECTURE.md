@@ -54,3 +54,7 @@ served carries its `trace.id` (`TraceIdFilter`: the caller's `traceparent` trace
 one, answered in `X-Trace-Id`). The image serves the built frontend; a path under `assets/` or with
 a dot is a file, any other path not under `/api`, `/actuator` or `/v3` loads the page
 (`SpaController`).
+
+## Key Decisions
+
+- A locked week is final: no endpoint, procedure or control unlocks it, and the lock is made only by the `lock_week` stored procedure. Rationale: a locked week is the basis of review and must stay fixed; an Admin-only unlock or an expiring lock would let a reviewed week change. Authored in change `cgnz101-i-0003-review-entries` (design.md, "Data").
