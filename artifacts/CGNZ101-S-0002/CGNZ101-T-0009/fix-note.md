@@ -10,3 +10,5 @@ ticket: CGNZ101-T-0009
 - `frontend/src/lib/timeEntries.test.ts`: `tidyNote`, the fallback message, problem shape, content type, bad answer.
 - `backend/src/test/java/com/example/app/web/RequestSizeFilterTest.java` (new): which requests are filtered, the 16 KB limit with and without a declared length, the 413 body and request id, replay of the body.
 - `backend/src/test/java/com/example/app/time/TimeEntryBehaviourTest.java` (new): refusal statuses and messages, `WeekLock`, problem details, service save/key/lock/update/hash paths, `WeekLockController`, `TimeEntryController`, Notification timeouts.
+
+CODE-REVIEW: self-review — no sub-agent run; diff is tests only (no production code): checked that tests assert exact values, use no sleeps, restore fake timers and mocks, and that the lint and format gates pass; no findings to fix, none rejected.
