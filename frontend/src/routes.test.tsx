@@ -55,7 +55,7 @@ describe("app routes", () => {
   });
 
   it("[CGNZ101-C-0005] a placeholder page renders the shared empty frame", () => {
-    open("/record-time-entry");
+    open("/review-entries");
     expect(within(screen.getByRole("main")).getByTestId("empty-frame")).toBeDefined();
   });
 });
