@@ -1,0 +1,139 @@
+{
+  "key": "CGNZ101-MCK-13",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-week-locked.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T20:27:08.770Z",
+  "pixelDifference": 0.0332,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1332,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "style",
+      "text": "Reference: req-5c1e9a27-84d3-4b0f-a6e2-19f07d3b8c41",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "monospace"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-11",
+      "prop": "box",
+      "mockup": "327x22",
+      "built": "353x20"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-11",
+      "prop": "position",
+      "mockup": "302,349",
+      "built": "289,355"
+    },
+    {
+      "kind": "missing",
+      "text": "6",
+      "mockup": "input at 679,350"
+    },
+    {
+      "kind": "missing",
+      "text": "Quarter-end close: reconciled supplier invoices",
+      "mockup": "textarea at 302,471"
+    },
+    {
+      "kind": "missing",
+      "text": "47 / 500",
+      "mockup": "span at 961,584"
+    },
+    {
+      "kind": "missing",
+      "text": "Saved as Priya Shah",
+      "mockup": "span at 289,652"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 648,856"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 734,850"
+    },
+    {
+      "kind": "extra",
+      "text": "7.5",
+      "built": "input at 666,355"
+    },
+    {
+      "kind": "extra",
+      "text": "Sprint review prep and backlog grooming for the Q1 roadmap",
+      "built": "textarea at 301,475"
+    },
+    {
+      "kind": "extra",
+      "text": "58 / 500",
+      "built": "span at 971,587"
+    },
+    {
+      "kind": "extra",
+      "text": "Saved under your sign-in",
+      "built": "p at 289,655"
+    }
+  ]
+}

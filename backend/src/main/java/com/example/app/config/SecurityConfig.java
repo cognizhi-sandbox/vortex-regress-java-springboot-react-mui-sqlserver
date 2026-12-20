@@ -42,6 +42,9 @@ public class SecurityConfig {
     "/api/hello",
     "/api/auth-config",
     "/actuator/health/**",
+    // Prometheus scrapes the meters without a token (the saved-entry counter among them). The
+    // meters hold counts, never personal data.
+    "/actuator/prometheus",
     "/v3/api-docs/**",
     "/swagger-ui/**",
     "/swagger-ui.html"
@@ -56,6 +59,16 @@ public class SecurityConfig {
                     // The sample's user read is public: protect it before it serves real data.
                     .requestMatchers(HttpMethod.GET, "/api/users/*")
                     .permitAll()
+                    // Recording and changing entries: a signed-in Reader or Admin (the methods
+                    // check it again with @PreAuthorize).
+                    .requestMatchers(HttpMethod.POST, "/api/time-entries")
+                    .hasAnyRole("Reader", "Admin")
+                    .requestMatchers(HttpMethod.PUT, "/api/time-entries/*")
+                    .hasAnyRole("Reader", "Admin")
+                    .requestMatchers(HttpMethod.GET, "/api/entries")
+                    .hasAnyRole("Reader", "Admin")
+                    .requestMatchers(HttpMethod.POST, "/api/week-locks")
+                    .hasRole("Admin")
                     .requestMatchers("/api/**", "/actuator/**", "/v3/**")
                     .authenticated()
                     .anyRequest()

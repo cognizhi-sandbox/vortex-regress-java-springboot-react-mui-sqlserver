@@ -1,0 +1,334 @@
+{
+  "key": "CGNZ101-MCK-12",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-validation-errors-mobile.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 390,
+  "at": "2026-12-20T20:27:06.593Z",
+  "pixelDifference": 0.134,
+  "pageHeights": {
+    "mockup": 934,
+    "built": 952
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "box",
+      "mockup": "264x48",
+      "built": "76x37"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "-276,109",
+      "built": "8,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Record entry",
+      "mockup": "a at -276,161"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries",
+      "mockup": "a at -276,213"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,785"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,805"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x44",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "-104,784",
+      "built": "308,9"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "358x29",
+      "built": "335x29"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "16,112",
+      "built": "16,121"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "358x20",
+      "built": "335x20"
+    },
+    {
+      "kind": "style",
+      "text": "Fix 3 fields to save this entry",
+      "prop": "position",
+      "mockup": "65,194",
+      "built": "82,223"
+    },
+    {
+      "kind": "style",
+      "text": "Date can't be in the future",
+      "prop": "position",
+      "mockup": "83,218",
+      "built": "100,249"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "83,219",
+      "built": "100,250"
+    },
+    {
+      "kind": "style",
+      "text": "Hours must be 24 or less",
+      "prop": "position",
+      "mockup": "83,238",
+      "built": "100,269"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "83,239",
+      "built": "100,270"
+    },
+    {
+      "kind": "style",
+      "text": "Note is 1 character over the limit",
+      "prop": "position",
+      "mockup": "83,259",
+      "built": "100,289"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "83,260",
+      "built": "100,290"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-21",
+      "prop": "box",
+      "mockup": "298x25",
+      "built": "324x23"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-21",
+      "prop": "position",
+      "mockup": "46,361",
+      "built": "33,380"
+    },
+    {
+      "kind": "style",
+      "text": "Date can't be in the future. Pick today or an earlier day.",
+      "prop": "position",
+      "mockup": "53,404",
+      "built": "53,422"
+    },
+    {
+      "kind": "style",
+      "text": "24.5",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "monospace"
+    },
+    {
+      "kind": "style",
+      "text": "24.5",
+      "prop": "position",
+      "mockup": "46,479",
+      "built": "33,495"
+    },
+    {
+      "kind": "style",
+      "text": "h",
+      "prop": "position",
+      "mockup": "337,481",
+      "built": "335,496"
+    },
+    {
+      "kind": "style",
+      "text": "Hours must be 24 or less.",
+      "prop": "position",
+      "mockup": "53,520",
+      "built": "53,536"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "33,558",
+      "built": "33,574"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "64,558",
+      "built": "61,574"
+    },
+    {
+      "kind": "style",
+      "text": "Note must be 500 characters or fewer.",
+      "prop": "position",
+      "mockup": "53,730",
+      "built": "53,745"
+    },
+    {
+      "kind": "style",
+      "text": "501 / 500",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "monospace"
+    },
+    {
+      "kind": "style",
+      "text": "501 / 500",
+      "prop": "position",
+      "mockup": "292,730",
+      "built": "292,745"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,879"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "position",
+      "mockup": "16,900",
+      "built": "16,916"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 62,732"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 270,722"
+    },
+    {
+      "kind": "extra",
+      "text": "New entry",
+      "built": "h2 at 33,210"
+    },
+    {
+      "kind": "extra",
+      "text": "·",
+      "built": "span at 85,892"
+    },
+    {
+      "kind": "extra",
+      "text": "Signed in with Microsoft Entra ID",
+      "built": "span at 92,892"
+    }
+  ]
+}
