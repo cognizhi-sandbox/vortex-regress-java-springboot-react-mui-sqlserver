@@ -12,7 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
-/** The whole application serves its meters in Prometheus's format, to a signed-in caller only. */
+/** The whole application serves its meters in Prometheus's format; the other meter paths need a token. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("throwaway")
@@ -31,7 +31,12 @@ class MetricsTest {
   }
 
   @Test
-  void refusesTheMetersWithNoToken() {
-    assertThat(mvc.get().uri("/actuator/prometheus")).hasStatus(HttpStatus.UNAUTHORIZED);
+  void servesThePrometheusEndpointToAScraperWithNoToken() {
+    assertThat(mvc.get().uri("/actuator/prometheus")).hasStatusOk();
+  }
+
+  @Test
+  void refusesTheOtherMetersWithNoToken() {
+    assertThat(mvc.get().uri("/actuator/metrics")).hasStatus(HttpStatus.UNAUTHORIZED);
   }
 }

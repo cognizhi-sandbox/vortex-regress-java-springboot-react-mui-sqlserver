@@ -1,0 +1,126 @@
+{
+  "key": "CGNZ101-MCK-11",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-validation-errors.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T20:35:27.997Z",
+  "pixelDifference": 0.0434,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1332,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-21",
+      "mockup": "input at 302,348"
+    },
+    {
+      "kind": "style",
+      "text": "24.5",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "monospace"
+    },
+    {
+      "kind": "style",
+      "text": "24.5",
+      "prop": "position",
+      "mockup": "679,349",
+      "built": "666,352"
+    },
+    {
+      "kind": "style",
+      "text": "501 / 500",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "monospace"
+    },
+    {
+      "kind": "style",
+      "text": "501 / 500",
+      "prop": "position",
+      "mockup": "954,566",
+      "built": "965,566"
+    },
+    {
+      "kind": "missing",
+      "text": "Saved as Priya Shah",
+      "mockup": "span at 289,634"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 648,856"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 734,850"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-22",
+      "built": "input at 289,352"
+    },
+    {
+      "kind": "extra",
+      "text": "Saved under your sign-in",
+      "built": "p at 289,634"
+    }
+  ]
+}

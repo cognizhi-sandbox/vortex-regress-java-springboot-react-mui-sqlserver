@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Record a time entry · Time entries</title><style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--s:#00796B;--sl:#E0F2F1;--err:#C62828;--errl:#FDECEA;--errd:#8E0000;--t1:#1C2430;--t2:#5A6473;--div:#E3E7ED;--bg:#F6F8FB;--paper:#fff;--r:8px;--line:#C3CAD4;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:14px;color:var(--t1);background:var(--bg);line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;cursor:pointer}
+.mark{width:32px;height:32px;border-radius:var(--r);background:var(--p);color:#fff;display:grid;place-items:center}
+.mark svg{width:20px;height:20px}
+.group{font-size:12px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;padding:12px 12px 8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.ni{display:flex;align-items:center;gap:12px;height:48px;padding:0 12px;border-radius:var(--r);color:var(--t1);font-weight:500;font-size:15px;cursor:pointer}
+.ni svg{width:20px;height:20px;flex:none;stroke:var(--t2)}
+.ni:hover{background:var(--bg)}
+.ni.on{background:var(--p);color:#fff}.ni.on svg{stroke:#fff}
+.av{width:32px;height:32px;border-radius:50%;background:var(--sl);color:var(--s);display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.uname{font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.role{background:var(--pl);color:var(--pd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:var(--r);font-weight:600;border:1px solid transparent;white-space:nowrap}
+.btn.pri{background:var(--p);color:#fff}.btn.pri:hover{background:var(--pd)}
+.btn.pri[aria-busy=true]{opacity:.75}
+.btn.ghost{background:transparent;color:var(--t2)}.btn.ghost:hover{background:var(--bg);color:var(--t1)}
+.ph{margin-bottom:16px}
+.ph h1{font-size:22px;font-weight:600;line-height:1.3}
+.ph p{color:var(--t2);margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--div);border-radius:var(--r);padding:16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:13px;font-weight:600;color:var(--t1)}
+.fld label .opt{font-weight:400;color:var(--t2)}
+.inp{display:flex;align-items:center;height:48px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:0 12px;gap:8px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.inp:focus-within{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.inp input,.inp textarea{border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--t1);flex:1;min-width:0;width:100%}
+.inp input.num{font-family:var(--mono)}
+.inp .unit{color:var(--t2);font-size:13px}
+.inp.ta{height:auto;padding:10px 12px;align-items:stretch}
+.inp textarea{resize:vertical;min-height:96px;line-height:1.5}
+.help{font-size:12px;color:var(--t2);display:flex;gap:12px}
+.help .cnt{margin-left:auto;font-family:var(--mono)}
+.fld.bad .inp{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.fld.bad label,.fld.bad .help{color:var(--errd)}
+.fld .msg{display:none;align-items:flex-start;gap:6px}
+.fld.bad .msg{display:flex}.fld.bad .hint{display:none}
+.msg svg{width:14px;height:14px;flex:none;margin-top:1px}
+.grid2{display:grid;grid-template-columns:1fr;gap:20px}
+.alert{display:flex;gap:12px;padding:12px 16px;border-radius:var(--r);margin-bottom:16px;border:1px solid}
+.alert svg{width:20px;height:20px;flex:none;margin-top:1px}
+.alert.err{background:var(--errl);border-color:#F3C7C3;color:var(--errd)}
+.alert b{display:block;font-weight:600;margin-bottom:2px}
+.alert ul{margin:4px 0 0 18px}
+.alert a{text-decoration:underline;font-weight:600}
+.snack{position:fixed;left:16px;right:16px;bottom:88px;transform:translateY(16px);background:var(--t1);color:#fff;border-radius:var(--r);padding:10px 8px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(28,36,48,.25);opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.snack.show{opacity:1;transform:none;pointer-events:auto}
+.snack svg{width:18px;height:18px;stroke:#7FD48A;flex:none}
+.snack span{flex:1}
+.snack .btn.ghost{color:#9EC3F5;height:40px;padding:0 10px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+[aria-busy=true] .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.m{display:flex;flex-direction:column;min-height:100vh}
+.mbar{height:56px;background:var(--paper);border-bottom:1px solid var(--div);display:flex;align-items:center;padding:0 4px;gap:4px;position:sticky;top:0;z-index:5}
+.ib{width:48px;height:48px;border:0;background:transparent;border-radius:var(--r);display:grid;place-items:center}
+.ib svg{width:24px;height:24px;stroke:var(--t1)}
+.mbar .ttl{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px}
+.mbar .mark{width:28px;height:28px}.mbar .mark svg{width:18px;height:18px}
+.mbar .av{margin-left:auto;margin-right:8px}
+.mpage{padding:16px 16px 24px;flex:1}
+.back{display:inline-flex;align-items:center;gap:4px;height:40px;color:var(--p);font-weight:600;margin:-4px 0 4px -4px;padding:0 4px}
+.back svg{width:18px;height:18px}
+.mfoot{padding:16px;font-size:12px;color:var(--t2);border-top:1px solid var(--div);background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.mact{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--div);padding:12px 16px;display:flex;gap:8px;z-index:4}
+.mact .btn{height:48px;font-size:15px;flex:1}
+.mact .btn.ghost{flex:0 0 auto}
+.scrim{position:fixed;inset:0;background:rgba(28,36,48,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:288px;background:var(--paper);z-index:10;transform:translateX(-100%);transition:transform .2s;padding:12px;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;padding:4px 0 8px 8px}
+.duser{margin-top:auto;border-top:1px solid var(--div);padding:12px 8px 4px;display:flex;align-items:center;gap:12px}
+</style></head><body><div class="m" id="m"><header class="mbar"><button class="ib" aria-label="Open navigation" data-drawer="open"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ttl" href="#" data-goto="Landing page · Mobile"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</a><span class="av" aria-label="Priya Shah">PS</span></header>
+<div class="scrim" data-drawer="close"></div>
+<aside class="drawer" aria-label="Navigation"><div class="dhead"><a class="brand" href="#" data-goto="Landing page · Mobile"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Time entries</a><button class="ib" aria-label="Close navigation" data-drawer="close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="group">Workspace</div><nav class="nav" aria-label="Primary"><a class="ni" href="#" data-goto="Landing page · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="ni on" href="#" data-goto="Record a time entry — form · Mobile" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Record entry</span></a><a class="ni" href="#" data-goto="Entries page — Reader, own entries · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h9M8 16.5h6"/></svg><span>Entries</span></a></nav><div style="height:8px"></div><a class="ni" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account</span></a>
+<div class="duser"><span class="av" aria-hidden="true">PS</span><div style="flex:1"><div class="uname">Priya Shah</div><span class="pill role">Reader</span></div><button class="btn ghost" style="height:44px">Sign out</button></div></aside>
+<form id="frm" novalidate style="display:flex;flex-direction:column;flex:1"><main class="mpage"><a class="back" href="#" data-goto="Landing page · Mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</a><div class="ph"><h1>Record a time entry</h1><p>Log the hours you worked on a date, with a short note.</p></div>
+<div class="alert err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>Fix 3 fields to save this entry</b><ul><li><a href="#f-date">Date</a> can't be in the future</li><li><a href="#f-hours">Hours</a> must be 24 or less</li><li><a href="#f-note">Note</a> is 1 character over the limit</li></ul></div></div><div class="card"><div class="grid2">
+<div class="fld bad" id="w-date"><label for="f-date">Date</label><div class="inp"><input id="f-date" type="date" value="2026-12-21" max="2026-12-20" aria-describedby="h-date" aria-invalid="true"></div><div class="help" id="h-date"><span class="hint">Today or earlier</span><span class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span id="m-date">Date can't be in the future. Pick today or an earlier day.</span></span></div></div>
+<div class="fld bad" id="w-hours"><label for="f-hours">Hours</label><div class="inp"><input id="f-hours" class="num" inputmode="decimal" value="24.5" aria-describedby="h-hours" aria-invalid="true"><span class="unit">h</span></div><div class="help" id="h-hours"><span class="hint">More than 0, up to 24 — two decimals at most, e.g. 7.25</span><span class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span id="m-hours">Hours must be 24 or less.</span></span></div></div>
+<div class="fld bad" id="w-note"><label for="f-note">Note <span class="opt">(optional)</span></label><div class="inp ta"><textarea id="f-note" rows="5" aria-describedby="h-note" aria-invalid="true">Paired with Sam on the invoice reconciliation job: traced the duplicate rows back to the retry handler, wrote a failing test, fixed the idempotency key, and re-ran last month's batch in staging to confirm the totals now match the ledger. Afternoon: reviewed three pull requests for the reporting service, updated the runbook for the nightly export, answered support questions about the March close, and spent the last hour planning next week's migration with the platform team and writing up open risk</textarea></div><div class="help" id="h-note"><span class="hint">Extra spaces are tidied when it's saved</span><span class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span id="m-note">Note must be 500 characters or fewer.</span></span><span class="cnt" id="c-note">501 / 500</span></div></div>
+</div></div></main>
+<div class="mact"><button class="btn ghost" type="button" data-goto="Landing page · Mobile">Cancel</button><button class="btn pri" id="save" type="submit"><span class="spin" aria-hidden="true"></span>Save</button></div></form>
+<footer class="mfoot"><span>Time entries · Signed in with Microsoft Entra ID</span><span>Need help? Ask your Time entries Admin.</span></footer></div><div class="snack" id="snack" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="snack-t">Entry saved</span><button class="btn ghost" type="button" data-goto="Entries page — Reader, own entries · Mobile">View entries</button></div><script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var m=$('m');document.querySelectorAll('[data-drawer]').forEach(function(b){b.onclick=function(){m.classList.toggle('open',b.dataset.drawer==='open')}});
+var note=$('f-note'),c=$('c-note');note.addEventListener('input',function(){c.textContent=note.value.trim().replace(/ {2,}/g,' ').length.toLocaleString('en-GB')+' / 500'});
+function set(id,bad,msg){var w=$('w-'+id),f=$('f-'+id);w.classList.toggle('bad',bad);if(bad){f.setAttribute('aria-invalid','true');if(msg)$('m-'+id).textContent=msg}else f.removeAttribute('aria-invalid')}
+['date','hours','note'].forEach(function(id){$('f-'+id).addEventListener('input',function(){set(id,false)})});
+$('frm').addEventListener('submit',function(e){e.preventDefault();var al=document.querySelector('.alert');if(al)al.remove();
+ var ok=true,d=$('f-date').value,h=$('f-hours').value.trim(),n=note.value.trim().replace(/ {2,}/g,' ');
+ if(!d){set('date',true,'Enter the date you worked.');ok=false}else if(d>'2026-12-20'){set('date',true,"Date can't be in the future. Pick today or an earlier day.");ok=false}
+ if(!/^\d{1,2}(\.\d{1,2})?$/.test(h)){set('hours',true,'Enter hours as a number with up to two decimals, e.g. 7.25.');ok=false}else{var v=parseFloat(h);if(v<=0){set('hours',true,'Hours must be more than 0.');ok=false}else if(v>24){set('hours',true,'Hours must be 24 or less.');ok=false}}
+ if(n.length>500){set('note',true,'Note must be 500 characters or fewer.');ok=false}
+ if(!ok){var f=document.querySelector('.fld.bad input,.fld.bad textarea');if(f)f.focus();return}
+ var b=$('save');b.setAttribute('aria-busy','true');setTimeout(function(){b.removeAttribute('aria-busy');var s=$('snack'),dt=new Date(d+'T00:00:00');
+ $('snack-t').textContent='Entry saved — '+h+' h on '+dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});s.classList.add('show');setTimeout(function(){s.classList.remove('show')},5000)},450)});
+})();
+</script></body></html>

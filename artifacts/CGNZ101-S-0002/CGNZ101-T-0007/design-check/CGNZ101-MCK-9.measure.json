@@ -1,0 +1,118 @@
+{
+  "key": "CGNZ101-MCK-9",
+  "mockup": "artifacts/CGNZ101-S-0002/design/mockup-record-a-time-entry-form.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T20:27:01.121Z",
+  "pixelDifference": 0.0163,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "monospace": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "84x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1332,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "missing",
+      "text": "2026-12-18",
+      "mockup": "input at 302,217"
+    },
+    {
+      "kind": "missing",
+      "text": "7.5",
+      "mockup": "input at 679,218"
+    },
+    {
+      "kind": "missing",
+      "text": "Sprint review prep and backlog grooming for the Q1 roadmap",
+      "mockup": "textarea at 302,322"
+    },
+    {
+      "kind": "missing",
+      "text": "58 / 500",
+      "mockup": "span at 961,435"
+    },
+    {
+      "kind": "missing",
+      "text": "Saved as Priya Shah",
+      "mockup": "span at 289,502"
+    },
+    {
+      "kind": "missing",
+      "text": "Entry saved",
+      "mockup": "span at 648,856"
+    },
+    {
+      "kind": "missing",
+      "text": "View entries",
+      "mockup": "button at 734,850"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-20",
+      "built": "input at 289,218"
+    },
+    {
+      "kind": "extra",
+      "text": "0 / 500",
+      "built": "span at 977,432"
+    },
+    {
+      "kind": "extra",
+      "text": "Saved under your sign-in",
+      "built": "p at 289,500"
+    }
+  ]
+}
