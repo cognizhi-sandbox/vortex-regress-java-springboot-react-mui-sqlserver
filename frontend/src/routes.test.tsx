@@ -90,3 +90,25 @@ describe("app routes: every path", () => {
     await screen.findByRole("heading", { level: 1, name: "Review entries" });
   });
 });
+
+describe("app routes: the table", () => {
+  it("lists each page once, inside the one shell", () => {
+    expect(appRoutes).toHaveLength(1);
+    const children = appRoutes[0]!.children!;
+    expect(children.map((c) => c.path)).toEqual([
+      "/",
+      "/record-time-entry",
+      "/review-entries",
+      "/account",
+    ]);
+    expect(appRoutes[0]!.path).toBeUndefined();
+  });
+
+  it("shows the record form at /record-time-entry and the landing page at /", () => {
+    const { unmount } = open("/record-time-entry");
+    expect(screen.getByRole("heading", { level: 1, name: "Record a time entry" })).toBeDefined();
+    unmount();
+    open("/");
+    expect(screen.queryByRole("heading", { level: 1, name: "Record a time entry" })).toBeNull();
+  });
+});

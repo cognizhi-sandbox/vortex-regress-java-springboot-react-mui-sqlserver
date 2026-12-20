@@ -16,6 +16,10 @@ const NAMES = [
   "close",
   "menu",
   "account",
+  "alert",
+  "calendar",
+  "lock",
+  "chevron-left",
 ];
 
 function pathOf(name: string): string | null {
