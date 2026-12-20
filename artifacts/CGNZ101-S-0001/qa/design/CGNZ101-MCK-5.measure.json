@@ -1,0 +1,133 @@
+{
+  "key": "CGNZ101-MCK-5",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-empty-state.html",
+  "url": "http://127.0.0.1:5190/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-20T19:22:57.425Z",
+  "pixelDifference": 0.0329,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1332,10"
+    },
+    {
+      "kind": "missing",
+      "text": "Your time entries, newest first.",
+      "mockup": "p at 264,115"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "h2 at 741,280"
+    },
+    {
+      "kind": "missing",
+      "text": "When you record the hours you worked, they appear here with a chart of your daily totals.",
+      "mockup": "p at 596,319"
+    },
+    {
+      "kind": "missing",
+      "text": "Record your first entry",
+      "mockup": "button at 719,379"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 345,867"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "h1 at 264,80"
+    },
+    {
+      "kind": "extra",
+      "text": "Log the hours you worked on a date.",
+      "built": "p at 264,115"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing here yet",
+      "built": "h2 at 752,280"
+    },
+    {
+      "kind": "extra",
+      "text": "This part of the application is on its way. Head back to the landing page in the meantime.",
+      "built": "p at 596,314"
+    },
+    {
+      "kind": "extra",
+      "text": "Back to the landing page",
+      "built": "a at 724,375"
+    }
+  ]
+}

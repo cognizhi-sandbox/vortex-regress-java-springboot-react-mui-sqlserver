@@ -1,0 +1,184 @@
+{
+  "key": "CGNZ101-MCK-8",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-error-state-mobile.html",
+  "url": "http://127.0.0.1:5190/tmp-error",
+  "width": 390,
+  "at": "2026-12-20T19:23:20.756Z",
+  "pixelDifference": 0.1315,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(0, 0, 0)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries",
+      "mockup": "a at 56,14"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 346,12"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "-268,24",
+      "built": "64,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,16"
+    },
+    {
+      "kind": "missing",
+      "text": "WORKSPACE",
+      "mockup": "div at -276,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at -276,109"
+    },
+    {
+      "kind": "missing",
+      "text": "Record entry",
+      "mockup": "a at -276,161"
+    },
+    {
+      "kind": "missing",
+      "text": "Account",
+      "mockup": "a at -276,269"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "div at -224,841"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at -224,861"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at -104,840"
+    },
+    {
+      "kind": "missing",
+      "text": "Your time entries, newest first.",
+      "mockup": "p at 16,105"
+    },
+    {
+      "kind": "style",
+      "text": "Couldn't load",
+      "prop": "position",
+      "mockup": "144,258",
+      "built": "144,193"
+    },
+    {
+      "kind": "missing",
+      "text": "We couldn't load your entries",
+      "mockup": "h2 at 80,292"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "mockup": "p at 33,330"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "33,391",
+      "built": "41,301"
+    },
+    {
+      "kind": "style",
+      "text": "Go to Home",
+      "prop": "position",
+      "mockup": "33,447",
+      "built": "41,357"
+    },
+    {
+      "kind": "missing",
+      "text": "If it keeps happening, give your Admin this reference: req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "mockup": "p at 51,515"
+    },
+    {
+      "kind": "missing",
+      "text": "req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "mockup": "span at 51,534"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "span at 16,845"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Ask your Time entries Admin.",
+      "prop": "box",
+      "mockup": "358x17",
+      "built": "216x20"
+    },
+    {
+      "kind": "extra",
+      "text": "We couldn't load this page",
+      "built": "h2 at 90,227"
+    },
+    {
+      "kind": "extra",
+      "text": "We could not reach the server.",
+      "built": "p at 101,261"
+    },
+    {
+      "kind": "extra",
+      "text": "If it keeps happening, give your Admin this reference: req-7f3a9c21",
+      "built": "p at 41,421"
+    },
+    {
+      "kind": "extra",
+      "text": "req-7f3a9c21",
+      "built": "span at 152,440"
+    }
+  ]
+}
