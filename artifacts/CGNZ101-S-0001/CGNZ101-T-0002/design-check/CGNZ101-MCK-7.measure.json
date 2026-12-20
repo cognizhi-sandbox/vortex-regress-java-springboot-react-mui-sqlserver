@@ -1,0 +1,92 @@
+{
+  "key": "CGNZ101-MCK-7",
+  "mockup": "artifacts/CGNZ101-S-0001/design/mockup-error-state.html",
+  "url": "http://localhost:5181/tmp-error",
+  "width": 1440,
+  "at": "2026-12-20T19:14:11.452Z",
+  "pixelDifference": 0.026,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "147x56"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 303,19"
+    },
+    {
+      "kind": "missing",
+      "text": "PS",
+      "mockup": "span at 1130,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Shah",
+      "mockup": "span at 1174,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "span at 1251,17"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1332,10"
+    },
+    {
+      "kind": "style",
+      "text": "If it keeps happening, give your Admin this reference: req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "prop": "box",
+      "mockup": "288x36",
+      "built": "520x36"
+    },
+    {
+      "kind": "style",
+      "text": "If it keeps happening, give your Admin this reference: req 7f3c9a1e-4b2d-4c8f-9e61-0a5d2b7c3f18",
+      "prop": "position",
+      "mockup": "672,469",
+      "built": "556,461"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign in",
+      "built": "button at 1342,9"
+    }
+  ]
+}
