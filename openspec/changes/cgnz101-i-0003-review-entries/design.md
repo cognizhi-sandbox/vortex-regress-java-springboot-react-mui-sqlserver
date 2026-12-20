@@ -9,8 +9,13 @@
 ## Data
 
 - View `daily_totals(owner, entry_date, total_hours)` in `db/objects.sql`; the Admin view sums across owners in a query over the view.
-- Table `week_lock(week_start, locked_by, locked_at)`; stored procedure `lock_week(@week_start, @locked_by)` normalises the date to its Monday, inserts the row, and refuses a week already locked. No unlock procedure exists. The entry save path checks `week_lock` (see the entry capability).
-- Both objects use `{schema}`-qualified names and `GO` separators.
+- Table `week_lock(week_start, locked_by, locked_at)`; stored procedure `lock_week(@week_start, @locked_by)` normalises the date to its Monday, inserts the row, and refuses a week already locked. No unlock procedure exists. This is a limiting decision, recorded as a decision record in the project ARCHITECTURE.md under Key Decisions (GOV-101): locks can never be undone; reason: a locked week is the basis of review and must stay fixed; options rejected: an Admin-only unlock procedure (it would let a locked week change after review) and a lock with an expiry (same reason). The entry save path checks `week_lock` (see the entry capability).
+- Table `audit_log(id, occurred_at, actor, action, target_table, target_key, detail)` in the schema, written from the database and not from application code (SEC-112, ACC-003). `lock_week` inserts its audit row in the same transaction as the `week_lock` row, and a trigger on the entry table writes one row for every insert, update and delete of an entry, so no code path that changes data can skip it. The actor is the signed-in user, passed to the database session by the application (for example `sp_set_session_context`) and never taken from a request field.
+- The application's database account holds INSERT and SELECT only on `audit_log`, with no UPDATE, DELETE or ALTER, so the application cannot alter or delete audit records. Only the schema-owning release account, which does not serve requests, can maintain the table.
+- Each audit row is also written to the log stream of the hosting platform: the application logs the audit event as a structured JSON line on standard output with the request identifier, containing identifiers only and no personal data (OBS-102).
+- All objects use `{schema}`-qualified names and `GO` separators, in `db/schema.sql` and `db/objects.sql`.
+
+Rules this section touches: GOV-101 (limiting decision recorded in Key Decisions), SEC-112 and ACC-003 (database-written, insert-only audit, mirrored to the platform log), SEC-117 (application account has only the rights it needs), OBS-102 (audit line on standard output, no personal data).
 
 ## Interfaces
 
