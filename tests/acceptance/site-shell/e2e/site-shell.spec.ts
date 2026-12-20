@@ -36,12 +36,11 @@ test("[CGNZ101-C-0002] the landing page has one link per primary area with its o
   page,
 }) => {
   await page.goto("/");
-  const links = page.getByRole("main").getByRole("link");
   const hrefs = await areaHrefs(page);
   expect(new Set(hrefs).size).toBe(AREAS.length);
   for (const href of hrefs) expect(href).not.toBe("/");
   // exactly one link per area on the landing page
-  for (const name of AREAS) await expect(links.filter({ name })).toHaveCount(1);
+  for (const name of AREAS) await expect(page.getByRole("main").getByRole("link", { name })).toHaveCount(1);
   // each href is the correct one: it opens its own area, named by the page heading
   const HEADINGS = [/time entry/i, /entries/i];
   for (const [i, href] of hrefs.entries()) {
