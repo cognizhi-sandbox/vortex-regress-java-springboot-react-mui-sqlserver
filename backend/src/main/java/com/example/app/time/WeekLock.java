@@ -8,8 +8,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * A locked week, by its Monday. Written by Review entries (an Admin's lock); here it is read, and
- * the trigger on time_entry refuses a change dated in it.
+ * A locked week, by its Monday. An Admin locks it ({@link WeekLockController}); the trigger on
+ * time_entry refuses a change dated in it, and the service checks it first for a clear message.
  */
 @Entity
 @Table(name = "week_lock")
@@ -26,6 +26,12 @@ public class WeekLock {
   private LocalDateTime lockedAt;
 
   protected WeekLock() {}
+
+  public WeekLock(LocalDate weekStart, String lockedBy, LocalDateTime lockedAt) {
+    this.weekStart = weekStart;
+    this.lockedBy = lockedBy;
+    this.lockedAt = lockedAt;
+  }
 
   public LocalDate getWeekStart() {
     return weekStart;

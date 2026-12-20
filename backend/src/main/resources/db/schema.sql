@@ -45,5 +45,11 @@
     alter table app_user 
        add constraint UK1j9d9a06i600gd43uu3km82jw unique (email);
 
+    create index ix_time_entry_owner_date 
+       on time_entry (owner, entry_date desc, id desc);
+
+    create index ix_time_entry_date 
+       on time_entry (entry_date desc, id desc);
+
     alter table time_entry_idempotency 
        add constraint UKd1tl3moke7u5dk4nhvwg6xl6b unique (owner, idempotency_key);

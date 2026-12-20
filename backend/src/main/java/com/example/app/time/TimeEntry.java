@@ -5,13 +5,19 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /** Hours one user worked on one date. The owner is the token's subject, never a request field. */
 @Entity
-@Table(name = "time_entry")
+@Table(
+    name = "time_entry",
+    indexes = {
+      @Index(name = "ix_time_entry_owner_date", columnList = "owner, entry_date desc, id desc"),
+      @Index(name = "ix_time_entry_date", columnList = "entry_date desc, id desc")
+    })
 public class TimeEntry {
 
   @Id

@@ -36,6 +36,11 @@ public class TimeEntryException extends RuntimeException {
         "This Idempotency-Key was already used for a different entry.");
   }
 
+  public static TimeEntryException alreadyLocked() {
+    return new TimeEntryException(
+        HttpStatus.CONFLICT, "Week already locked", "This week is already locked.");
+  }
+
   public static TimeEntryException notOwner() {
     return new TimeEntryException(
         HttpStatus.FORBIDDEN, "Not your entry", "Only the owner of an entry may change it.");
